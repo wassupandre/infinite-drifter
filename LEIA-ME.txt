@@ -1,0 +1,36 @@
+MUSTANG DRIFT
+
+COMO JOGAR
+1. Extraia a pasta inteira do .zip (nao abra o jogo de dentro do zip).
+2. De dois cliques em index.html. Funciona sem internet.
+   Use um navegador atualizado: Chrome, Edge, Firefox ou Safari.
+
+CONTROLES
+W / seta para cima      acelerar
+S / seta para baixo     frear e dar re
+A D / setas             virar
+Espaco                  freio de mao
+Q, E ou Shift           360
+F ou X                  kickflip (virando a direita, heelflip)
+C                       camera
+R                       reposicionar / recomecar
+M, B, N                 som: tudo, carro, ambiente
+Setas na tela inicial   trocar o mapa
+Controle (8BitDo etc.): ligue em modo X-input e aperte um botao.
+
+ARQUIVOS
+index.html      tela, graficos, regras e pontuacao
+fisica.js       fisica do carro, do drift e das manobras
+infinito.js     gerador da pista infinita
+mapas.js        deserto, selva e neve
+motor.js        som do motor, batidas e explosao
+ambiente.js     sons ambientes de cada mapa
+controle.js     leitura de controles
+car.js          modelo 3D do Mustang, ja otimizado
+lib/            Three.js 0.187.0 (licenca MIT) e fonte Saira (licenca OFL)
+ferramentas/    script que gera o car.js a partir do OBJ original
+
+OBSERVACOES
+- Os recordes ficam salvos no navegador deste computador. Os da versao
+  online nao vem junto.
+- O modelo original (.obj, 107 MB) nao esta incluido por causa do tamanho.
