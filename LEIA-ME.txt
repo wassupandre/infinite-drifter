@@ -49,8 +49,12 @@ GRAFICOS
 Em Menu > Graficos: Automatica, Alta, Media ou Baixa. O desfoque de movimento liga e desliga ali.
 
 VEICULOS
-Mustang, Camaro 69, Formula 1, caminhao, escavadeira e bicicleta. A fisica e a mesma para todos.
+Mustang, Camaro 69, Formula 1, caminhao, escavadeira, bicicleta, skate e triciclo. A fisica e a mesma para todos.
 Modelo do Formula 1: Dil Afroze Ahmad.
+
+COMBO
+O multiplicador nao tem limite: +1 a cada 2,2 s de drift, +1 por 360 ou flip,
++2 por double flip e +1 extra no 360 flip. Bater ou ficar 1 s sem drift encerra o combo.
 
 RANKING
 O nome e pedido na abertura e fica salvo no navegador. Endereco e chave publica do Supabase: ranking.js.

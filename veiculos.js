@@ -2,13 +2,15 @@
 // A física é a mesma para todos (o ranking continua justo); mudam aparência, rodas, som e balanço.
 (function (G) {
   const FROTA = [
-    // meio: altura do eixo dos giros; dim: meia largura, altura, frente e traseira; tom: som do motor (0 = sem motor); rola: balanço da carroceria
+    // meio: altura do eixo dos giros; dim: meia largura, altura, frente e traseira; tom: som do motor (0 = sem motor); rola: balanço da carroceria (negativo = inclina para dentro da curva); vira: quanto as rodas da frente esterçam
     { id: 'mustang', nome: 'Mustang', cor: 0xc40d10, meio: .62, dim: [1.12, 1.75, -2.65, 2.65], tom: 1, rola: 1 },
     { id: 'camaro', nome: 'Camaro 69', cor: 0xe8e8e4, meio: .6, dim: [1.1, 1.42, -2.5, 2.52], tom: .92, rola: 1.1 },
     { id: 'f1', nome: 'Fórmula 1', cor: 0xc8100c, meio: .48, dim: [1.1, 1.25, -2.9, 2.5], farol: -2.4, tom: 1.7, rola: .3, luzes: [[0, .42, 2.24, .1, .16]] },
     { id: 'f250', nome: 'Caminhão', cor: 0xc8502c, meio: 1.2, dim: [1.3, 2.65, -2.6, 3.5], farol: -2.4, tom: .7, rola: 1.4, longe: 1.12 },
     { id: 'jcb', nome: 'Escavadeira', cor: 0xd98a10, meio: 1.4, dim: [1.25, 3.75, -2.95, 2.95], farol: -2.95, tom: .52, rola: .6, longe: 1.18, chao: { FL: [-.85, 0, -1.1], FR: [.85, 0, -1.1], BL: [-.85, 0, 1.4], BR: [.85, 0, 1.4] }, luzes: [[-.7, 1.35, 2.82, .16, .1], [.7, 1.35, 2.82, .16, .1]] },
-    { id: 'bike', nome: 'Bicicleta', cor: 0xc8142c, meio: .8, dim: [.5, 1.8, -1.3, 1.3], farol: -0.9, tom: 0, rola: -4.5, luzes: [[0, 1.28, .43, .05, .07]] }
+    { id: 'bike', nome: 'Bicicleta', cor: 0xc8142c, meio: .8, dim: [.5, 1.8, -1.3, 1.3], farol: -0.9, tom: 0, rola: -4.5, luzes: [[0, 1.28, .43, .05, .07]] },
+    { id: 'skate', nome: 'Skate', cor: 0x8a5a34, meio: .24, dim: [.5, .55, -1.55, 1.55], farol: -1.3, tom: 0, longe: .7, rola: -1.6, maxR: .13, vira: .22 },
+    { id: 'trike', nome: 'Triciclo', cor: 0x18a08c, meio: .8, dim: [.9, 2.1, -1.15, .95], farol: -1, tom: 0, longe: .8, rola: .5, luzes: [[0, .32, .72, .12, .06]] }
   ];
   const pedidos = {};
   // Baixa o arquivo só quando o veículo é escolhido (com <script>, que também funciona abrindo o jogo direto do disco)

@@ -77,7 +77,8 @@ grant execute on function public.registra_jogador(text), public.abre_corrida(tex
 
 -- Reforço: a corrida é acompanhada do começo ao fim, em marcas a cada 10 s, e os cadastros têm limite por endereço
 alter table public.jogadores add column marca_em timestamptz, add column marca_pontos integer, add column marca_distancia integer, add column marca_tempo double precision;
-alter table public.pontuacoes add column segundos integer;
+alter table public.pontuacoes add column segundos integer, add column veiculo text;
+alter table public.jogadores add column corrida_veiculo text;
 create table public.cadastros (origem bytea not null, em timestamptz not null default now()); -- resumo do endereço de rede, apagado em um dia
 create index cadastros_origem on public.cadastros (origem, em);
 alter table public.cadastros enable row level security;
@@ -100,12 +101,13 @@ begin
 exception when unique_violation then return json_build_object('erro', 'nome_em_uso');
 end $$;
 
-create or replace function public.abre_corrida(p_chave text, p_mapa text) returns json
+drop function public.abre_corrida(text, text);
+create function public.abre_corrida(p_chave text, p_mapa text, p_veiculo text default null) returns json
 language plpgsql security definer set search_path = '' as $$
 declare v uuid := gen_random_uuid();
 begin
   if p_mapa is null or p_mapa not in ('deserto', 'selva', 'gelo') then return json_build_object('erro', 'mapa'); end if;
-  update public.jogadores set corrida = v, corrida_mapa = p_mapa, corrida_em = now(), marca_em = now(), marca_pontos = 0, marca_distancia = 0, marca_tempo = 0 where chave = sha256(convert_to(p_chave, 'UTF8'));
+  update public.jogadores set corrida = v, corrida_mapa = p_mapa, corrida_veiculo = case when p_veiculo ~ '^[a-z0-9]{2,12}$' then p_veiculo end, corrida_em = now(), marca_em = now(), marca_pontos = 0, marca_distancia = 0, marca_tempo = 0 where chave = sha256(convert_to(p_chave, 'UTF8'));
   if not found then return json_build_object('erro', 'jogador'); end if;
   return json_build_object('corrida', v);
 end $$;
@@ -119,9 +121,10 @@ declare s double precision := least(extract(epoch from now() - j.marca_em), case
 begin
   if p_pontos is null or p_distancia is null or p_pontos < 0 or p_distancia < j.marca_distancia
     or p_distancia - j.marca_distancia > s * 85 + 40                     -- velocidade
-    or p_pontos - j.marca_pontos > (p_distancia - j.marca_distancia) * 10.0 + s * 7000 + 20000 -- rajada: combo no máximo e manobras
-    or p_pontos > p_distancia * 170.0 + 20000                            -- pontos por metro
-    or p_pontos > p_distancia * 10.0 + t * 2500 + 25000                  -- ritmo da corrida inteira
+    -- o multiplicador do combo não tem teto: cresce com o tempo, então o máximo possível cresce com o quadrado dele
+    or p_pontos - j.marca_pontos > (p_distancia - j.marca_distancia) * 10.0 + s * (7000 + 1200 * t) + 20000 -- rajada
+    or p_pontos > p_distancia * 200.0 + 3.0 * p_distancia * p_distancia + 20000 -- pontos por metro
+    or p_pontos > p_distancia * 10.0 + t * 7000 + 600 * t * t + 25000    -- ritmo da corrida inteira
   then return null; end if;
   return t;
 end $$;
@@ -149,13 +152,21 @@ begin
     if p_corrida is null or j.corrida is distinct from p_corrida then return json_build_object('erro', 'corrida'); end if;
     t := public.confere_avanco(j, p_pontos, p_distancia); update public.jogadores set corrida = null where id = j.id;
     if t is null then return json_build_object('erro', 'invalida'); end if;
-    insert into public.pontuacoes (jogador, corrida, mapa, pontos, distancia, segundos) values (j.id, p_corrida, j.corrida_mapa, p_pontos, p_distancia, round(t));
+    insert into public.pontuacoes (jogador, corrida, mapa, pontos, distancia, segundos, veiculo) values (j.id, p_corrida, j.corrida_mapa, p_pontos, p_distancia, round(t), j.corrida_veiculo);
   end if;
   select pontos, criado into v_melhor, v_em from public.pontuacoes where jogador = j.id order by pontos desc, criado limit 1;
   select 1 + count(*) into v_pos from (select distinct on (p.jogador) p.jogador, p.pontos, p.criado from public.pontuacoes p where p.jogador <> j.id order by p.jogador, p.pontos desc, p.criado) o where o.pontos > v_melhor or (o.pontos = v_melhor and o.criado < v_em);
   return json_build_object('posicao', v_pos, 'melhor', v_melhor, 'ranking', public.ranking_geral());
 end $$;
 
+create or replace function public.ranking_geral() returns json
+language sql stable security definer set search_path = '' as $$
+  select coalesce(json_agg(json_build_object('nome', t.nome, 'pontos', t.pontos, 'mapa', t.mapa, 'veiculo', t.veiculo) order by t.pontos desc, t.criado), '[]'::json)
+  from (select * from (select distinct on (p.jogador) j.nome, p.pontos, p.mapa, p.veiculo, p.criado from public.pontuacoes p join public.jogadores j on j.id = p.jogador order by p.jogador, p.pontos desc, p.criado) m order by m.pontos desc, m.criado limit 5) t
+$$;
+
+revoke execute on function public.abre_corrida(text, text, text) from public, authenticated;
+grant execute on function public.abre_corrida(text, text, text) to anon;
 revoke execute on function public.confere_avanco(public.jogadores, integer, integer) from public, anon, authenticated;
 revoke execute on function public.marca_corrida(text, uuid, integer, integer) from public, authenticated;
 grant execute on function public.marca_corrida(text, uuid, integer, integer) to anon;
