@@ -2,7 +2,7 @@
 (function (G) {
   const { clamp } = Drift, mistura = (a, b, t) => a + (b - a) * t;
   const PASSO = 2, RUMO = 1.25;          // m por amostra; limite do rumo (rad): a pista sempre avança e nunca se cruza
-  const ESPECIAIS = [['proxLoop', 'trechoLoop'], ['proxCanion', 'trechoCanion'], ['proxPonte', 'trechoPonte'], ['proxViaduto', 'trechoViaduto'], ['proxGarfo', 'trechoGarfo'], ['proxColina', 'trechoColina'], ['proxRampa', 'trechoRampa']];
+  const ESPECIAIS = [['proxLoop', 'trechoLoop'], ['proxCanion', 'trechoCanion'], ['proxTunel', 'trechoTunel'], ['proxLago', 'trechoLago'], ['proxPonte', 'trechoPonte'], ['proxViaduto', 'trechoViaduto'], ['proxGarfo', 'trechoGarfo'], ['proxColina', 'trechoColina'], ['proxRampa', 'trechoRampa']];
   class PistaInfinita {
     constructor(semente) {
       this.s = (semente % 2147483646 + 2147483646) % 2147483646 + 1; for (let i = 0; i < 5; i++) this.rnd();
@@ -12,6 +12,7 @@
       this.zonas = []; this.larguras = []; this.canions = []; this.loops = []; this.placas = []; this.garfo = null; this.garfoEm = null; this.outro = null;
       this.nos = []; this.margens = []; this.folgaEsp = 0; this.proxColina = 95 + (this.rnd() * 60 | 0); this.proxViaduto = 270 + (this.rnd() * 110 | 0); this.proxPonte = 430 + (this.rnd() * 120 | 0);
       this.proxGarfo = 230 + (this.rnd() * 90 | 0); this.proxCanion = 340 + (this.rnd() * 130 | 0); this.proxLoop = 700 + (this.rnd() * 110 | 0);
+      this.tuneis = []; this.proxTunel = 300 + (this.rnd() * 120 | 0); this.proxLago = 520 + (this.rnd() * 130 | 0); this.quer = false; this.passagem = null; this.centro = 0; // quer: o jogo pediu um marco para trocar de cenário
       this.reta(75); this.gera(260);
     }
     rnd() { return (this.s = this.s * 16807 % 2147483647) / 2147483647; }
@@ -38,6 +39,8 @@
       if (this.livreEm) { // logo após a bifurcação: só curvas simples, sem cruzar o outro caminho
         if (this.fim > this.livreEm) { this.rMin = -RUMO; this.rMax = RUMO; this.livreEm = 0; } else { this.vira(this.entre(r0, r0 * 1.9), this.entre(.45, .9)); this.reta(this.entre(20, 50)); return; } }
       // Trechos especiais: entra o mais atrasado; entre um e outro há sempre um pedaço de pista comum
+      if (this.quer && this.fim >= this.folgaEsp && !this.garfo && !this.garfoEm && !this.outro) { this.quer = false; const s = this.rnd(); // marco da mudança de cenário
+        this[s < .45 ? 'trechoTunel' : s < .66 ? 'trechoLago' : s < .86 ? 'trechoCanion' : 'trechoLoop'](d); this.passagem = this.centro; this.folgaEsp = this.fim + this.k.length + 34; return; }
       if (this.fim >= this.folgaEsp) { let q = null, m = 0; for (const [prox, faz] of ESPECIAIS) { const a = (this.fim - this[prox] + 1) * (prox === 'proxLoop' ? 9 : prox === 'proxPonte' ? 2 : 1); if (a > m) { m = a; q = faz; } }
         if (q) { this[q](d); this.folgaEsp = this.fim + this.k.length + (q === 'trechoRampa' || q === 'trechoColina' ? 14 : 34); return; } }
       if (++this.bloco > 5) { this.bloco = 0; this.reta(mistura(70, 45, d)); this.vira(this.entre(55, 80), this.entre(.4, .8)); return; } // respiro
@@ -82,14 +85,28 @@
     trechoCanion(d) {
       this.apruma(.8); this.reta(124); const lip = this.fim + this.k.length, g = 2 * Math.round(this.entre(mistura(8, 12.5, d), mistura(11, 16, d))), alt = 2.4, comp = 8, inc = alt / comp;
       let v = 8; while (v * (v * inc + Math.sqrt((v * inc) ** 2 + 2 * 9.81 * (alt - .43))) / 9.81 < g + 1.2) v += .1;
-      this.canions.push({ i: lip, g, alt, comp, larg: 38, kmh: Math.ceil(v * 3.6 * 1.05 / 5) * 5, vmin: v }); this.zonas.push({ a: lip - 62, b: lip + g / 2 + 62 }); this.reta(g + 118);
+      this.canions.push({ i: lip, g, alt, comp, larg: 38, kmh: Math.ceil(v * 3.6 * 1.05 / 5) * 5, vmin: v }); this.zonas.push({ a: lip - 62, b: lip + g / 2 + 62 }); this.centro = lip + (g / 4 | 0); this.reta(g + 118);
       this.proxCanion = lip + 860 + (this.rnd() * 260 | 0); this.vira(this.entre(45, 70), this.entre(.4, .9)); this.reta(24);
+    }
+    // Lago: como o desfiladeiro, mas com rampa maior e pouso bem mais longe
+    trechoLago(d) {
+      this.apruma(.8); this.reta(156); const lip = this.fim + this.k.length, g = 2 * Math.round(this.entre(mistura(11, 15, d), mistura(13.5, 19, d))), alt = 3, comp = 10, inc = alt / comp;
+      let v = 8; while (v * (v * inc + Math.sqrt((v * inc) ** 2 + 2 * 9.81 * (alt - .43))) / 9.81 < g + 1.2) v += .1;
+      this.canions.push({ i: lip, g, alt, comp, larg: 38, kmh: Math.ceil(v * 3.6 * 1.05 / 5) * 5, vmin: v, lago: true }); this.zonas.push({ a: lip - 76, b: lip + g / 2 + 70 }); this.centro = lip + (g / 4 | 0); this.reta(g + 134);
+      this.proxLago = lip + 820 + (this.rnd() * 280 | 0); this.vira(this.entre(45, 70), this.entre(.4, .9)); this.reta(24);
+    }
+    // Túnel: curvas abertas por dentro de um morro
+    trechoTunel(d) {
+      this.apruma(.9); this.reta(44); const a = this.fim + this.k.length, n = this.entre(48, 78); this.reta(18);
+      while (this.fim + this.k.length < a + n) { this.vira(this.entre(62, 95), this.entre(.35, .75)); this.reta(this.entre(14, 34)); }
+      const b = this.fim + this.k.length; this.tuneis.push({ a, b }); this.margens.push({ a: a - 16, b: b + 3, m: 1.2 }); this.zonas.push({ a: a - 20, b: b + 16 }); this.centro = (a + b) / 2 | 0;
+      this.reta(40); this.proxTunel = b + 760 + (this.rnd() * 260 | 0);
     }
     // Loop: a pista estreita, sobe, dá a volta e sai deslocada para o lado
     trechoLoop(d) {
       this.apruma(.9); this.reta(118); const i = this.fim + this.k.length - 1, raio = this.entre(6.8, mistura(7.4, 8.6, d));
       const vmin = Math.sqrt(Math.max(60, 5 * 9.81 * raio - 1.5 * raio - 2 * 3.5 * Math.PI * raio * .9)); // já conta o motor empurrando
-      this.loops.push({ i, raio, meia: 4.2, desvio: 9.8, lado: this.rnd() < .5 ? 1 : -1, motor: 3.5, vmin, kmh: Math.ceil(vmin * 3.6 * 1.06 / 5) * 5, volta: 0 }); this.larguras.push({ a: i - 30, b: i + 12, m: 4.2 }); this.zonas.push({ a: i - 60, b: i + 58 });
+      this.loops.push({ i, raio, meia: 4.2, desvio: 9.8, lado: this.rnd() < .5 ? 1 : -1, motor: 3.5, vmin, kmh: Math.ceil(vmin * 3.6 * 1.06 / 5) * 5, volta: 0 }); this.larguras.push({ a: i - 30, b: i + 12, m: 4.2 }); this.zonas.push({ a: i - 60, b: i + 58 }); this.centro = i;
       this.reta(66); this.proxLoop = i + 590 + (this.rnd() * 120 | 0); this.vira(this.entre(45, 70), this.entre(.4, .9)); this.reta(20);
     }
     // Bifurcação: dois caminhos nascem do mesmo ponto e abrem um para cada lado
@@ -99,8 +116,8 @@
       this.curva(46, s * .62); this.reta(44); this.proxGarfo = i + 640 + (this.rnd() * 260 | 0);
     }
     abreGarfo() {
-      const q = this.garfoEm, o = Object.create(PistaInfinita.prototype), H = q.hF; this.garfoEm = null; Object.assign(o, this, { base: q.i, p: [], k: [], obs: [], notas: [], rampas: [], canions: [], loops: [], placas: [], nos: [], margens: [], garfo: null, outro: this, zonas: this.zonas.slice(), larguras: this.larguras.slice(), s: this.s * 48271 % 2147483647, hFim: H, ramo: true });
-      o.curva(46, -q.s * .62); o.reta(44); o.lado = -q.s; for (const k of ['proxCanion', 'proxRampa']) o[k] += o.rnd() * 60 | 0;
+      const q = this.garfoEm, o = Object.create(PistaInfinita.prototype), H = q.hF; this.garfoEm = null; Object.assign(o, this, { base: q.i, p: [], k: [], obs: [], notas: [], rampas: [], canions: [], loops: [], placas: [], nos: [], margens: [], tuneis: [], garfo: null, outro: this, zonas: this.zonas.slice(), larguras: this.larguras.slice(), s: this.s * 48271 % 2147483647, hFim: H, ramo: true });
+      o.curva(46, -q.s * .62); o.reta(44); o.lado = -q.s; for (const k of ['proxCanion', 'proxRampa', 'proxTunel', 'proxLago']) o[k] += o.rnd() * 60 | 0;
       const lim = (t, s) => { t.livreEm = q.i + 230; if (s > 0) { t.rMin = H + .14; t.rMax = RUMO; } else { t.rMax = H - .14; t.rMin = -RUMO; } }; lim(this, q.s); lim(o, -q.s); this.garfo = { i: q.i, s: q.s, bico: null, naOutra: false }; this.outro = o;
     }
     // O carro já está claramente em um dos caminhos? Devolve 'este' ou 'outro' e descarta o que sobrou
@@ -108,8 +125,8 @@
       const G = this.garfo; if (!G || !this.outro || c.i < G.i + 6) return null; const o = this.outro, a = this.em(c.i), b = o.em(c.i);
       if (Math.hypot(a.x - b.x, a.z - b.z) < a.lim + b.lim - 1.5) return null;
       this.garfo = null; if (!G.naOutra) { this.outro = o.outro = null; return 'este'; }
-      const j = G.i - this.base; this.p = this.p.slice(0, j).concat(o.p); for (const k of ['obs', 'canions', 'loops', 'placas']) this[k] = this[k].filter(v => v.i < G.i).concat(o[k].filter(v => !v.bico)).sort((x, y) => x.i - y.i);
-      for (const k of ['s', 'x', 'z', 'h', 'k', 'lado', 'bloco', 'proxObs', 'ultLado', 'rampas', 'proxRampa', 'rMin', 'rMax', 'livreEm', 'zonas', 'larguras', 'proxGarfo', 'proxCanion', 'proxLoop', 'proxPonte', 'proxViaduto', 'proxColina', 'folgaEsp', 'nos', 'margens', 'garfoEm', 'hFim']) this[k] = o[k]; this.outro = null; return 'outro';
+      const j = G.i - this.base; this.p = this.p.slice(0, j).concat(o.p); this.tuneis = this.tuneis.filter(v => v.b < G.i).concat(o.tuneis); for (const k of ['obs', 'canions', 'loops', 'placas']) this[k] = this[k].filter(v => v.i < G.i).concat(o[k].filter(v => !v.bico)).sort((x, y) => x.i - y.i);
+      for (const k of ['s', 'x', 'z', 'h', 'k', 'lado', 'bloco', 'proxObs', 'ultLado', 'rampas', 'proxRampa', 'rMin', 'rMax', 'livreEm', 'zonas', 'larguras', 'proxGarfo', 'proxCanion', 'proxLoop', 'proxPonte', 'proxViaduto', 'proxColina', 'proxTunel', 'proxLago', 'folgaEsp', 'nos', 'margens', 'garfoEm', 'hFim']) this[k] = o[k]; this.outro = null; return 'outro';
     }
     garfoS() { return (this.garfo || this.outro?.garfo)?.s || 0; }
     // Este ponto cai dentro da pista do outro caminho?
@@ -129,7 +146,7 @@
         const a = this.p[this.p.length - 1], m = a ? a.meia + clamp(alvo - a.meia, -.15, .15) : meia, h = this.h + c * PASSO / 2, tx = -Math.sin(h), tz = -Math.cos(h);
         for (const L of this.loops) if (L.i === i - 1) { this.x += tz * L.lado * L.desvio; this.z -= tx * L.lado * L.desvio; } // a saída do loop é deslocada
         const mg = this.margens.find(z => i >= z.a && i <= z.b), folga = a ? a.folga + clamp((mg ? mg.m : mistura(3.4, 2.4, d)) - a.folga, -.16, .16) : 3.4, y = this.altura(i), y0 = this.altura(i - 1), y1 = this.altura(i + 1);
-        this.p.push({ x: this.x, z: this.z, tx, tz, ex: tz, ez: -tx, c, h, meia: m, lim: m + folga, folga, y, sl: (y1 - y0) / (2 * PASSO), cv: (y1 + y0 - 2 * y) / (PASSO * PASSO) });
+        this.p.push({ x: this.x, z: this.z, tx, tz, ex: tz, ez: -tx, c, h, meia: m, lim: m + folga, folga, y, sl: (y1 - y0) / (2 * PASSO), cv: (y1 + y0 - 2 * y) / (PASSO * PASSO), tunel: this.tuneis.find(t => i >= t.a && i <= t.b) || null });
         this.x += tx * PASSO; this.z += tz * PASSO; this.h += c * PASSO;
       }
       for (const q of this.canions) if (q.x == null && q.i < this.fim - 40) { const p = this.em(q.i); Object.assign(q, { x: p.x, z: p.z, h: p.h }); if (q.sob) continue; if (q.ponte) { for (let j = q.i; j < q.i + q.g / 2; j++) { const e = this.em(j); e.ponte = true; } continue; } const r = this.em(q.i - q.comp / 2); for (let j = q.i; j < q.i + q.g / 2; j++) this.em(j).buraco = true;
@@ -142,7 +159,7 @@
       while (this.rampas.length && this.rampas[0].i < this.fim - 12) { const q = this.rampas.shift(); this.poeRampa(q); }
       while (this.proxObs < this.fim - 40) this.obstaculo();
     }
-    poda(i) { const n = i - this.base; if (n > 0) { this.p.splice(0, n); this.base = i; this.notas = this.notas.filter(o => o.f > i); this.obs = this.obs.filter(o => o.i > i); this.zonas = this.zonas.filter(o => o.b > i); this.larguras = this.larguras.filter(o => o.b > i); this.margens = this.margens.filter(o => o.b > i); { let j = 0; while (j < this.nos.length && this.nos[j][0] < i) j++; if (j > 1) this.nos.splice(0, j - 1); } this.loops = this.loops.filter(o => o.i > i + 1); this.canions = this.canions.filter(o => o.i + o.g > i); this.placas = this.placas.filter(o => o.i > i); } }
+    poda(i) { const n = i - this.base; if (n > 0) { this.p.splice(0, n); this.base = i; this.notas = this.notas.filter(o => o.f > i); this.obs = this.obs.filter(o => o.i > i); this.zonas = this.zonas.filter(o => o.b > i); this.larguras = this.larguras.filter(o => o.b > i); this.margens = this.margens.filter(o => o.b > i); { let j = 0; while (j < this.nos.length && this.nos[j][0] < i) j++; if (j > 1) this.nos.splice(0, j - 1); } this.loops = this.loops.filter(o => o.i > i + 1); this.canions = this.canions.filter(o => o.i + o.g > i); this.tuneis = this.tuneis.filter(o => o.b > i); this.placas = this.placas.filter(o => o.i > i); } }
     // ---- Obstáculos: só em trecho visível e sempre com passagem livre ----
     obstaculo() {
       const i = this.proxObs, d = PistaInfinita.dif(i * PASSO);
@@ -217,6 +234,8 @@
     if (c.noAr) {
       c.vy -= (c.caindo || c.capota ? 9.81 : c.gv) * dt; c.y += c.vy * dt; c.ar += dt; c.arDist += c.vel * dt; if (!c.capota) c.arfa += (Math.atan2(c.vy, Math.max(c.vel, 5)) * .7 - c.arfa) * Math.min(1, dt * 2.5);
       if (fo && c.y <= 0 && fo.a < fo.q.g - 1) c.caindo = fo.q;
+      if (c.caindo?.lago) { const q = c.caindo, a = -(c.x - q.x) * Math.sin(q.h) - (c.z - q.z) * Math.cos(q.h); if (a > q.g - 2.6 || a < 2.6) { c.vx *= Math.exp(-dt * 30); c.vz *= Math.exp(-dt * 30); } // na água: freia e afunda devagar
+        if (c.y < -1) { if (!q.molhou) { q.molhou = true; R.agua = true; } R.caiu = true; c.vy = Math.max(c.vy, -1.5); c.vx *= Math.exp(-dt * 3); c.vz *= Math.exp(-dt * 3); c.arfa += (-.28 - c.arfa) * Math.min(1, dt * 1.5); } if (c.y < -4.2) { c.y = -4.2; c.vy = 0; c.fundo = R.fundo = true; } return R; }
       if (c.caindo) { const q = c.caindo, a = -(c.x - q.x) * Math.sin(q.h) - (c.z - q.z) * Math.cos(q.h); if (a > q.g - 2.4 || a < 2.4) { c.vx *= Math.exp(-dt * 30); c.vz *= Math.exp(-dt * 30); } if (c.y < -1.2) R.caiu = true; if (c.y < -20) { c.y = -20; c.vy = 0; c.fundo = R.fundo = true; } c.arfa -= dt * .9; return R; }
       if (!c.capota && !c.caindo && c.vy < 0 && c.y < 2.5) { const o = this.obs && this.obs.find(o => o.tipo === 'rampa' && Math.abs(o.i - c.i) < 8); if (o) { const dx = c.x - o.x, dz = c.z - o.z, sh = Math.sin(o.h), ch = Math.cos(o.h), a = -dx * sh - dz * ch, l = -dx * ch + dz * sh, h = a * o.alt / o.comp;
         if (a > 0 && a < o.comp - 1.5 && Math.abs(l) < o.larg && c.y <= h) { R.pousou = { d: c.arDist, t: c.ar, vy: -c.vy, rampa: false, torto: c.pousaFlip() }; c.noAr = false; c.vy = 0; c.y = h; c.rampa = o; return R; } } }

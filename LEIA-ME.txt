@@ -16,8 +16,7 @@ F, F ou G               double flip (libera a cada 50 mil pontos, um uso)
 C                       camera
 R                       reposicionar / recomecar
 M, B, N                 som: tudo, carro, ambiente
-Setas na tela inicial   trocar o mapa
-V na tela inicial       trocar o veiculo
+Setas ou V na tela inicial   trocar o veiculo
 Controle (8BitDo etc.): ligue em modo X-input e aperte um botao.
 
 ARQUIVOS
@@ -55,6 +54,11 @@ Modelo do Formula 1: Dil Afroze Ahmad.
 COMBO
 O multiplicador nao tem limite: +1 a cada 2,2 s de drift, +1 por 360 ou flip,
 +2 por double flip e +1 extra no 360 flip. Bater ou ficar 1 s sem drift encerra o combo.
+
+CENARIOS E CLIMA
+A corrida comeca no deserto e, a cada 30 mil pontos mais ou menos, passa aos poucos
+para a selva, a neve e de volta ao deserto. A chuva aparece e some sozinha.
+Tuneis, lagos, desfiladeiros e loops marcam as mudancas.
 
 RANKING
 O nome e pedido na abertura e fica salvo no navegador. Endereco e chave publica do Supabase: ranking.js.
