@@ -44,3 +44,7 @@ Tela cheia no iPhone: Compartilhar > Adicionar a Tela de Inicio.
 
 GRAFICOS
 Em Menu > Graficos: Automatica, Alta, Media ou Baixa. O desfoque de movimento liga e desliga ali.
+
+RANKING
+O nome e pedido na abertura e fica salvo no navegador. Endereco e chave publica do Supabase: ranking.js.
+O banco foi criado com ferramentas/ranking.sql.
