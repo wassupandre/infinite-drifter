@@ -1,0 +1,22 @@
+{
+ "name": "Mustang Drift",
+ "short_name": "Mustang Drift",
+ "lang": "pt-BR",
+ "start_url": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#1d1512",
+ "theme_color": "#1d1512",
+ "icons": [
+  {
+   "src": "icone.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icone512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

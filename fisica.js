@@ -178,23 +178,30 @@
       this.pirueta = this.novaPirueta(lado, 0.95); if (this.flip) this.flip.junto = this.pirueta.junto = true; return true;
     }
     // Flip: dá um pulo (se estiver no chão) e gira 360° no eixo do comprimento. lado: +1 kickflip, -1 heelflip
-    flipa(lado) {
+    // duplo: 720°, com pulo mais alto
+    flipa(lado, duplo = false) {
       if (this.flip || this.loop || this.capota || this.caindo || this.vel < 8) return false;
-      const ar = this.noAr && this.origem === 'rampa';
-      if (!this.noAr) { this.noAr = true; this.origem = 'pulo'; this.vy = this.rampa ? Math.max(this.rampa.canion ? 0 : 4.9, Math.min(this.vel, this.rampa.canion ? this.rampa.canion.vmin * 1.15 : 99) * this.rampa.alt / this.rampa.comp) : 4.9; if (this.rampa) { this.voo = this.rampa.canion || null; this.origem = 'rampa'; } this.y = Math.max(this.y, 0.01); this.rampa = null; this.ar = this.arDist = 0; }
-      this.flip = { t: 0, T: ar ? 0.7 : 0.82, lado, ar, junto: false };
+      const ar = this.noAr && this.origem === 'rampa', pulo = duplo ? 6.7 : 4.9;
+      if (!this.noAr) { const R = this.rampa; this.noAr = true; this.origem = 'pulo'; this.vy = R ? Math.max(R.canion ? 0 : pulo, Math.min(this.vel, R.canion ? R.canion.vmin * 1.15 : 99) * R.alt / R.comp) : pulo; if (R) { this.voo = R.canion || null; this.origem = 'rampa'; } this.y = Math.max(this.y, 0.01); this.rampa = null; this.ar = this.arDist = 0; }
+      else if (duplo && !this.voo) this.vy += 1.8; // no desfiladeiro o double não dá altura extra
+      this.flip = { t: 0, T: duplo ? (ar ? 1.05 : 1.2) : ar ? 0.7 : 0.82, lado, ar, junto: false, voltas: duplo ? 2 : 1 };
       if (this.pirueta && !this.pirueta.oleo) this.flip.junto = this.pirueta.junto = true;
       return true;
     }
-    passoFlip(dt) {
-      const q = this.flip; if (!q) return; q.t += dt; const f = Math.min(1, q.t / q.T); this.rol = q.lado * 2 * Math.PI * f * f * (3 - 2 * f);
-      if (f >= 1) { this.flip = null; this.rol = 0; this.flipOk = { ar: q.ar, junto: q.junto, lado: q.lado }; }
+    // Segundo toque no meio do flip: emenda mais uma volta, continuando do ângulo em que está
+    dobraFlip() {
+      const q = this.flip; if (!q || q.voltas > 1) return false; const f = Math.min(1, q.t / q.T), r = f * f * (3 - 2 * f) / 2; let a = 0, b = 1; for (let k = 0; k < 20; k++) { const m = (a + b) / 2; if (m * m * (3 - 2 * m) < r) a = m; else b = m; }
+      q.voltas = 2; q.T = q.ar ? 1.05 : 1.2; q.t = a * q.T; if (!this.voo) this.vy += 1.8; return true;
     }
+    passoFlip(dt) {
+      const q = this.flip; if (!q) return; q.t += dt; const f = Math.min(1, q.t / q.T); this.rol = q.lado * q.voltas * 2 * Math.PI * f * f * (3 - 2 * f);
+      if (f >= 1) this.fechaFlip(q);
+    }
+    fechaFlip(q) { this.flip = null; this.rol = 0; this.flipOk = { ar: q.ar, junto: q.junto, lado: q.lado, voltas: q.voltas }; }
     // Tocou o chão no meio do giro: perto do fim ainda salva, senão cai torto
     pousaFlip() {
-      const q = this.flip; if (!q) return false; const salva = Math.abs(this.rol) > 2 * Math.PI - 0.9; this.flip = null; this.rol = 0;
-      if (salva) { this.flipOk = { ar: q.ar, junto: q.junto, lado: q.lado }; return false; }
-      this.vx *= 0.6; this.vz *= 0.6; this.sabao = 1; return true;
+      const q = this.flip; if (!q) return false; if (Math.abs(this.rol) > q.voltas * 2 * Math.PI - 0.9) { this.fechaFlip(q); return false; }
+      this.flip = null; this.rol = 0; this.vx *= 0.6; this.vz *= 0.6; this.sabao = 1; return true;
     }
     novaPirueta(lado, T) { return { t: 0, lado, T, ini: this.deslize, fim: this.deslize, r: this.r, w: this.w, est: this.esterco, vol: this.volante, curva: clamp(this.curvaR, -0.9, 0.9), ar: this.noAr && this.origem === 'rampa', junto: false }; }
     // Óleo: roda sem querer, perde velocidade, quase não obedece ao volante e sai torto

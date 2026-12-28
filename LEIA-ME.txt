@@ -12,6 +12,7 @@ A D / setas             virar
 Espaco                  freio de mao
 Q, E ou Shift           360
 F ou X                  kickflip (virando a direita, heelflip)
+F, F ou G               double flip (libera a cada 50 mil pontos, um uso)
 C                       camera
 R                       reposicionar / recomecar
 M, B, N                 som: tudo, carro, ambiente
@@ -23,6 +24,7 @@ index.html      tela, graficos, regras e pontuacao
 fisica.js       fisica do carro, do drift e das manobras
 infinito.js     gerador da pista infinita
 mapas.js        deserto, selva e neve
+visual.js       relevo, ceu, sombras, reflexo, luz volumetrica, desfoque e cor
 motor.js        som do motor, batidas e explosao
 ambiente.js     sons ambientes de cada mapa
 controle.js     leitura de controles
@@ -34,3 +36,11 @@ OBSERVACOES
 - Os recordes ficam salvos no navegador deste computador. Os da versao
   online nao vem junto.
 - O modelo original (.obj, 107 MB) nao esta incluido por causa do tamanho.
+
+CELULAR
+Botoes na tela; arraste do Gas para o Mao e os dois ficam apertados.
+Setas na direita, pedais e manobras na esquerda. Menu no canto superior direito. Com um controle conectado, os botoes somem.
+Tela cheia no iPhone: Compartilhar > Adicionar a Tela de Inicio.
+
+GRAFICOS
+Em Menu > Graficos: Automatica, Alta, Media ou Baixa. O desfoque de movimento liga e desliga ali.

@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <title>Mustang Drift</title>
 <meta name="claude:search" content="Jogo de drift 3D em português com um Mustang vermelho visto de cima e por trás. O jogador acelera, puxa o freio de mão e segura o carro de lado ao entardecer. No modo Infinito a pista é gerada à frente, com curvas mais fechadas, colinas, viadutos, pontes, rampas, desfiladeiros, loops, bifurcações e obstáculos, enquanto uma parede de poeira persegue; há também um circuito. Três mapas: deserto, selva e neve. Tem ajustes de física, tempo de volta, som e controles por teclado, toque ou controle, com botões configuráveis e vibração. Estilo jogo de rali arcade.">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mustang Drift"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1d1512">
+<link rel="apple-touch-icon" href="icone.png">
 <link rel="stylesheet" href="lib/fonte.css">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{color-scheme:dark;--ink:#fff6e6;--red:#e2231a;--bg:#4a3626;--cream:#f7eedd;--dark:#1d1512}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -30,19 +33,16 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 #nuvem{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(120% 90% at 50% 0,#0000 45%,var(--nuvem,#a87440e6) 100%)}
 #fim{position:fixed;left:50%;top:max(12px,9vh);transform:translateX(-50%);width:min(440px,calc(100vw - 32px));padding:26px 28px 28px;background:var(--cream);color:var(--dark)}
 #fim h2{margin:0;font-size:22px}#fim>b{display:block;font-size:76px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}#fim p{margin:0 0 6px}#frec{font-weight:700;margin-bottom:18px!important}#fim .go:not(.dois){color:#fff}#fim .dois{background:#e4d6bd}
-#painel{right:12px;bottom:10px;width:190px;height:190px}
-#painel canvas{width:100%;height:100%}
-#menu{position:fixed;right:12px;top:12px;display:flex;gap:6px}
-#menu button{height:44px;padding:0 14px;background:#1d1512c4;font-weight:700}
-#menu button:hover{background:var(--red)}
+.jogo #kmh{display:block}#kmh{display:none;right:18px;bottom:66px;font-size:18px;font-weight:700}#kmh b{font-size:34px;font-weight:900}#vma{margin-left:10px;color:#ffc27a}
+#fps{right:72px;top:16px;font-size:13px;line-height:36px}
+#baj{position:fixed;z-index:6;right:12px;top:12px;width:48px;height:48px;display:grid;place-items:center;background:#1d1512a6;border-radius:50%}#baj:hover{background:var(--red)}#baj svg,#toque svg{width:48%;fill:currentColor;pointer-events:none}
 #toque{display:none}
 #toque button{position:fixed;width:76px;height:76px;border-radius:50%;background:#1d15128c;border:2px solid #fff8;font-weight:700;font-size:15px;touch-action:none}
 #toque button.on{background:var(--red)}
 #t3{left:14px;bottom:112px}#t4{left:102px;bottom:112px}#toque .sem{opacity:.4}
-.carga{right:214px;bottom:22px;width:96px;height:44px;text-shadow:none;background:linear-gradient(90deg,#e0a45c var(--c,0%),#1d1512c4 var(--c,0%));display:grid;place-items:center}.carga b{font-size:22px;font-weight:900}.carga.ok{background:var(--cream);color:var(--dark)}#gflip{bottom:72px}.touch .carga{display:none}
+.carga{right:18px;bottom:16px;width:92px;height:44px;text-shadow:none;background:linear-gradient(90deg,#e0a45c var(--c,0%),#1d1512c4 var(--c,0%));display:grid;place-items:center}.carga b{font-size:22px;font-weight:900}.carga.ok{background:var(--cream);color:var(--dark)}#gflip{right:116px}#gduplo{right:214px}#gduplo.ok{background:var(--red);color:#fff}#toque .duplo{background:var(--red)}.touch .carga{display:none}
 #te{left:14px;bottom:24px}#td{left:102px;bottom:24px}#tg{right:14px;bottom:24px;height:104px!important;border-radius:38px!important}#tf{right:102px;bottom:24px}#tm{right:102px;bottom:112px}
 .touch.jogo #toque{display:block}
-.touch #painel{bottom:auto;top:62px;width:118px;height:118px;right:8px}
 .touch #pontos{top:66px}.touch #pontos b{font-size:40px}.touch #ang{width:130px}
 #inicio{position:fixed;inset:0;display:flex;align-items:flex-end;padding:clamp(20px,5vw,56px);background:linear-gradient(90deg,#1d1512d9,#1d151200 72%)}
 #inicio h1{margin:0;font-size:clamp(52px,9vw,104px);font-weight:900;line-height:.88;text-transform:none}
@@ -51,7 +51,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 22px;font
 dt{font-weight:700}dd{margin:0}
 .go{background:var(--red);height:56px;padding:0 34px;font-size:21px;font-weight:700}
 .go:hover{background:#ff3a2e}#mapas{display:flex;gap:8px;margin:0 0 14px}#mapas button{width:104px;padding:0 0 8px;background:#1d1512c4;font-weight:700;font-size:15px;outline-offset:3px}#mapas i{display:block;height:44px;margin-bottom:7px;background:linear-gradient(168deg,var(--a) 0 52%,var(--b) 53%)}#mapas button.on{background:var(--cream);color:var(--dark);box-shadow:0 0 0 3px var(--red)}.modos{display:flex;gap:8px;flex-wrap:wrap}.dois{background:#f7eedd;color:var(--dark)}.dois:hover{background:#fff}#inicio #expl{font-size:15px;margin:12px 0 0;max-width:46ch}
-#ajustes{position:fixed;right:12px;top:64px;width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 76px);overflow:auto;background:var(--cream);color:var(--dark);padding:16px;touch-action:pan-y}
+#ajustes{position:fixed;z-index:5;right:12px;top:68px;width:min(340px,calc(100vw - 24px));max-height:calc(100% - 80px);overflow:auto;background:var(--cream);color:var(--dark);padding:16px;touch-action:pan-y}
 #ajustes h2{margin:0 0 10px;font-size:20px}
 #ajustes label{display:grid;grid-template-columns:1fr auto;margin-top:10px;font-weight:700;font-size:15px}
 #ajustes small{grid-column:1/-1;font-weight:500;font-size:13px;line-height:1.3}
@@ -59,15 +59,48 @@ dt{font-weight:700}dd{margin:0}
 #pre{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 #pre button{height:44px;background:#e4d6bd;font-weight:700;font-size:14px}
 #pre button.on{background:var(--red);color:#fff}
-#ajustes .sub{margin:20px 0 4px}#ectl{margin:0 0 10px;font-size:15px;line-height:1.35}.bts{display:flex;flex-wrap:wrap;gap:6px}.bts button{flex:1 1 auto;height:44px;padding:0 12px;background:#e4d6bd;font-weight:700;font-size:14px}.bts button:disabled{opacity:.5;cursor:default}
-#ajustes .bts .off{background:#5a4a3c;color:#fff}#ajustes input:disabled{opacity:.4}
+#acoes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}#acoes button{height:46px;background:#e4d6bd;font-weight:700;font-size:15px}#acoes #bcont{grid-column:1/-1;background:var(--red);color:#fff}body:not(.jogo) :is(#bcont,#bres){display:none}#ajustes details{border-top:1px solid #1d151233}#ajustes details[open]{padding-bottom:14px}#ajustes summary{height:46px;line-height:46px;font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}#ajustes summary::-webkit-details-marker{display:none}#ajustes summary::after{content:'+';font-size:22px}#ajustes details[open] summary::after{content:'−'}.aberto #toque,.aberto #aviso,.aberto .carga{visibility:hidden}#ectl{margin:0 0 10px;font-size:15px;line-height:1.35}.bts{display:flex;flex-wrap:wrap;gap:6px}.bts button{flex:1 1 auto;height:44px;padding:0 12px;background:#e4d6bd;font-weight:700;font-size:14px}.bts button:disabled{opacity:.5;cursor:default}
+#graf{display:grid;grid-template-columns:1fr 1fr}#graf .on{background:var(--red);color:#fff}#notag{margin:8px 0;font-size:13px;line-height:1.3}#ajustes .bts .off{background:#5a4a3c;color:#fff}#ajustes input:disabled{opacity:.4}
 #assist{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 32px));padding:22px;background:var(--cream);color:var(--dark);text-align:center}#assist p{margin:6px 0 18px;font-size:18px}#assist b{display:block;font-size:32px;font-weight:900;line-height:1.1}#assist button{height:44px;padding:0 22px;background:#e4d6bd;font-weight:700}
 #carga{position:fixed;left:0;right:0;bottom:0;padding:10px 18px;background:var(--dark)}
-@media(max-width:720px){#tempo,.claro #tempo{left:12px;top:64px}#tempo b{font-size:22px}#pontos{top:118px!important}#pontos b{font-size:40px}#painel{width:140px;height:140px}.carga{right:160px}#poe{width:104px}#menu{left:12px;gap:4px}#menu button{flex:1 1 auto;padding:0 4px;font-size:13px}}
+@media(max-width:720px){#tempo,.claro #tempo{left:12px;top:64px}#tempo b{font-size:22px}#pontos{top:118px!important}#pontos b{font-size:40px}#poe{width:104px}}
 @media(max-height:720px){#inicio{padding-block:18px;overflow:auto;align-items:safe end}#inicio h1{font-size:52px}#inicio p{margin:8px 0 10px}dl{gap:2px 14px;font-size:14px;margin-bottom:12px}#mapas i{height:30px;margin-bottom:5px}#mapas{margin-bottom:10px}.go{height:48px}}
 @media(max-height:560px){#inicio .dica{display:none}#inicio dl{grid-template-columns:auto 1fr auto 1fr;max-width:640px}#inicio h1 br{display:none}}
 .claro #inicio{background:linear-gradient(90deg,#141b24f0,#141b2499 45%,#141b2400 85%)}
 @media(max-width:720px){.claro #inicio{background:linear-gradient(0deg,#141b24ee,#141b24aa 55%,#141b2400 92%)}}
+@media(max-width:720px){#aviso{white-space:normal;width:calc(100vw - 32px);text-align:center;font-size:22px;line-height:1.2}.claro #aviso{width:auto;max-width:calc(100vw - 32px)}}
+/* Celular: só o essencial na tela; o resto fica no menu de pausa */
+.so-toque,#telacheia{display:none}
+.touch{--e:max(14px,env(safe-area-inset-left,0px));--d:max(14px,env(safe-area-inset-right,0px));--t:max(10px,env(safe-area-inset-top,0px));--b:max(14px,env(safe-area-inset-bottom,0px));-webkit-touch-callout:none}
+.touch .so-toque{display:block}
+.touch #melhor,.touch #tempo br,.touch #rec{display:none}
+.touch .hud{text-shadow:0 0 2px #14100d,0 0 5px #14100dcc,0 1px 2px #14100d}
+.touch #tempo,.touch.claro #tempo{left:var(--e);top:var(--t);padding:0;background:none}.touch #tempo b{font-size:20px}
+.touch #poe{width:92px;height:5px;margin-top:4px}.touch #tempo:has(.perto) #rec{display:block;font-weight:700;font-size:14px;color:#ffb3a6}
+.touch #pontos,.touch.claro #pontos{top:var(--t)!important;padding:0;background:none}.touch #pontos b{font-size:32px}.touch #pontos span{display:block;font-size:15px;line-height:1.2}
+.touch #ang{width:110px;height:5px;margin-top:3px}.touch #pontos:not(.drift) :is(#sub,#ang){visibility:hidden}
+.touch #aviso,.touch.claro #aviso{top:calc(var(--t) + 58px);padding:0;background:none;font-size:19px}
+.touch #kmh{right:calc(var(--d) + 58px);top:var(--t);bottom:auto;height:48px;line-height:48px;font-size:13px}.touch #kmh b{font-size:20px}.touch #vma{margin-left:6px}
+.touch #baj{right:var(--d);top:var(--t)}.touch #fps{right:calc(var(--d) + 58px);top:calc(var(--t) + 34px);line-height:20px}
+.touch.acabou :is(#toque,#kmh){display:none!important}
+.touch #toque button{width:var(--w,64px);height:var(--w,64px)!important;border-radius:50%!important;padding:0;display:grid;place-items:center;background:#1d151259;border:1.5px solid #ffffff73;font-size:14px;text-shadow:0 0 4px #000}
+.touch #toque button::before{content:"";position:absolute;inset:-7px;border-radius:50%}
+.touch #toque button.on{background:#e2231ab3;border-color:#fff}
+/* Direção à direita; pedais e manobras à esquerda */
+.touch #te{--w:78px;left:auto;right:calc(var(--d) + 92px);bottom:var(--b)}.touch #td{--w:78px;left:auto;right:var(--d);bottom:var(--b)}
+.touch #toque :is(#t3,#t4){--w:52px}.touch #t3{left:calc(var(--e) + 6px);bottom:calc(var(--b) + 108px)}.touch #t4{left:calc(var(--e) + 156px);bottom:calc(var(--b) + 64px)}
+.touch #toque :is(#t3,#t4).sem{opacity:.75;background:conic-gradient(#e0a45cb3 var(--c,0%),#1d151259 0)}.touch #toque #t4.duplo{background:var(--red)}
+.touch #tg{--w:92px;right:auto;left:var(--e);bottom:var(--b)}.touch #tf{right:auto;left:calc(var(--e) + 106px);bottom:var(--b)}.touch #tm{right:auto;left:calc(var(--e) + 82px);bottom:calc(var(--b) + 78px)}
+.touch.auto #tg{display:none!important}.touch.auto #tm{--w:92px;left:var(--e);bottom:var(--b)}
+.touch.pad #toque{display:none}.touch.pad.jogo .carga{display:grid;right:var(--d)!important;width:64px;height:30px;bottom:var(--b)}.touch.pad .carga b{font-size:14px}.touch.pad #gflip{bottom:calc(var(--b) + 34px)!important}.touch.pad #gduplo{bottom:calc(var(--b) + 68px)!important}
+.touch.pad .carga{text-shadow:none!important}
+.touch #ajustes{right:var(--d);top:calc(var(--t) + 54px);max-height:calc(100% - var(--t) - var(--b) - 54px)}
+@media(orientation:landscape){.touch #ajustes{right:calc(var(--d) + 58px);top:var(--t);max-height:calc(100% - var(--t) - var(--b))}}
+.touch #inicio{padding-left:max(20px,var(--e));padding-right:var(--d);padding-bottom:max(18px,var(--b))}
+.touch #telacheia:not([hidden]){display:block;font-size:14px;margin:6px 0 0;max-width:72ch}
+@media(max-width:720px) and (orientation:portrait){.touch #aviso{top:calc(var(--t) + 78px)!important}.touch #kmh{right:auto;left:var(--e);top:calc(var(--t) + 38px);line-height:26px;height:26px}}
+@media(max-height:460px){#fim{top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 32px));padding:14px 22px 16px}#fim>b{font-size:46px}#fim h2{font-size:18px}#fim p{font-size:15px;line-height:1.3}#frec{margin-bottom:10px!important}#fim .go{height:44px;font-size:18px}
+.touch #inicio{align-items:safe center}.touch #inicio h1{font-size:40px}.touch #inicio #expl{margin-top:8px;font-size:14px}.touch #mapas{margin-top:10px}}
 </style>
 </head>
 <body>
@@ -80,10 +113,12 @@ dt{font-weight:700}dd{margin:0}
 <section id="fim" role="dialog" aria-label="Fim da corrida" hidden><h2 id="fcausa"></h2><b id="fpts"></b><p id="fdet"></p><p id="frec"></p><button class="go" id="fgo">De novo</button> <button class="go dois" id="fmenu">Início</button></section>
 <div class="hud carga" id="g360"><b>360</b></div>
 <div class="hud carga" id="gflip"><b>Flip</b></div>
-<div class="hud" id="painel"><canvas id="giro" width="380" height="380"></canvas></div>
+<div class="hud carga" id="gduplo"><b>Double</b></div>
+<div class="hud" id="kmh"><b id="vkm">0</b> km/h <b id="vma">1ª</b></div>
+<div class="hud" id="fps" hidden></div>
 
 <div id="toque" aria-label="Controles de toque">
-<button id="te" data-k="esq" aria-label="Virar à esquerda">◀</button><button id="td" data-k="dir" aria-label="Virar à direita">▶</button>
+<button id="te" data-k="esq" aria-label="Virar à esquerda"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></button><button id="td" data-k="dir" aria-label="Virar à direita"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></button>
 <button id="t3">360</button><button id="t4">Flip</button><button id="tm" data-k="mao">Mão</button><button id="tf" data-k="freio">Freio</button><button id="tg" data-k="gas">Gás</button>
 </div>
 
@@ -92,42 +127,55 @@ dt{font-weight:700}dd{margin:0}
 <h1>Mustang <br>Drift</h1>
 <p class="dica">Entre rápido, puxe o freio de mão e segure o carro de lado com o acelerador.</p>
 <dl id="ajtec">
-<dt>W / ↑</dt><dd>Acelerar</dd><dt>S / ↓</dt><dd>Frear e dar ré</dd><dt>A D / ← →</dt><dd>Virar</dd><dt>Espaço</dt><dd>Freio de mão</dd><dt>Q ou Shift</dt><dd>360 (1.000 pontos)</dd><dt>F</dt><dd>Kickflip; virando à direita, heelflip</dd><dt>C, R</dt><dd>Câmera, voltar à pista</dd><dt>M, B, N</dt><dd>Som: tudo, carro, ambiente</dd>
+<dt>W / ↑</dt><dd>Acelerar</dd><dt>S / ↓</dt><dd>Frear e dar ré</dd><dt>A D / ← →</dt><dd>Virar</dd><dt>Espaço</dt><dd>Freio de mão</dd><dt>Q ou Shift</dt><dd>360 (1.000 pontos)</dd><dt>F</dt><dd>Kickflip; virando à direita, heelflip</dd><dt>F, F ou G</dt><dd>Double flip (a cada 50 mil pontos)</dd><dt>C, R, Esc</dt><dd>Câmera, voltar à pista, menu</dd><dt>M, B, N</dt><dd>Som: tudo, carro, ambiente</dd>
 </dl>
 <dl id="ajctl" hidden>
-<dt>Gatilho direito</dt><dd>Acelerar</dd><dt>Gatilho esquerdo</dt><dd>Frear e dar ré</dd><dt>Analógico ou direcional</dt><dd>Virar</dd><dt>Botão de baixo ou R1</dt><dd>Freio de mão</dd><dt>Botão da esquerda ou L1</dt><dd>360 (1.000 pontos)</dd><dt>Botão da direita</dt><dd>Kickflip ou heelflip</dd><dt>Botão de cima</dt><dd>Trocar câmera</dd><dt>Select e Start</dt><dd>Reposicionar e ajustes</dd>
+<dt>Gatilho direito</dt><dd>Acelerar</dd><dt>Gatilho esquerdo</dt><dd>Frear e dar ré</dd><dt>Analógico ou direcional</dt><dd>Virar</dd><dt>Botão de baixo ou R1</dt><dd>Freio de mão</dd><dt>Botão da esquerda ou L1</dt><dd>360 (1.000 pontos)</dd><dt>Botão da direita</dt><dd>Kickflip ou heelflip</dd><dt>Duas vezes</dt><dd>Double flip (a cada 50 mil pontos)</dd><dt>Botão de cima</dt><dd>Trocar câmera</dd><dt>Select e Start</dt><dd>Reposicionar e menu</dd>
 </dl>
 <div id="mapas" role="group" aria-label="Escolha o mapa"><button data-m="deserto" style="--a:#d39a5c;--b:#7a5237"><i></i>Deserto</button><button data-m="selva" style="--a:#5f9a3a;--b:#1f4a2a"><i></i>Selva</button><button data-m="gelo" style="--a:#f3f8fc;--b:#7fa6c6"><i></i>Neve</button></div>
 <div class="modos"><button class="go" id="go" disabled>Carregando</button><button class="go dois" id="goc" disabled>Circuito</button></div>
 <p id="expl">Infinito: a pista muda a cada tentativa e fica mais difícil. Fuja da <span id="xper">poeira</span>; uma batida forte encerra.</p>
+<p id="telacheia" hidden>Tela cheia no iPhone: toque em Compartilhar e em Adicionar à Tela de Início.</p>
 </div>
 </section>
 
-<nav id="menu"><button id="bini" hidden>Início</button><button id="bcam">Câmera</button><button id="bres">Reposicionar</button><button id="bsom">Som</button><button id="baj" aria-expanded="false" aria-controls="ajustes">Ajustes</button></nav>
-<aside id="ajustes" hidden>
-<h2>Física do drift</h2>
-<div id="pre"><button data-p="facil">Fácil</button><button data-p="equilibrado">Médio</button><button data-p="livre">Livre</button></div>
-<div id="sl"></div>
-<label for="lbat">Impacto que encerra<output id="obat"></output><input type="range" id="lbat" min="6" max="40" step="1"><small>Modo Infinito. Vale para qualquer lado do carro. Mais baixo é mais difícil; acima de 16 não conta para o recorde.</small></label>
-<h2 class="sub">Som</h2>
+<button id="baj" aria-expanded="false" aria-controls="ajustes" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 5h18v2.6H3zM3 10.7h18v2.6H3zM3 16.4h18V19H3z"/></svg></button>
+<aside id="ajustes" aria-label="Menu" hidden>
+<div id="acoes"><button id="bcont">Continuar</button><button id="bres">Recomeçar</button><button id="bini" hidden>Início</button><button id="bcam">Câmera</button><button id="bsom">Som</button></div>
+<details open><summary>Gráficos</summary>
+<div id="graf" class="bts"><button data-q="auto">Automática</button><button data-q="2">Alta</button><button data-q="1">Média</button><button data-q="0">Baixa</button></div>
+<p id="notag"></p>
+<div class="bts"><button id="bborra"></button><button id="bfps"></button></div>
+</details>
+<details class="so-toque"><summary>Toque</summary><div class="bts"><button id="bauto"></button></div></details>
+<details><summary>Som</summary>
 <div class="bts"><button id="bmc">Carro: ligado</button><button id="bma">Ambiente: ligado</button></div>
 <label for="vmotor">Volume do motor<output id="ovm"></output><input type="range" id="vmotor" min="0" max="1.4" step="0.05"></label>
 <label for="vamb">Volume do ambiente<output id="oamb"></output><input type="range" id="vamb" min="0" max="2" step="0.1"></label>
-<h2 class="sub">Controle</h2>
+</details>
+<details><summary>Física e dificuldade</summary>
+<div id="pre"><button data-p="facil">Fácil</button><button data-p="equilibrado">Médio</button><button data-p="livre">Livre</button></div>
+<div id="sl"></div>
+<label for="lbat">Impacto que encerra<output id="obat"></output><input type="range" id="lbat" min="6" max="40" step="1"><small>Modo Infinito. Vale para qualquer lado do carro. Mais baixo é mais difícil; acima de 16 não conta para o recorde.</small></label>
+<div class="bts" style="margin-top:10px"><button id="blivre"></button></div>
+</details>
+<details><summary>Controle</summary>
 <p id="ectl" role="status"></p>
 <div class="bts"><button id="bmap">Configurar botões</button><button id="bpad">Botões padrão</button><button id="bvib">Vibração: ligada</button></div>
+</details>
 </aside>
 <div id="assist" role="dialog" aria-label="Configurar controle" hidden><span id="conta"></span><p>No controle, acione<b id="passo"></b></p><button id="canc">Cancelar</button></div>
 <div id="carga" hidden></div>
 
-<script src="lib/three.js"></script>
 <script src="fisica.js"></script>
 <script src="ambiente.js"></script>
 <script src="mapas.js"></script>
+<script src="visual.js"></script>
 <script src="infinito.js"></script>
 <script src="motor.js"></script>
 <script src="controle.js"></script>
 <script src="car.js"></script>
+<script src="lib/three.js"></script>
 <script type="module">
 const T = window.THREE; // versão local da biblioteca Three.js 0.187.0
 const $ = i => document.getElementById(i), { Carro, Pista, PRESETS, TRACADO, piloto, clamp } = Drift;
@@ -135,25 +183,21 @@ const mem = { ler: (k, p) => { try { return JSON.parse(localStorage.getItem('mdr
 let semente = 7; const rnd = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
 
 // ================= Cena =================
-const R = new T.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' });
-let dpr = Math.min(devicePixelRatio || 1, 1.75);
+const R = new T.WebGLRenderer({ canvas: $('c'), antialias: (() => { try { return localStorage.getItem('mdrift.grafico') === '0'; } catch { return false; } })(), // com o pós-processamento ligado, a suavização é feita no alvo da cena
+  powerPreference: 'high-performance' });
+let dpr = Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1.5 : 1.75);
 R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap;
-R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.22;
 const cena = new T.Scene(); cena.background = new T.Color(0xb3957a); cena.fog = new T.Fog(0xb3957a, 70, 260);
 const cam = new T.PerspectiveCamera(42, 1, .5, 420);
 const ceu = new T.HemisphereLight(0xf0dcc8, 0x5d5048, 1.15); cena.add(ceu);
 const sol = new T.DirectionalLight(0xffc896, 2.9); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
-Object.assign(sol.shadow.camera, { left: -38, right: 38, top: 38, bottom: -38, near: 1, far: 160 }); sol.shadow.bias = -.0006; sol.shadow.normalBias = .04;
+sol.matrixAutoUpdate = true; Object.assign(sol.shadow.camera, { left: -38, right: 38, top: 38, bottom: -38, near: 1, far: 160 }); sol.shadow.bias = -.0006; sol.shadow.normalBias = .04; sol.shadow.radius = 2.2;
 cena.add(sol, sol.target);
 const SOL = new T.Vector3(-46, 40, 30);
 
-// Reflexos na lataria: um céu de entardecer simples
-{ const s = new T.Scene(); const g = new T.SphereGeometry(50, 32, 16), cor = [], p = g.attributes.position, a = new T.Color(0x5b6f94), b = new T.Color(0xffc080), d = new T.Color(0x4a3524);
-  for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 50, c = y < 0 ? d : b.clone().lerp(a, Math.min(1, y * 1.6)); cor.push(c.r, c.g, c.b); }
-  g.setAttribute('color', new T.Float32BufferAttribute(cor, 3)); s.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
-  const l = new T.Mesh(new T.BoxGeometry(18, 10, 1), new T.MeshBasicMaterial({ color: new T.Color(9, 6, 3.4) })); l.position.set(-30, 20, 18); l.lookAt(0, 0, 0); s.add(l);
-  const pm = new T.PMREMGenerator(R); cena.environment = pm.fromScene(s, .02).texture; cena.environmentIntensity = .55; }
-
+const reduz = matchMedia('(prefers-reduced-motion:reduce)').matches, farol = new T.SpotLight(0xffe2ad, 260, 34, .5, .75, 1.5); farol.position.set(0, 1.3, -2); farol.target.position.set(0, 0, -11);
+const V = criaVisual(T, R, cena, cam, { sol, farol, toque: matchMedia('(pointer:coarse)').matches });
 function tela(n, f) { const c = document.createElement('canvas'); c.width = c.height = n; f(c.getContext('2d'), n); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; t.colorSpace = T.SRGBColorSpace; return t; }
 const grao = (g, n, q, cores, a, t) => { for (let i = 0; i < q; i++) { g.fillStyle = cores[rnd() * cores.length | 0]; g.globalAlpha = a * rnd(); const s = t * (.4 + rnd()); g.fillRect(rnd() * n, rnd() * n, s, s); } g.globalAlpha = 1; };
 
@@ -195,15 +239,15 @@ const LARGADA = circuito.perto(0, 20).i;
     if (k > 1 / 75) { o.position.y = .4; o.updateMatrix(); blocos.push([o.matrix.clone(), i % 2]); }
     else { for (const y of [.5, .95]) { o.position.y = y; o.updateMatrix(); ripas.push([o.matrix.clone()]); } o.position.set(x, .6, z); o.scale.set(1, 1, 1); o.rotation.z = (rnd() - .5) * .12; o.updateMatrix(); postes.push([o.matrix.clone()]); }
   }
-  const inst = (g, m, L, cor) => { const I = new T.InstancedMesh(g, m, L.length); L.forEach((e, i) => { I.setMatrixAt(i, e[0]); if (cor) I.setColorAt(i, cor(e, i)); }); I.castShadow = I.receiveShadow = true; I.frustumCulled = false; gCirc.add(I); return I; };
+  const inst = (g, m, L, cor) => { const I = new T.InstancedMesh(g, m, L.length); L.forEach((e, i) => { I.setMatrixAt(i, e[0]); if (cor) I.setColorAt(i, cor(e, i)); }); I.castShadow = I.receiveShadow = true; I.frustumCulled = false; I.layers.enable(1); gCirc.add(I); return I; };
   const vm = new T.Color(0xc9241b), br = new T.Color(0xf0e6d6), mad = new T.MeshStandardMaterial({ color: 0x5b3f29, roughness: 1 });
   Object.assign(MP, { mad, vm, br, cz: new T.Color(0xb9b2a6), bloco: new T.MeshStandardMaterial({ roughness: .6 }), solta: new T.MeshStandardMaterial({ flatShading: true, roughness: 1 }), gB: new T.BoxGeometry(.42, .8, .98), gP: new T.BoxGeometry(.16, 1.25, .16), gR: new T.BoxGeometry(.07, .13, 1.02), gPedra: new T.IcosahedronGeometry(1, 0), gMoita: new T.IcosahedronGeometry(1, 1) });
-  inst(new T.BoxGeometry(.42, .8, .98), new T.MeshStandardMaterial({ roughness: .6 }), blocos, e => e[1] ? vm : br);
+  inst(MP.gB, MP.bloco, blocos, e => e[1] ? vm : br);
   inst(new T.BoxGeometry(.16, 1.25, .16), mad, postes); inst(new T.BoxGeometry(.07, .13, 1.02), mad, ripas);
 
 }
 // Vegetação e pedras de um trecho, fora da pista e longe de qualquer outra curva
-MP.flora = new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .95, side: T.DoubleSide, envMapIntensity: .4 });
+MP.flora = V.vivo(new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .95, side: T.DoubleSide, envMapIntensity: .6 }), { folha: true });
 function planta(pt, i0, n, G, t, jan) { const o = new T.Object3D(), todos = pt === circuito, a0 = todos ? 0 : Math.max(pt.base, i0 - jan), a1 = todos ? pt.n : Math.min(pt.fim, i0 + n + jan);
   for (const e of floraDe(t)) { const L = [];
     for (let k = 0; k < e.dens; k++) { const p = pt.em(i0 + (Math.random() * n | 0)), lim = p.lim ?? LIM, l = (Math.random() < .5 ? 1 : -1) * ((lim > 20 ? 9 : lim) + e.min + (p.y ? Math.min(p.y, PILAR) * 1.5 : 0) + Math.random() ** 1.4 * (e.perto ? 20 : 46)), x = p.x + p.ex * l, z = p.z + p.ez * l, d2 = ((lim > 20 ? 9 : lim) + e.min - .4 + (p.y ? Math.min(p.y, PILAR) * 1.5 : 0)) ** 2; let ok = true;
@@ -212,7 +256,7 @@ function planta(pt, i0, n, G, t, jan) { const o = new T.Object3D(), todos = pt =
         for (const L of pt.loops) if (L.x != null && Math.hypot(x - (L.x + L.sx) / 2, z - (L.z + L.sz) / 2) < (e.perto ? 17 : 30)) ok = false; }
       if (!ok) continue;
       const s = e.esc(), u = Math.random(); o.position.set(x, s * e.y, z); o.rotation.set(e.livre ? u * 3 : (u - .5) * .12, u * 37, e.livre ? u * 5 : (.5 - u) * .1); o.scale.set(s, e.livre ? s * .8 : s, s); o.updateMatrix(); L.push([o.matrix.clone(), e.cor(u).clone()]); }
-    if (!L.length) continue; const I = new T.InstancedMesh(e.g, MP.flora, L.length); L.forEach((v, i) => { I.setMatrixAt(i, v[0]); I.setColorAt(i, v[1]); }); I.castShadow = !e.perto; I.receiveShadow = true; I.computeBoundingSphere(); G.add(I); } }
+    if (!L.length) continue; const I = new T.InstancedMesh(e.g, MP.flora, L.length); L.forEach((v, i) => { I.setMatrixAt(i, v[0]); I.setColorAt(i, v[1]); }); I.castShadow = !e.perto; I.receiveShadow = true; Object.assign(I.userData, { cheia: e.g, leve: MAPAS.leve(e.g), miudo: !!e.perto }); I.layers.enable(1); I.computeBoundingSphere(); G.add(I); } }
 
 // ================= Carro =================
 const M = {
@@ -227,17 +271,19 @@ const carro3d = new T.Group(), corpo = new T.Group(), rodas = {}; carro3d.add(co
 { const b = Uint8Array.from(atob(CAR.data), c => c.charCodeAt(0)).buffer, G = {}, MR = {}; CAR.data = null; // MR: materiais das rodas, visíveis dos dois lados
   for (const p of CAR.parts) { const g = new T.BufferGeometry(), src = new Int16Array(b, p.p, p.v * 4), P = new Float32Array(p.v * 3);
     for (let i = 0; i < p.v; i++) for (let k = 0; k < 3; k++) P[i * 3 + k] = src[i * 4 + k] / 1e4;
-    g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(b, p.n, p.v * 4), 4, true)); g.setIndex(new T.BufferAttribute(new (p.b ? Uint32Array : Uint16Array)(b, p.x, p.i), 1));
+    g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(b, p.n, p.v * 4), 4, true)); const TI = p.b ? Uint32Array : Uint16Array, ix = new TI(p.i + p.z); ix.set(new TI(b, p.x, p.i)); ix.set(new TI(b, p.y, p.z), p.i); g.setIndex(new T.BufferAttribute(ix, 1)); g.userData.faixas = [p.i, p.z]; // completo e, em seguida, o leve
     const roda = p.g !== 'body', m = new T.Mesh(g, roda ? (MR[p.m] ??= Object.assign(M[p.m].clone(), { side: T.DoubleSide })) : M[p.m]); m.castShadow = ['paint', 'glass', 'matte'].includes(p.m); m.receiveShadow = true; (G[p.g] ??= new T.Group()).add(m); }
   corpo.add(G.body);
   // As rodas dianteiras do arquivo vêm esterçadas e bambeariam ao girar: usa as traseiras, que estão retas, nos dois eixos
-  for (const c in CAR.wheels) { const e = new T.Group(), s = new T.Group(), w = G.wheelB.clone(), pinca = G['calB' + c[1]]; if (c[1] === 'L') w.rotation.y = Math.PI; s.add(w); e.add(s); if (pinca) e.add(pinca.clone()); e.position.set(...CAR.wheels[c]); carro3d.add(e); rodas[c] = { e, s }; } }
+  for (const c in CAR.wheels) { const e = new T.Group(), s = new T.Group(), w = G.wheelB.clone(), pinca = G['calB' + c[1]]; if (c[1] === 'L') w.rotation.y = Math.PI; s.add(w); e.add(s); if (pinca) e.add(pinca.clone()); e.position.set(...CAR.wheels[c]); carro3d.add(e); rodas[c] = { e, s }; }
+  // Carro completo só na cena em qualidade Alta; sombra, reflexo e celular usam a versão leve (87 mil para 20 mil triângulos)
+  carro3d.traverse(m => { const f = m.geometry?.userData.faixas; if (!f) return; const usa = (g, leve) => { g.drawRange.start = leve ? f[0] : 0; g.drawRange.count = leve ? f[1] : f[0]; }; m.onBeforeRender = (R, cena, k, g) => usa(g, V.Q.carroLeve || k.layers.mask === 2); m.onBeforeShadow = (R, o, k, ks, g) => usa(g, true); }); }
 // Assoalho escuro com escapamento, visível nos flips
 { const f = new T.Mesh(new T.BoxGeometry(1.5, .05, 4.1), M.matte); f.position.set(0, .13, 0); corpo.add(f); for (const x of [-.32, .32]) { const e = new T.Mesh(new T.CylinderGeometry(.05, .05, 3, 10).rotateX(Math.PI / 2), M.chrome); e.position.set(x, .09, .6); corpo.add(e); } const t = new T.Mesh(new T.BoxGeometry(.3, .08, 2.6), M.disc); t.position.set(0, .1, .2); corpo.add(t); }
 // Lanternas traseiras (o modelo não trazia) e faróis
 const lant = new T.MeshStandardMaterial({ color: 0x5a0000, emissive: 0xff1408, emissiveIntensity: 1.2 });
 for (const s of [1, -1]) for (let k = 0; k < 3; k++) { const m = new T.Mesh(new T.BoxGeometry(.055, .17, .05), lant); m.position.set(s * (.5 + k * .1), .84, 2.412 - k * .005); m.rotation.x = -.54; corpo.add(m); }
-const farol = new T.SpotLight(0xffe2ad, 260, 34, .5, .75, 1.5); farol.position.set(0, 1.3, -2); farol.target.position.set(0, 0, -11); carro3d.add(farol, farol.target);
+carro3d.add(farol, farol.target); V.reflete(carro3d);
 
 // ================= Marcas de pneu =================
 const NM = 5000, mP = new Float32Array(NM * 12), mC = new Float32Array(NM * 16), mG = new T.BufferGeometry(); let mi = 0, mTot = 0;
@@ -261,10 +307,11 @@ function marca(id, x, z, a, y = 0) { // segmento entre a última posição da ro
 const NF = 420, fum = Array.from({ length: NF }, () => ({ t: 9, d: 1 })), fP = new Float32Array(NF * 3), fA = new Float32Array(NF * 4), fG = new T.InstancedBufferGeometry(); let fi = 0;
 fG.setAttribute('position', new T.Float32BufferAttribute([-.5, -.5, 0, .5, -.5, 0, .5, .5, 0, -.5, .5, 0], 3)); fG.setIndex([0, 1, 2, 0, 2, 3]); fG.instanceCount = NF;
 fG.setAttribute('o', new T.InstancedBufferAttribute(fP, 3)); fG.setAttribute('a', new T.InstancedBufferAttribute(fA, 4)); // tamanho, opacidade, rotação, poeira
-const fM = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { fu: { value: new T.Vector3() }, po: { value: new T.Vector3() }, l: { value: 1 }, m: { value: tela(128, (g, n) => { g.clearRect(0, 0, n, n); for (let i = 0; i < 46; i++) { const r = rnd() ** .7 * n * .24, w = rnd() * 6.3, x = n / 2 + Math.cos(w) * r, y = n / 2 + Math.sin(w) * r, s = n * (.1 + rnd() * .14), l = g.createRadialGradient(x, y, 0, x, y, s); l.addColorStop(0, 'rgba(255,255,255,.2)'); l.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = l; g.fillRect(0, 0, n, n); } }) } },
-  vertexShader: 'attribute vec4 a;attribute vec3 o;varying vec4 v;varying vec2 q;void main(){v=a;q=position.xy;vec4 p=modelViewMatrix*vec4(o,1.);p.xy+=position.xy*a.x;gl_Position=projectionMatrix*p;}',
-  fragmentShader: 'uniform sampler2D m;uniform float l;uniform vec3 fu,po;varying vec4 v;varying vec2 q;void main(){vec2 p=q;float c=cos(v.z),s=sin(v.z);float k=texture2D(m,mat2(c,-s,s,c)*p+.5).a*smoothstep(.5,.38,length(p));gl_FragColor=vec4(mix(mix(fu,po,min(v.w,1.))*l,vec3(.035,.03,.028),clamp(v.w-1.,0.,1.)),k*v.y);\n#include <colorspace_fragment>\n}' });
-{ const m = new T.Mesh(fG, fM); m.frustumCulled = false; m.renderOrder = 3; cena.add(m); }
+const VFUM = 'attribute vec4 a;attribute vec3 o;varying vec4 v;varying vec2 q;void main(){v=a;q=position.xy;vec4 p=modelViewMatrix*vec4(o,1.);p.xy+=position.xy*a.x;gl_Position=projectionMatrix*p;}';
+const fM = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { Lv: { value: new T.Vector3() }, Lc: { value: new T.Color(1, 1, 1) }, piso: { value: 0 }, fu: { value: new T.Vector3() }, po: { value: new T.Vector3() }, l: { value: 1 }, m: { value: tela(128, (g, n) => { g.clearRect(0, 0, n, n); for (let i = 0; i < 46; i++) { const r = rnd() ** .7 * n * .24, w = rnd() * 6.3, x = n / 2 + Math.cos(w) * r, y = n / 2 + Math.sin(w) * r, s = n * (.1 + rnd() * .14), l = g.createRadialGradient(x, y, 0, x, y, s); l.addColorStop(0, 'rgba(255,255,255,.2)'); l.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = l; g.fillRect(0, 0, n, n); } }) } },
+  vertexShader: VFUM.replace('varying vec2 q;', 'varying vec2 q;varying float hp;uniform float piso;').replace('gl_Position', 'hp=o.y+position.y*a.x*.8-piso;gl_Position'),
+  fragmentShader: 'uniform sampler2D m;uniform float l;uniform vec3 fu,po,Lv,Lc;varying vec4 v;varying vec2 q;varying float hp;void main(){vec2 p=q;float r=length(p),c=cos(v.z),s=sin(v.z);float t=texture2D(m,mat2(c,-s,s,c)*p+.5).a,k=t*smoothstep(.5,.34,r)*smoothstep(-.25,.45,hp);vec3 n=normalize(vec3(p*2.2+(t-.5)*.5,sqrt(max(.04,1.-r*r*4.))));float d=max(0.,dot(n,Lv)),z=pow(max(0.,-Lv.z),3.)*(1.-t);vec3 cor=mix(mix(fu,po,min(v.w,1.)),vec3(.035,.03,.028),clamp(v.w-1.,0.,1.));gl_FragColor=vec4(cor*(l*.62+Lc*(d*.75+z*.5)),k*v.y);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
+{ const m = new T.Mesh(fG, fM); m.frustumCulled = false; m.renderOrder = 3; m.layers.enable(1); cena.add(m); }
 function solta(x, z, vx, vz, f, po) { const p = fum[fi]; fi = (fi + 1) % NF; Object.assign(p, { x: x + (Math.random() - .5) * .3, y: c.alt + .25, z: z + (Math.random() - .5) * .3, vx: vx + (Math.random() - .5) * 1.6, vy: .7 + Math.random() * .8, vz: vz + (Math.random() - .5) * 1.6, t: 0, d: .9 + Math.random() * .9, f, po, r: Math.random() * 6, g: (Math.random() - .5) * 1.4, e: 1 }); return p; }
 const grava = (O, A, n, x, y, z, a, b, c, d) => { let k = n * 3; O[k] = x; O[k + 1] = y; O[k + 2] = z; k = n * 4; A[k] = a; A[k + 1] = b; A[k + 2] = c; A[k + 3] = d; };
 function envia(g, n) { g.instanceCount = n; const o = g.attributes.o, a = g.attributes.a; if (!n) return; o.clearUpdateRanges(); a.clearUpdateRanges(); o.addUpdateRange(0, n * 3); a.addUpdateRange(0, n * 4); o.needsUpdate = a.needsUpdate = true; }
@@ -280,6 +327,7 @@ const FOS = { value: Array.from({ length: 3 }, () => new T.Vector4(0, 0, 0, 0)) 
 const contorno = (g, l) => (g / 2 + suave(11.5, 16, Math.abs(l)) * (1.4 + 1.1 * Math.sin(l * .7) + .7 * Math.sin(l * 1.9 + 1))) * (1 - suave(24, 37, Math.abs(l)));
 chao.material.onBeforeCompile = m => { m.uniforms.FOS = FOS; m.vertexShader = m.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vMundo;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvMundo=(modelMatrix*vec4(position,1.)).xyz;');
   m.fragmentShader = m.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vMundo;uniform vec4 FOS[3];').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nfor(int i=0;i<3;i++){if(FOS[i].w<1.)continue;vec2 d=vMundo.xz-FOS[i].xy;float s=sin(FOS[i].z),c=cos(FOS[i].z),a=-d.x*s-d.y*c,l=-d.x*c+d.y*s,al=abs(l);float h=(FOS[i].w*.5+smoothstep(11.5,16.,al)*(1.4+1.1*sin(l*.7)+.7*sin(l*1.9+1.)))*(1.-smoothstep(24.,37.,al));if(abs(a-FOS[i].w*.5)<h)discard;}'); };
+let chaoFuro = chao.material, chaoLiso = new T.MeshStandardMaterial({ color: tema.terra[2], roughness: 1 }); chao.renderOrder = 10; // o recorte impede o aparelho de descartar pontos escondidos: só entra se houver desfiladeiro à vista
 let PT = null; // caminho que está sendo desenhado
 function fita(i0, i1, a, b, y, mat, rep, quem) { const P = [], U = [], N = [], I = [], v0 = (i0 * 2 / rep) % 1;
   for (let i = i0; i <= i1; i++) { const p = PT.em(i), k = (i - i0) * 2; for (const [o, u] of [[a(p), 0], [b(p), 1]]) { P.push(p.x + p.ex * o, y + p.y, p.z + p.ez * o); N.push(0, 1, 0); U.push(u, v0 + (i - i0) * 2 / rep); } if (i < i1 && (!quem || quem(p, i))) I.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
@@ -325,7 +373,7 @@ function desenhaFosso(q, G) { const P = [], C = [], F = tema.fosso, a = new T.Co
 const mCasca = new T.MeshStandardMaterial({ color: 0xc9241b, roughness: .5, side: T.DoubleSide }), mAco = new T.MeshStandardMaterial({ color: 0x3a3f47, roughness: .5, metalness: .6 }), gCubo = new T.BoxGeometry(1, 1, 1); let mPistaL = null;
 function desenhaLoop(L, G) { const N = 72, w = L.meia + .35, o = new T.Group(), ponto = (t, l, fora) => { const R1 = L.raio + fora; return [-(l + L.lado * L.desvio * t / 6.28319), L.raio - R1 * Math.cos(t), -R1 * Math.sin(t)]; };
   const fitaL = (l0, l1, f0, f1, mat, rep) => { const P = [], U = [], I = []; for (let i = 0; i <= N; i++) { const t = i / N * 6.28319; P.push(...ponto(t, l0, f0), ...ponto(t, l1, f1)); U.push(0, t * L.raio / rep, 1, t * L.raio / rep); if (i < N) { const k = i * 2; I.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); const m = new T.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.solta = true; o.add(m); };
-  mPistaL ??= new T.MeshStandardMaterial({ map: MP.asf.map, roughness: .8, side: T.DoubleSide, envMapIntensity: .5 }); mPistaL.map = MP.asf.map; fitaL(-w, w, 0, 0, mPistaL, 13); fitaL(-w, w, .3, .3, mCasca, 13); fitaL(-w, -w, 0, .3, mCasca, 13); fitaL(w, w, 0, .3, mCasca, 13);
+  mPistaL ??= V.reveste(new T.MeshStandardMaterial({ map: MP.asf.map, roughness: .8, side: T.DoubleSide, envMapIntensity: .5 }), 'asfalto', 3, 3); mPistaL.map = MP.asf.map; fitaL(-w, w, 0, 0, mPistaL, 13); fitaL(-w, w, .3, .3, mCasca, 13); fitaL(-w, -w, 0, .3, mCasca, 13); fitaL(w, w, 0, .3, mCasca, 13);
   const NB = 96, I = new T.InstancedMesh(MP.gB, MP.bloco, NB * 2), LZ = new T.InstancedMesh(OB.luz, OB.mLuz, 48), d = new T.Object3D(); let n = 0, z = 0;
   for (const l of [-w, w]) for (let i = 0; i < NB; i++) { const t = (i + .5) / NB * 6.28319; d.position.set(...ponto(t, l, -.12)); d.rotation.set(t, 0, 0); d.scale.set(.6, .5, L.raio * 6.28319 / NB); d.updateMatrix(); I.setMatrixAt(n, d.matrix); I.setColorAt(n++, i % 2 ? MP.vm : MP.br); if (i % 4 === 0) { d.position.set(...ponto(t, l, -.42)); d.scale.setScalar(.8); d.updateMatrix(); LZ.setMatrixAt(z++, d.matrix); } }
   I.castShadow = true; I.frustumCulled = LZ.frustumCulled = false; o.add(I, LZ);
@@ -337,6 +385,10 @@ function desenhaLoop(L, G) { const N = 72, w = L.meia + .35, o = new T.Group(), 
 MP.talude = new T.MeshStandardMaterial({ map: MP.areia, color: tema.terra[2], roughness: 1, envMapIntensity: .3, side: T.DoubleSide });
 MP.conc = new T.MeshStandardMaterial({ map: tela(256, (g, n) => { g.fillStyle = '#c3bbad'; g.fillRect(0, 0, n, n); grao(g, n, 2600, ['#e5ddd0', '#8f877a', '#a79f92'], .4, 7); g.fillStyle = '#0003'; for (let y = 0; y < n; y += 64) g.fillRect(0, y, n, 3); }), roughness: .9, side: T.DoubleSide });
 MP.tabua = new T.MeshStandardMaterial({ map: tela(512, (g, n) => { for (let y = 0; y < 8; y++) { const h = n / 8; g.fillStyle = ['#8a6238', '#7a5530', '#966d40', '#6f4c2a'][(y * 3) % 4]; g.fillRect(0, y * h, n, h); g.fillStyle = '#1c1109'; g.fillRect(0, y * h, n, 7); g.fillStyle = '#d9c8a8'; for (const x of [.07, .5, .93]) g.fillRect(x * n - 4, y * h + h / 2, 8, 8); } grao(g, n, 2500, ['#b48a58', '#4a3118'], .35, 14); }), roughness: .85, side: T.DoubleSide });
+// Relevo, rugosidade e oclusão; manchas de ruído; água e reflexo no asfalto; luz espalhada na neve
+V.vivo(MP.asf, { macro: .16, molha: true }); V.vivo(MP.brita, { macro: .3, neve: true }); for (const m of [chaoFuro, chaoLiso]) V.vivo(m, { macro: .34, neve: true }); V.vivo(chaoCirc.m, { macro: .3, neve: true }); V.vivo(MP.talude, { macro: .3, neve: true });
+V.reveste(MP.conc, 'concreto', 1, 1, .8); V.reveste(MP.tabua, 'madeira', 2, 1, .9); V.reveste(MP.bloco, 'concreto', 1, 1, .5); V.reveste(MP.zebra, 'concreto', 1, 1, .6); V.reveste(MP.mad, 'madeira', 1, 1, .9); V.reveste(OB.mRampa, 'concreto', 2, 2, .5); V.reveste(OB.mV, 'concreto', 1, 1, .5); V.reveste(OB.mB, 'concreto', 1, 1, .5); V.reveste(mCasca, 'concreto', 1, 1, .4);
+const CHAO = new Set([MP.asf, MP.brita, MP.zebra, MP.talude, chao.material]), PELE = { deserto: ['terra', 'brita'], selva: ['mato', 'brita'], gelo: ['neve', 'neve'] };
 const PILAR = 3.2; // acima disto a pista sai do aterro e vai para pilares
 function pele(L, mat, uv) { if (!L.length) return null; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(L.flat(), 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); const m = new T.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.solta = true; return m; }
 function elevado(i0, i1, br, G) { const te = [], tu = [], co = [], cu = [], ma = [], mu = [], quad = (P, U, a, b, c, d, w, t) => { P.push(a, b, c, b, d, c); for (const q of [a, b, c, b, d, c]) w ? U.push(q[0] / 900, q[2] / 900) : U.push(q === a || q === c ? 0 : 1, (q === a || q === b ? t : t + 1) * .5); }, pt = (p, l, y) => [p.x + p.ex * l, y, p.z + p.ez * l], ma4 = new T.Object3D();
@@ -364,10 +416,10 @@ function fazTrecho(k, br = pista, mapaT = trechos) { PT = br; const gi = (br.gar
     else { for (const y of [.5, .95]) { o.position.y = y + ym; o.updateMatrix(); rp.push([o.matrix.clone()]); } o.position.set(x, .6 + p.y, z); o.rotation.x = 0; o.scale.set(1, 1, 1); o.updateMatrix(); ps.push([o.matrix.clone()]); } }
   elevado(i0, i1, br, G);
   planta(PT, i0, TR, G, tema, 70);
-  for (const [g, m, L] of [[MP.gB, MP.bloco, bl], [MP.gP, MP.mad, ps], [MP.gR, MP.mad, rp]]) if (L.length) { const I = new T.InstancedMesh(g, m, L.length); L.forEach((e, i) => { I.setMatrixAt(i, e[0]); if (e[1]) I.setColorAt(i, e[1]); }); I.castShadow = I.receiveShadow = true; I.computeBoundingSphere(); G.add(I); }
+  for (const [g, m, L] of [[MP.gB, MP.bloco, bl], [MP.gP, MP.mad, ps], [MP.gR, MP.mad, rp]]) if (L.length) { const I = new T.InstancedMesh(g, m, L.length); L.forEach((e, i) => { I.setMatrixAt(i, e[0]); if (e[1]) I.setColorAt(i, e[1]); }); I.userData.poste = g === MP.gP; I.castShadow = I.receiveShadow = true; I.computeBoundingSphere(); G.add(I); }
   for (const b of PT.obs) if (b.i >= i0 && b.i < i1) { const g = new T.Group(); g.position.y = PT.em(b.i).y; desenhaObst(b, g); G.add(g); }
   for (const q of br.placas) if (q.i >= i0 && q.i < i1) desenhaPlaca(q, G); for (const q of br.canions) if (q.x != null && q.i >= i0 && q.i < i1) desenhaFosso(q, G); for (const L of br.loops) if (L.x != null && L.i >= i0 && L.i < i1) desenhaLoop(L, G);
-  funde(G); gInf.add(G); mapaT.set(k, G); }
+  funde(G); G.traverse(m => { if (m.isMesh && !CHAO.has(m.material) && !m.material.transparent) m.layers.enable(1); }); gInf.add(G); mapaT.set(k, G); }
 // Junta as malhas paradas de um trecho por material: dezenas de desenhos viram poucos
 function funde(G) { G.updateMatrixWorld(true); const inv = new T.Matrix4().copy(G.matrixWorld).invert(), P = new Map(), fora = [], v = new T.Vector3(), nm = new T.Matrix3(), mt = new T.Matrix4();
   const visita = m => { if (m.userData.vivo) return; if (m.isMesh && !m.isInstancedMesh && !m.material.transparent) { const k = m.material.uuid + (m.castShadow ? 1 : 0) + (m.geometry.attributes.uv ? 1 : 0) + (m.geometry.attributes.color ? 1 : 0); (P.get(k) || P.set(k, []).get(k)).push(m); } for (const f of m.children) visita(f); }; for (const f of G.children) visita(f);
@@ -383,11 +435,16 @@ function funde(G) { G.updateMatrixWorld(true); const inv = new T.Matrix4().copy(
 const soltaG = G => { gInf.remove(G); G.traverse(m => { if (m.isInstancedMesh) m.dispose(); else if (m.userData.solta) m.geometry.dispose(); }); };
 function tiraTrecho(k, mapaT = trechos) { soltaG(mapaT.get(k)); mapaT.delete(k); }
 const trechosB = new Map(), afunda = []; // segundo caminho da bifurcação e o que está sumindo
-function avancaPista(i, tudo) { pista.gera(i + 260); const a = Math.max(0, Math.floor((i - 30) / TR)), b = Math.floor((i + 145) / TR); for (const k of [...trechos.keys()]) if (k < a) tiraTrecho(k); let fez = 0;
-  for (let k = a; k <= b; k++) if (!trechos.has(k)) { fazTrecho(k); fez = 1; if (!tudo) break; }
-  if (pista.outro && pista.garfo && !fez) for (let k = pista.garfo.i / TR; k <= Math.floor((i + 118) / TR); k++) if (!trechosB.has(k)) { fazTrecho(k, pista.outro, trechosB); break; }
-  pista.poda(a * TR - 10 > 0 ? a * TR - 10 : 0);
-  const F = pista.canions.concat(pista.outro?.canions || []).filter(q => q.x != null && q.i > i - 30).sort((x, y) => x.i - y.i); FOS.value.forEach((v, n) => { const q = F[n]; if (q) v.set(q.x, q.z, q.h, q.g); else v.w = 0; }); }
+// Longe: plantas com menos faces, materiais simples e sem sombra; mato e postes somem na névoa
+const troca = new Map(), LONGE = () => { if (!troca.size) for (const m of [MP.brita, MP.zebra, MP.talude, MP.flora, MP.mad, MP.bloco, MP.conc]) troca.set(m, V.longe(m)); return troca; };
+function detalhe(G, d) { const q = V.Q, n = d > q.material ? 2 : d > q.malha ? 1 : 0, some = d > q.malha * 1.5, ch = n + (some ? 8 : 0) + (d < q.malha * 2.4 ? 16 : 0); if (G.userData.n === ch) return; G.userData.n = ch; const L = LONGE();
+  G.traverse(m => { if (!m.isMesh) return; const u = m.userData; if (u.leve) m.geometry = n ? u.leve : u.cheia; if (u.miudo) m.visible = !some; if (u.poste) m.visible = d < q.malha * 2.4; const s = u.mat || m.material; if (L.has(s)) { u.mat = s; m.material = n > 1 ? L.get(s) : s; m.receiveShadow = n < 2; } }); }
+function detalha(i) { for (const M of [trechos, trechosB]) for (const [k, G] of M) detalhe(G, Math.max(0, Math.abs(k * TR + TR / 2 - i) - TR / 2) * 2); }
+function avancaPista(i, tudo) { pista.gera(i + 260); const longeAtras = c.loop || camL > .01 || camModo === 2 ? 30 : 14, a = Math.max(0, Math.floor((i - longeAtras) / TR)), b = Math.floor((i + V.Q.vista) / TR), guarda = Math.max(0, Math.floor((i - 30) / TR)); for (const k of [...trechos.keys()]) if (k < a) tiraTrecho(k); let fez = 0;
+  for (let k = a; k <= b; k++) if (!trechos.has(k)) { fazTrecho(k); fez = 1; if (!tudo) break; } detalha(i);
+  if (pista.outro && pista.garfo && !fez) for (let k = pista.garfo.i / TR; k <= Math.floor((i + Math.min(118, V.Q.vista)) / TR); k++) if (!trechosB.has(k)) { fazTrecho(k, pista.outro, trechosB); break; }
+  pista.poda(Math.max(0, guarda * TR - 10));
+  const F = pista.canions.concat(pista.outro?.canions || []).filter(q => q.x != null && q.i > i - 30).sort((x, y) => x.i - y.i); FOS.value.forEach((v, n) => { const q = F[n]; if (q) v.set(q.x, q.z, q.h, q.g); else v.w = 0; }); chao.material = F.length && F[0].i < i + V.Q.vista + 20 ? chaoFuro : chaoLiso; }
 // Escolheu um caminho: o outro afunda e some
 function escolhe(qual, gi) { const k0 = gi / TR; if (qual === 'outro') { for (const k of [...trechos.keys()]) if (k >= k0) { afunda.push({ G: trechos.get(k), t: 0 }); trechos.delete(k); } for (const [k, G] of trechosB) trechos.set(k, G); } else for (const G of trechosB.values()) afunda.push({ G, t: 0 }); trechosB.clear(); }
 function passoAfunda(dt) { for (let i = afunda.length - 1; i >= 0; i--) { const q = afunda[i]; q.t += dt; q.G.position.y = -9 * q.t * q.t; if (q.t > 1.5) { soltaG(q.G); afunda.splice(i, 1); } } }
@@ -399,7 +456,7 @@ function anima(dt) { for (let i = voando.length - 1; i >= 0; i--) { const q = vo
 // A tarde vai virando noite conforme a distância
 const ca = new T.Color(), cb = new T.Color();
 function ambiente(t) { const x = clamp(t, 0, 1) * 2, i = Math.min(1, x | 0), f = x - i, a = tema.ceu[i], b = tema.ceu[i + 1]; ca.set(a[0]).lerp(cb.set(b[0]), f); cena.background.copy(ca); cena.fog.color.copy(ca); sol.intensity = a[1] + (b[1] - a[1]) * f; ceu.intensity = a[2] + (b[2] - a[2]) * f + raio * 5; // raio: clarão da tempestade
-  sol.color.set(a[3]).lerp(cb.set(b[3]), f); cena.environmentIntensity = tema.env - .3 * t; if (tema.chuva) mCh.uniforms.op.value = tema.chuva.op[0] + (tema.chuva.op[1] - tema.chuva.op[0]) * t; farol.intensity = 260 + 420 * t; fM.uniforms.l.value = 1 - .55 * t; }
+  sol.color.set(a[3]).lerp(cb.set(b[3]), f); cena.environmentIntensity = tema.env * .62; ceu.intensity *= .62; V.ceu(mapa, t, ca, sol.color, SOL); fM.uniforms.Lc.value.copy(sol.color).multiplyScalar(sol.intensity * .24); if (tema.chuva) mCh.uniforms.op.value = tema.chuva.op[0] + (tema.chuva.op[1] - tema.chuva.op[0]) * t; farol.intensity = 260 + 420 * t; fM.uniforms.l.value = 1 - .55 * t; }
 
 // Parede de poeira que persegue o carro
 const NP = 110, pO = new Float32Array(NP * 3), pA = new Float32Array(NP * 4), pG = new T.InstancedBufferGeometry(), pu = Array.from({ length: NP }, () => ({ l: (Math.random() * 2 - 1) * 24, a: -Math.random() * 16, y: Math.random() ** 1.5 * 9, s: 7 + Math.random() * 8, r: Math.random() * 6, g: (Math.random() - .5) * .9 }));
@@ -410,18 +467,26 @@ function paredePoeira(s, falta, t) { mPo.visible = modo === 'infinito' && falta 
 // Clima: neve caindo ou vaga-lumes, num bloco que acompanha o carro
 const NCH = 900, mCh = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { c: { value: new T.Vector3() }, t: { value: 0 }, h: { value: 700 }, q: { value: 1 }, vai: { value: 1 }, tam: { value: .1 }, pisca: { value: 0 }, op: { value: 1 }, cor: { value: new T.Vector3(1, 1, 1) } },
   vertexShader: 'uniform vec3 c;uniform float t,h,q,vai,tam,pisca;varying float a;void main(){vec3 b=vec3(64.,24.,64.);vec3 p=position*b;p.y-=t*q*(.7+.6*fract(position.x*91.));p.x+=vai*sin(t*.7+position.z*60.);p.z+=vai*cos(t*.55+position.x*70.);p=mod(p-c,b)-b*.5+c;p.y+=11.5;a=mix(1.,smoothstep(.0,1.,sin(t*2.2+position.y*80.)),pisca);vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=max(1.5,tam*(.6+.8*fract(position.y*57.))*h*projectionMatrix[1][1]/-m.z);}',
-  fragmentShader: 'uniform vec3 cor;uniform float op;varying float a;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(cor,op*a*smoothstep(.5,.15,r));}' });
+  fragmentShader: 'uniform vec3 cor;uniform float op;varying float a;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(pow(cor,vec3(2.2)),op*a*smoothstep(.5,.15,r));\n#include <colorspace_fragment>\n}' });
 const gCh = new T.BufferGeometry(); gCh.setAttribute('position', new T.Float32BufferAttribute(Float32Array.from({ length: NCH * 3 }, () => Math.random()), 3)); const chuva = new T.Points(gCh, mCh); chuva.frustumCulled = false; chuva.renderOrder = 6; chuva.visible = false; cena.add(chuva);
+
+// Folhas ao vento (selva) e lascas que os pneus arrancam do chão
+const NFO = 70, gFo = new T.InstancedBufferGeometry(); gFo.setAttribute('position', new T.Float32BufferAttribute([0, 0, -.5, .28, .06, 0, 0, 0, .5, -.28, .06, 0], 3)); gFo.setIndex([0, 1, 2, 0, 2, 3]); gFo.instanceCount = NFO; gFo.setAttribute('o', new T.InstancedBufferAttribute(Float32Array.from({ length: NFO * 3 }, Math.random), 3));
+const mFo = new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { c: mCh.uniforms.c, t: mCh.uniforms.t, L: { value: 1 } }, vertexShader: 'attribute vec3 o;uniform vec3 c;uniform float t;varying vec3 v;void main(){vec3 b=vec3(46.,15.,46.),p=o*b;float a=t*(1.+o.x*2.)+o.z*40.;p.y-=t*(.7+.6*o.y);p.x+=1.6*sin(t*.6+o.z*50.)+t*1.1;p.z+=1.3*cos(t*.5+o.x*60.);p=mod(p-c,b)-b*.5+c;p.y+=7.4;vec3 q=position*(.16+.14*o.y);float s=sin(a),k=cos(a);q.yz=mat2(k,-s,s,k)*q.yz;q.xz=mat2(k,s,-s,k)*q.xz;v=mix(vec3(.12,.24,.03),vec3(.42,.26,.04),step(.6,o.x))*(.6+.7*abs(k));gl_Position=projectionMatrix*viewMatrix*vec4(p+q,1.);}', fragmentShader: 'uniform float L;varying vec3 v;void main(){gl_FragColor=vec4(v*L,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }), folhas = new T.Mesh(gFo, mFo); folhas.frustumCulled = false; folhas.visible = false; cena.add(folhas);
+const NLA = 90, mLa = new T.MeshStandardMaterial({ flatShading: true, roughness: .9 }), iLa = new T.InstancedMesh(new T.TetrahedronGeometry(1), mLa, NLA), lascas = Array.from({ length: NLA }, () => ({ t: 9 })), oLa = new T.Object3D(); iLa.frustumCulled = false; iLa.castShadow = false; iLa.count = 0; cena.add(iLa); let liL = 0, sLa = 0;
+function lasca(x, z, vx, vz) { Object.assign(lascas[liL], { t: 0, x, y: c.alt + .06, z, vx: vx + aleat(1.6), vy: 1.6 + Math.random() * 3.2, vz: vz + aleat(1.6), e: .018 + Math.random() * .045, a: aleat(14), r: Math.random() * 6 }); liL = (liL + 1) % NLA; }
+function passoLascas(dt) { let n = 0; for (const p of lascas) { if (p.t > .9) continue; p.t += dt; p.vy -= 12 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (p.y < c.alt + .02 && !c.noAr) { p.y = c.alt + .02; p.vy = Math.abs(p.vy) * .3; p.vx *= .6; p.vz *= .6; } oLa.position.set(p.x, p.y, p.z); oLa.rotation.set(p.r + p.a * p.t, p.r, p.a * p.t); oLa.scale.setScalar(p.e * Math.min(1, (.9 - p.t) * 6)); oLa.updateMatrix(); iLa.setMatrixAt(n++, oLa.matrix); } iLa.count = n; iLa.visible = n > 0; if (n) iLa.instanceMatrix.needsUpdate = true; }
 
 // Troca o mapa: texturas, cores, vegetação, clima, textos e recordes
 const verdeCirc = {}, chave = k => mapa === 'deserto' ? k : k + '-' + mapa;
 function aplicaMapa(id) {
   mapa = id; tema = MAPAS[id]; mem.por('mapa', id); pedeAmb(id); const t = texDe(tema), u = tema.chuva;
-  chaoCirc.m.map = t.chao; chao.material.map = t.chao; chao.material.color.set(tema.terra[2]); MP.brita.map = t.brita; MP.asf.map = t.asf; MP.asf.roughness = tema.brilho; MP.mad.color.set(tema.madeira); MP.talude.map = t.chao; MP.talude.color.set(tema.terra[2]);
+  chaoCirc.m.map = t.chao; for (const m of [chaoFuro, chaoLiso]) { m.map = t.chao; m.color.set(tema.terra[2]); } MP.brita.map = t.brita; MP.asf.map = t.asf; MP.asf.roughness = tema.brilho; MP.mad.color.set(tema.madeira); MP.talude.map = t.chao; MP.talude.color.set(tema.terra[2]);
+  { const [a, b] = PELE[id]; for (const m of [chaoFuro, chaoLiso, chaoCirc.m, MP.talude]) V.reveste(m, a, 150, 150, a === 'neve' ? .7 : 1); V.reveste(MP.brita, b, b === 'neve' ? 1 : 2, b === 'neve' ? 1 : 2, 1.1); V.reveste(MP.asf, 'asfalto', 3, 3, id === 'gelo' ? .45 : .55); V.sincroniza(); }
   const a = new T.Color(tema.terra[0]), b = new T.Color(tema.terra[1]), k = new T.Color(), C = chaoCirc.g.attributes.color; chaoCirc.k.forEach((v, i) => { k.copy(a).lerp(b, v); C.setXYZ(i, k.r, k.g, k.b); }); C.needsUpdate = true;
   if (!verdeCirc[id]) { const G = verdeCirc[id] = new T.Group(); for (let i = 0; i < circuito.n; i += TR) planta(circuito, i, Math.min(TR, circuito.n - i), G, tema, 0); gCirc.add(G); } for (const m in verdeCirc) verdeCirc[m].visible = m === id;
   const [, cor, liso, op] = tema.mancha; OB.mOleo.color.set(cor); OB.mOleo.roughness = liso; OB.mOleo.opacity = op; fM.uniforms.fu.value.set(...tema.fumo); fM.uniforms.po.value.set(...tema.po); mOnda.uniforms.po.value.set(...tema.onda); document.body.style.setProperty('--nuvem', tema.nuvem); document.body.classList.toggle('claro', !!tema.claro);
-  chuva.visible = !!u; if (u) { gCh.setDrawRange(0, u.n); const U = mCh.uniforms; U.cor.value.set(...u.cor); U.tam.value = u.tam; U.q.value = u.queda; U.vai.value = u.vai; U.pisca.value = u.pisca; }
+  folhas.visible = id === 'selva'; mLa.color.setRGB(...tema.po); chuva.visible = !!u; if (u) { gCh.setDrawRange(0, u.n); const U = mCh.uniforms; U.cor.value.set(...u.cor); U.tam.value = u.tam; U.q.value = u.queda; U.vai.value = u.vai; U.pisca.value = u.pisca; }
   recI = mem.ler(chave('inf'), { pts: 0, dist: 0 }); J.melhor = mem.ler(chave('volta'), null); J.rec = mem.ler(chave('rec'), 0); $('xper').textContent = tema.perigo[1].toLowerCase();
   document.querySelectorAll('#mapas button').forEach(b => { const on = b.dataset.m === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); ambiente(0); placar();
 }
@@ -431,7 +496,7 @@ document.querySelectorAll('#mapas button').forEach(b => b.onclick = () => { apli
 // ================= Batida: faíscas, fogo, destroços e fumaça do motor =================
 const NB = 220, fogo = Array.from({ length: NB }, () => ({ t: 9, d: 1 })), bO = new Float32Array(NB * 3), bA = new Float32Array(NB * 4), bG = new T.InstancedBufferGeometry(); let bi = 0;
 bG.setAttribute('position', fG.attributes.position); bG.setIndex([0, 1, 2, 0, 2, 3]); bG.instanceCount = NB; bG.setAttribute('o', new T.InstancedBufferAttribute(bO, 3)); bG.setAttribute('a', new T.InstancedBufferAttribute(bA, 4)); // tamanho, opacidade, rotação, calor
-const mBat = new T.Mesh(bG, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { m: fM.uniforms.m }, vertexShader: fM.vertexShader,
+const mBat = new T.Mesh(bG, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { m: fM.uniforms.m }, vertexShader: VFUM,
   fragmentShader: 'uniform sampler2D m;varying vec4 v;varying vec2 q;void main(){float c=cos(v.z),s=sin(v.z),r=length(q);float k=v.w>1.5?smoothstep(.5,.0,r):texture2D(m,mat2(c,-s,s,c)*q+.5).a*smoothstep(.5,.3,r);float h=min(v.w,1.);vec3 f=mix(vec3(.75,.07,.01),mix(vec3(1.,.36,.04),vec3(1.,.86,.5),smoothstep(.55,1.,h)),smoothstep(0.,.55,h));gl_FragColor=vec4(f*k*v.y*.85,1.);\n#include <colorspace_fragment>\n}' }));
 mBat.frustumCulled = false; mBat.renderOrder = 5; cena.add(mBat);
 const clarao = new T.PointLight(0xff9a3c, 0, 45, 1.4); cena.add(clarao);
@@ -472,18 +537,33 @@ addEventListener('keydown', e => {
   if (J.fim) { if (J.fimT > .7 && ['KeyR', 'Space', 'Enter'].includes(e.code)) { e.preventDefault(); denovo(); } return; }
   if (GIRO.includes(e.code)) { e.preventDefault(); return pirueta(); }
   if (e.code === 'KeyF' || e.code === 'KeyX') { e.preventDefault(); return flip(); }
-  ({ KeyC: trocaCam, KeyR: volta, KeyM: som, KeyB: () => mudaBus('C'), KeyN: () => mudaBus('A') })[e.code]?.(); if (e.code === 'Escape') abreAj(false);
+  if (e.code === 'KeyG') { e.preventDefault(); return duploFlip(); }
+  ({ KeyC: trocaCam, KeyR: volta, KeyM: som, KeyB: () => mudaBus('C'), KeyN: () => mudaBus('A') })[e.code]?.(); if (e.code === 'Escape' || e.code === 'KeyP') abreAj($('ajustes').hidden);
 });
 addEventListener('keyup', e => { tec[e.code] = 0; }); addEventListener('blur', () => { for (const k in tec) tec[k] = 0; for (const k in tq) tq[k] = 0; });
 $('t3').addEventListener('pointerdown', e => { e.preventDefault(); pirueta(); }); $('t4').addEventListener('pointerdown', e => { e.preventDefault(); flip(); });
-document.querySelectorAll('#toque button[data-k]').forEach(b => { const s = v => e => { e.preventDefault(); tq[b.dataset.k] = v; b.classList.toggle('on', !!v); }; b.addEventListener('pointerdown', s(1)); for (const e of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(e, s(0)); b.addEventListener('contextmenu', e => e.preventDefault()); });
-if (matchMedia('(pointer:coarse)').matches) { document.body.classList.add('touch'); }
+// Segurar e arrastar: o dedo desliza entre as setas, e do gás para o freio de mão sem soltar o gás
+const dedos = new Map(), segura = [...document.querySelectorAll('#toque button[data-k]')], toqueT = matchMedia('(pointer:coarse)').matches; let autoGas = mem.ler('autoGas', false);
+function somaDedos() { const on = new Set(); for (const d of dedos.values()) { on.add(d.k); if (d.gas && d.k === 'mao') on.add('gas'); } for (const b of segura) { const v = on.has(b.dataset.k); tq[b.dataset.k] = v ? 1 : 0; b.classList.toggle('on', v); } }
+for (const b of segura) { const k = b.dataset.k, vira = k === 'esq' || k === 'dir';
+  b.addEventListener('pointerdown', e => { e.preventDefault(); dedos.set(e.pointerId, { k, gas: k === 'gas' }); somaDedos(); });
+  b.addEventListener('pointermove', e => { const d = dedos.get(e.pointerId); if (!d) return; let n = d.k;
+    if (vira) n = e.clientX < ($('te').getBoundingClientRect().right + $('td').getBoundingClientRect().left) / 2 ? 'esq' : 'dir';
+    else { const o = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('#toque button[data-k]')?.dataset.k; if (o && o !== 'esq' && o !== 'dir') n = o; }
+    if (n !== d.k) { d.k = n; somaDedos(); } });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, e => { if (dedos.delete(e.pointerId)) somaDedos(); }); b.addEventListener('contextmenu', e => e.preventDefault()); }
+const soltaDedos = () => { dedos.clear(); somaDedos(); }; addEventListener('blur', soltaDedos);
+const corpoC = document.body.classList; if (toqueT) { corpoC.add('touch'); $('t3').textContent = '360'; $('toque').addEventListener('touchstart', e => e.preventDefault(), { passive: false }); }
+const pintaAuto = () => { $('bauto').textContent = `Acelerar sozinho: ${autoGas ? 'ligado' : 'desligado'}`; corpoC.toggle('auto', autoGas); }; pintaAuto(); $('bauto').onclick = () => { autoGas = !autoGas; mem.por('autoGas', autoGas); pintaAuto(); $('bauto').blur(); };
+$('telacheia').hidden = !(/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && window === top);
+canvasToque();
+function canvasToque() { $('c').addEventListener('pointerdown', e => { if (e.pointerType === 'touch') corpoC.remove('pad'); }); }
 // Controle (8BitDo, Xbox, PlayStation e outros)
 const ctl = new Controle(mem.ler('mapas', {})); let pc = null, vibrar = mem.ler('vibrar', true), vibT = 0;
 const NOMES = { esq: 'virar à esquerda', dir: 'virar à direita', gas: 'acelerar', freio: 'frear', mao: 'freio de mão', giro: 'fazer o 360', flip: 'fazer o flip', cam: 'trocar a câmera', repos: 'reposicionar o carro' };
 function estadoCtl() { const p = ctl.pad, nome = p && p.id.replace(/\s*\(.*$/, '').trim();
   $('ectl').textContent = ctl.bloqueado ? 'O navegador bloqueou o controle nesta janela. Abra o jogo em uma aba própria.' : p ? `Conectado: ${nome || 'controle'}.` + (p.mapping === 'standard' || ctl.mapas[p.id] ? '' : ' Modo não reconhecido: toque em "Configurar botões".') : 'Nenhum controle. Conecte e aperte qualquer botão dele.';
-  $('bmap').disabled = $('bpad').disabled = !p; $('bvib').textContent = 'Vibração: ' + (vibrar ? 'ligada' : 'desligada'); $('ajtec').hidden = !!p || document.body.classList.contains('touch'); $('ajctl').hidden = !p; }
+  $('bmap').disabled = $('bpad').disabled = !p; $('bvib').textContent = 'Vibração: ' + (vibrar ? 'ligada' : 'desligada'); $('ajtec').hidden = !!p || document.body.classList.contains('touch'); $('ajctl').hidden = !p; corpoC.toggle('pad', !!p); }
 function leControle() {
   const b0 = ctl.bloqueado; pc = ctl.le(); if (b0 !== ctl.bloqueado) estadoCtl(); if (!pc) return;
   if (pc.saiu) { pc = null; $('assist').hidden = true; avisa('Controle desconectado', 2.5); return estadoCtl(); }
@@ -494,6 +574,7 @@ function leControle() {
 function configura() { abreAj(false); $('assist').hidden = false; const L = Object.keys(NOMES); ctl.comecaAprender(L, (k, i) => { if (k) { $('passo').textContent = NOMES[k]; $('conta').textContent = `${i + 1} de ${L.length}`; } else { $('assist').hidden = true; mem.por('mapas', ctl.mapas); estadoCtl(); avisa('Controle configurado', 2); } }); }
 function entrada() {
   const e = { gas: 0, freio: 0, esq: 0, dir: 0, mao: 0 }; for (const k in tec) if (tec[k]) e[MAPA[k]] = 1; for (const k in tq) if (tq[k]) e[k] = 1;
+  if (toqueT && autoGas && !pc && !e.freio) e.gas = 1;
   let d = e.esq - e.dir;
   if (pc) { if (Math.abs(pc.d) > Math.abs(d)) d = pc.d; e.gas = Math.max(e.gas, pc.gas); e.freio = Math.max(e.freio, pc.freio); if (pc.mao) e.mao = 1; }
   return { gas: e.gas, freio: e.freio, dir: clamp(d, -1, 1), mao: e.mao };
@@ -530,8 +611,8 @@ function somBatida(k, v) { if (!A) return; const s = A.x.createBufferSource(), g
 function batida(f) { if (!A) return; const t = A.x.currentTime, g = A.bate.g.gain; g.cancelScheduledValues(t); g.setValueAtTime(Math.min(3, f * .4), t); g.exponentialRampToValueAtTime(.001, t + .35); }
 function mudaBus(qual) { if (qual === 'C') { mudoC = !mudoC; mem.por('mudoC', mudoC); } else { mudoA = !mudoA; mem.por('mudoA', mudoA); } if (A) { A.busC.gain.setTargetAtTime(mudoC ? 0 : 1, A.x.currentTime, .03); A.busA.gain.setTargetAtTime(mudoA ? 0 : 1, A.x.currentTime, .03); } mostraBus(); avisa(qual === 'C' ? `Som do carro ${mudoC ? 'desligado' : 'ligado'}` : `Som ambiente ${mudoA ? 'desligado' : 'ligado'}`, 1); }
 function mostraBus() { for (const [id, m, n] of [['bmc', mudoC, 'Carro'], ['bma', mudoA, 'Ambiente']]) { const b = $(id); b.textContent = `${n}: ${m ? 'desligado' : 'ligado'}`; b.classList.toggle('off', m); b.setAttribute('aria-pressed', !m); } $('vmotor').disabled = mudoC; $('vamb').disabled = mudoA; }
-function som() { mudo = !mudo; mem.por('mudo', mudo); if (A) A.sai.gain.setTargetAtTime(mudo ? 0 : .5, A.x.currentTime, .03); $('bsom').textContent = mudo ? 'Sem som' : 'Som'; }
-$('bsom').textContent = mudo ? 'Sem som' : 'Som';
+function som() { mudo = !mudo; mem.por('mudo', mudo); if (A) A.sai.gain.setTargetAtTime(mudo ? 0 : .5, A.x.currentTime, .03); $('bsom').textContent = mudo ? 'Som: desligado' : 'Som: ligado'; }
+$('bsom').textContent = mudo ? 'Som: desligado' : 'Som: ligado';
 
 // ================= Estado do jogo =================
 const c = new Carro(); let jogando = false, camModo = mem.ler('cam', 0) % 3, camRumo = 0, tremor = 0, corpoR = 0, corpoP = 0;
@@ -541,22 +622,38 @@ let avT = 0; function avisa(t, s = 1.6) { $('aviso').textContent = t; $('aviso')
 function poe(i) { const p = pista.em(i), h = pista.rumo(i); c.reset(p.x, p.z, h); c.i = modo === 'infinito' ? i : ((i % pista.n) + pista.n) % pista.n; camRumo = h; for (const k in ultima) ultima[k] = null; }
 function volta() { if (modo === 'infinito') return comeca('infinito'); poe(c.i); J.combo = 0; J.mult = 1; J.tempo = 0; J.valendo = false; }
 let recI = mem.ler('inf', { pts: 0, dist: 0 }); let poeira = null, falta = 99, tJogo = 0;
-function placar() { const inf = modo === 'infinito'; $('melhor').textContent = inf ? 'Recorde: ' + num(recI.pts) + ' pontos' : 'Melhor volta: ' + (J.melhor ? fmt(J.melhor) : 'sem tempo'); $('rec')._t = null; $('rec').textContent = inf ? tema.perigo[1] : 'Recorde de drift: ' + num(J.rec); $('poe').hidden = !inf; $('bres').textContent = inf ? 'Recomeçar' : 'Reposicionar'; }
+function placar() { const inf = modo === 'infinito'; $('melhor').textContent = inf ? 'Recorde: ' + num(recI.pts) + ' pontos' : 'Melhor volta: ' + (J.melhor ? fmt(J.melhor) : 'sem tempo'); $('rec')._t = null; $('rec').textContent = inf ? tema.perigo[1] : 'Recorde de drift: ' + num(J.rec); $('poe').hidden = !inf; $('bres').textContent = inf ? 'Recomeçar' : 'Voltar à pista'; }
 function limpaInfinito() { for (const k of [...trechos.keys()]) tiraTrecho(k); for (const k of [...trechosB.keys()]) tiraTrecho(k, trechosB); for (const q of afunda) soltaG(q.G); afunda.length = 0; for (const v of FOS.value) v.w = 0; voando.length = 0; }
 function trocaModo(m) { if (modo === 'infinito' && jogando && !J.fim && J.guarda) salvaRec(); J.guarda = false; modo = m; limpaInfinito(); const inf = m === 'infinito'; gInf.visible = inf; gCirc.visible = !inf; pista = inf ? new PistaInfinita(Math.floor(Math.random() * 2e9)) : circuito; poeira = inf ? new Poeira() : null; falta = 99; mPo.visible = false; $('nuvem').style.opacity = 0; ambiente(0); mTot = mi = 0; mG.setDrawRange(0, 0); for (const p of fum) p.t = 9; limpaBatida(); placar(); }
 let aqueceu = false; // compila antes os materiais dos trechos especiais: sem engasgo no primeiro loop, viaduto ou ponte
-function aquece() { if (aqueceu) return; aqueceu = true; mPistaL ??= new T.MeshStandardMaterial({ map: MP.asf.map, roughness: .8, side: T.DoubleSide, envMapIntensity: .5 }); const G = new T.Group(), g = new T.BoxGeometry(.01, .01, .01); for (const m of [MP.talude, MP.conc, MP.tabua, mPistaL, mCasca, mAco, mTa, mTb, OB.mRampa, OB.mOleo, OB.mLuz, OB.mCone, OB.mAnel, OB.mV, OB.mB, OB.mVid, OB.mRod, ...OB.cores]) { const k = new T.Mesh(g, m); k.castShadow = k.receiveShadow = true; G.add(k); if (m.map) R.initTexture(m.map); } gInf.add(G); mBat.visible = mPo.visible = true; R.compile(cena, cam); mBat.visible = mPo.visible = false; gInf.remove(G); g.dispose(); }
-function comeca(m) { if ($('go').disabled) return; m = m === 'circuito' ? m : 'infinito'; if (modo === 'infinito' && jogando && !J.fim && J.guarda) salvaRec(); J.guarda = false; ligaSom(); A?.x.resume?.(); jogando = true; document.body.classList.add('jogo'); $('inicio').hidden = $('fim').hidden = true; $('bini').hidden = false; document.querySelectorAll('.hud').forEach(e => e.hidden = false);
-  Object.assign(J, { total: 0, combo: 0, mult: 1, tempo: 0, folga: 0, volta: 0, prog: 0, valendo: true, saiu: false, fim: null, explodiu: false, fimT: 0, areia: 0, areiaT: 0, loops: 0, carga: 1, cargaF: 1, giros: 0, flips: 0, tres: 0, tre: 0, rep: {}, melhorSalto: -99, limMax: 0, rumo: 1, feito: '', saltos: 0, maiorS: 0, dist: 0, marco: 0, quase: 0, maior: 0 }); trocaModo(m); usaAjuste(); poe(m === 'infinito' ? 8 : LARGADA - 4); if (m === 'infinito') { avancaPista(8, true); aquece(); } camera(0, true); acum = 0; $('aviso').style.opacity = 0; document.activeElement?.blur?.();
+function aquece() { if (aqueceu) return; aqueceu = true; mPistaL ??= V.reveste(new T.MeshStandardMaterial({ map: MP.asf.map, roughness: .8, side: T.DoubleSide, envMapIntensity: .5 }), 'asfalto', 3, 3); const G = new T.Group(), g = new T.BoxGeometry(.01, .01, .01); for (const m of [MP.talude, MP.conc, MP.tabua, mPistaL, mCasca, mAco, mTa, mTb, OB.mRampa, OB.mOleo, OB.mLuz, OB.mCone, OB.mAnel, OB.mV, OB.mB, OB.mVid, OB.mRod, ...OB.cores]) { const k = new T.Mesh(g, m); k.castShadow = k.receiveShadow = true; G.add(k); if (m.map) R.initTexture(m.map); } for (const l of LONGE().values()) G.add(new T.Mesh(g, l)); for (const M of trechos.values()) M.traverse(m => { const s = m.userData.mat || m.material; if (!m.isMesh || !troca.has(s)) return; const u = m.isInstancedMesh ? new T.InstancedMesh(m.geometry, troca.get(s), 1) : null; if (u) { if (m.instanceColor) u.setColorAt(0, MP.br); G.add(u); } }); for (const m of [chaoFuro, chaoLiso]) { const k = new T.Mesh(g, m); k.receiveShadow = true; G.add(k); } gInf.add(G); mBat.visible = mPo.visible = true; V.compila(); mBat.visible = mPo.visible = false; gInf.remove(G); g.dispose(); }
+function comeca(m) { if ($('go').disabled) return; m = m === 'circuito' ? m : 'infinito'; if (modo === 'infinito' && jogando && !J.fim && J.guarda) salvaRec(); J.guarda = false; ligaSom(); A?.x.resume?.(); jogando = true; document.body.classList.add('jogo'); $('inicio').hidden = $('fim').hidden = true; abreAj(false); $('bini').hidden = false; document.querySelectorAll('.hud').forEach(e => e.hidden = false); pintaFps();
+  Object.assign(J, { total: 0, combo: 0, mult: 1, tempo: 0, folga: 0, volta: 0, prog: 0, valendo: true, saiu: false, fim: null, explodiu: false, fimT: 0, areia: 0, areiaT: 0, loops: 0, carga: 1, cargaF: 1, giros: 0, flips: 0, tres: 0, tre: 0, treD: false, duplo: false, testou: false, duplos: 0, marcoD: 0, pontos: 0, toqueF: -9, rep: {}, melhorSalto: -99, limMax: 0, rumo: 1, feito: '', saltos: 0, maiorS: 0, dist: 0, marco: 0, quase: 0, maior: 0 }); trocaModo(m); usaAjuste(); poe(m === 'infinito' ? 8 : LARGADA - 4); if (m === 'infinito') { avancaPista(8, true); aquece(); } camera(0, true); acum = 0; $('aviso').style.opacity = 0; document.activeElement?.blur?.();
   setTimeout(() => { if (A && A.x.state === 'suspended') avisa('Clique na tela para ligar o som', 4); }, 700); }
-function inicio() { if (modo === 'infinito' && jogando && !J.fim && J.guarda) salvaRec(); J.guarda = false; jogando = false; J.fim = null; trocaModo('circuito'); document.body.classList.remove('jogo'); $('fim').hidden = true; $('inicio').hidden = false; $('bini').hidden = true; abreAj(false); document.querySelectorAll('.hud').forEach(e => e.hidden = true); c.ajuste = PRESETS.facil; poe(LARGADA - 4); camera(0, true); }
+function inicio() { corpoC.remove('acabou'); if (modo === 'infinito' && jogando && !J.fim && J.guarda) salvaRec(); J.guarda = false; jogando = false; J.fim = null; trocaModo('circuito'); document.body.classList.remove('jogo'); $('fim').hidden = true; $('inicio').hidden = false; $('bini').hidden = true; abreAj(false); document.querySelectorAll('.hud').forEach(e => e.hidden = true); c.ajuste = PRESETS.facil; poe(LARGADA - 4); camera(0, true); }
 let limBat = mem.ler('limBat', FORTE); const causa = (onde, f) => `Bateu ${onde} com ${Math.round(f * 3.6)} km/h de impacto`;
 const pontosI = () => J.dist * 10 + J.total;
 function denovo() { if ($('fim').hidden) mostraFim(); comeca('infinito'); }
 function acaba(causa) { if (J.fim) return; J.fim = causa; if (causa.startsWith('Caiu')) J.explodiu = true; else if (causa.startsWith('Bateu') || causa.startsWith('Faltou')) { J.explodiu = true; explode(); somBatida('explosao', 1); } J.fimT = 0; J.combo = 0; J.mult = 1; if (vibrar && pc) ctl.vibra(1, .8, 500); }
-function salvaRec() { const p = Math.round(pontosI()), vale = J.limMax <= FORTE, novo = vale && p > recI.pts; if (novo) recI.pts = p; if (vale && J.dist > recI.dist) recI.dist = Math.round(J.dist); if (vale) mem.por(chave('inf'), recI); return { p, novo, vale }; }
-function mostraFim() { const { p, novo, vale } = salvaRec(); $('fcausa').textContent = J.fim; $('fpts').textContent = num(p); $('fdet').textContent = `${num(J.dist)} m percorridos, saldo de manobras: ${num(J.total)}${J.giros ? `, com ${J.giros} ${J.giros > 1 ? 'giros' : 'giro'} de 360` : ''}${J.flips ? `, ${J.flips} ${J.flips > 1 ? 'flips' : 'flip'}` : ''}${J.tres ? `, ${J.tres} em 360 flip` : ''}${J.loops ? `, ${J.loops} ${J.loops > 1 ? 'loops' : 'loop'}` : ''}`; $('frec').textContent = novo ? 'Novo recorde!' : vale ? `Recorde: ${num(recI.pts)} pontos, ${num(recI.dist)} m` : `Impacto acima de ${FORTE} km/h: não conta para o recorde`; placar(); $('fim').hidden = false; $('fgo').focus({ preventScroll: true }); }
-function trocaCam() { camModo = (camModo + 1) % 3; mem.por('cam', camModo); avisa(['Câmera alta', 'Câmera próxima', 'Câmera fixa'][camModo], 1); }
+function salvaRec() { const p = Math.round(pontosI()), vale = J.limMax <= FORTE && !J.testou, novo = vale && p > recI.pts; if (novo) recI.pts = p; if (vale && J.dist > recI.dist) recI.dist = Math.round(J.dist); if (vale) mem.por(chave('inf'), recI); return { p, novo, vale }; }
+function mostraFim() { const { p, novo, vale } = salvaRec(); $('fcausa').textContent = J.fim; $('fpts').textContent = num(p); $('fdet').textContent = `${num(J.dist)} m percorridos, saldo de manobras: ${num(J.total)}${J.giros ? `, com ${J.giros} ${J.giros > 1 ? 'giros' : 'giro'} de 360` : ''}${J.flips ? `, ${J.flips} ${J.flips > 1 ? 'flips' : 'flip'}` : ''}${J.duplos ? ` (${J.duplos} double)` : ''}${J.tres ? `, ${J.tres} em 360 flip` : ''}${J.loops ? `, ${J.loops} ${J.loops > 1 ? 'loops' : 'loop'}` : ''}`; $('frec').textContent = novo ? 'Novo recorde!' : vale ? `Recorde: ${num(recI.pts)} pontos, ${num(recI.dist)} m` : J.testou ? 'Double flip livre: não conta para o recorde' : `Impacto acima de ${FORTE} km/h: não conta para o recorde`; placar(); $('fim').hidden = false; $('fgo').focus({ preventScroll: true }); }
+const pintaCam = () => { $('bcam').textContent = 'Câmera: ' + ['alta', 'próxima', 'fixa'][camModo]; }; pintaCam();
+function trocaCam() { camModo = (camModo + 1) % 3; mem.por('cam', camModo); pintaCam(); avisa(['Câmera alta', 'Câmera próxima', 'Câmera fixa'][camModo], 1); }
+
+// Qualidade gráfica: automática começa no nível do aparelho e desce se o jogo ficar lento
+let grafico = mem.ler('grafico', 'auto'), qAtual = -1; V.borrao = mem.ler('borrao', !reduz);
+// A sombra acompanha a qualidade: mapa e área menores no celular
+function usaSombra(q) { const n = q > 1 ? 2048 : 1024, b = q > 1 ? 38 : 30, s = sol.shadow; if (s.mapSize.x === n) return; s.mapSize.set(n, n); s.radius = q > 1 ? 2.2 : 1.2; Object.assign(s.camera, { left: -b, right: b, top: b, bottom: -b }); s.camera.updateProjectionMatrix(); s.map?.dispose(); s.map = null; }
+// Ritmo: mede a mediana de quadros e ajusta resolução e qualidade em menos de 2 segundos, para baixo ou para cima
+const ESC = [1, .86, .74, .62], dprBase = Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1.5 : 1.75), RI = { a: [], ruim: 0, bom: 0, e: 0, pula: 40, trava: false, subiu: -99, t: 0, fps: 0 };
+function escala(e) { RI.e = e; dpr = Math.max(.6, dprBase * ESC[e]); W = 0; RI.a.length = 0; RI.ruim = RI.bom = 0; RI.pula = 25; }
+function ritmo(bruto) { RI.t += bruto; if (bruto > .25) { RI.a.length = 0; RI.pula = 20; return; } if (RI.pula-- > 0) return; RI.a.push(bruto); if (RI.a.length < 40) return; const m = RI.a.sort((a, b) => a - b)[20]; RI.a.length = 0; RI.fps = Math.round(1 / m); if ($('fps').hidden === false) $('fps').textContent = `${RI.fps} fps, ${['Baixa', 'Média', 'Alta'][qAtual]} ${Math.round(ESC[RI.e] * 100)}%`;
+  if (RI.fim) return; if (m > .0195) { RI.bom = 0; if (++RI.ruim < 2) return; if (RI.t - RI.subiu < 12) RI.trava = true; const auto = grafico === 'auto'; if (RI.e < 2) escala(RI.e + 1); else if (auto && qAtual > 0) { usaQual(qAtual - 1); escala(1); RI.pula = 60; } else if (RI.e < 3) escala(3); else if (m > .031 && m < .0355 && !RI.fim) { RI.fim = true; escala(1); } else RI.ruim = 0; } // preso em 30 por economia de energia: não adianta piorar a imagem
+  else { RI.ruim = 0; if (m < .0175 && ++RI.bom > 12 && !RI.trava && RI.e > 0) { RI.subiu = RI.t; escala(RI.e - 1); } } }
+const pintaGraf = () => { document.querySelectorAll('#graf button').forEach(b => { const on = b.dataset.q === String(grafico); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $('bborra').textContent = `Desfoque de movimento: ${V.borrao ? 'ligado' : 'desligado'}`; $('notag').textContent = grafico === 'auto' ? `Em uso agora: ${['Baixa', 'Média', 'Alta'][qAtual]}. O jogo reduz sozinho se ficar lento.` : 'A Baixa desliga reflexo, luz volumétrica, desfoque e correção de cor.'; };
+function usaQual(q) { if (q !== qAtual) { qAtual = q; usaSombra(q); V.nivel(q); if (jogando && aqueceu) V.compila(); } pintaGraf(); }
+document.querySelectorAll('#graf button').forEach(b => b.onclick = () => { grafico = b.dataset.q === 'auto' ? 'auto' : +b.dataset.q; mem.por('grafico', grafico); RI.trava = RI.fim = false; escala(0); usaQual(grafico === 'auto' ? toqueT ? 1 : 2 : grafico); b.blur(); });
+$('bborra').onclick = () => { V.borrao = !V.borrao; mem.por('borrao', V.borrao); pintaGraf(); $('bborra').blur(); };
 
 // Ajustes
 let aj = { ...PRESETS.facil, ...mem.ler('aj', {}) };
@@ -569,32 +666,41 @@ const mostraVol = () => $('ovm').textContent = Math.round(volMotor * 100) + '%';
 $('vmotor').addEventListener('input', e => { volMotor = +e.target.value; mem.por('volMotor', volMotor); mostraVol(); });
 $('bmap').onclick = configura; $('bpad').onclick = () => { ctl.esquece(); mem.por('mapas', ctl.mapas); estadoCtl(); avisa('Botões padrão'); }; $('bvib').onclick = e => { vibrar = !vibrar; mem.por('vibrar', vibrar); estadoCtl(); if (vibrar) ctl.vibra(.5, .5, 200); };
 $('canc').onclick = () => { ctl.aprende = null; $('assist').hidden = true; };
-const acorda = () => { if (A && A.x.state === 'suspended') A.x.resume(); }; addEventListener('pointerdown', acorda); addEventListener('keydown', acorda);
+const acorda = () => { if (A && A.x.state === 'suspended') A.x.resume(); }; addEventListener('pointerdown', acorda); addEventListener('pointerup', acorda); addEventListener('touchend', acorda); addEventListener('keydown', acorda);
 const mostraAmb = () => $('oamb').textContent = Math.round(volAmb * 100) + '%'; $('vamb').value = volAmb; mostraAmb();
 $('vamb').addEventListener('input', e => { volAmb = +e.target.value; mem.por('volAmb', volAmb); mostraAmb(); });
 const mostraBat = () => $('obat').textContent = limBat + ' km/h'; $('lbat').value = limBat; mostraBat();
 $('lbat').addEventListener('input', e => { limBat = +e.target.value; mem.por('limBat', limBat); mostraBat(); });
 $('bmc').onclick = e => { mudaBus('C'); e.currentTarget.blur(); }; $('bma').onclick = e => { mudaBus('A'); e.currentTarget.blur(); }; mostraBus();
-function abreAj(v) { $('ajustes').hidden = !v; $('baj').setAttribute('aria-expanded', v); }
-$('baj').onclick = e => { abreAj($('ajustes').hidden); e.currentTarget.blur(); }; $('bcam').onclick = e => { trocaCam(); e.currentTarget.blur(); }; $('bres').onclick = e => { if (jogando) volta(); e.currentTarget.blur(); }; $('bsom').onclick = e => { som(); if (!mudo) { ligaSom(); A?.x.resume?.(); } e.currentTarget.blur(); }; $('go').onclick = () => comeca('infinito'); $('goc').onclick = () => comeca('circuito'); $('fgo').onclick = () => comeca('infinito'); $('fmenu').onclick = $('bini').onclick = inicio;
+function abreAj(v) { $('ajustes').hidden = !v; $('baj').setAttribute('aria-expanded', v); corpoC.toggle('aberto', v); if (v) soltaDedos(); }
+$('bcont').onclick = () => abreAj(false); let verFps = mem.ler('fps', false); const pintaFps = () => { $('bfps').textContent = `Mostrar fps: ${verFps ? 'sim' : 'não'}`; $('fps').hidden = !verFps; if (verFps && !$('fps').textContent) $('fps').textContent = 'medindo'; }; $('bfps').onclick = () => { verFps = !verFps; mem.por('fps', verFps); pintaFps(); $('bfps').blur(); };
+$('baj').onclick = e => { abreAj($('ajustes').hidden); e.currentTarget.blur(); }; $('bcam').onclick = e => { trocaCam(); e.currentTarget.blur(); }; $('bres').onclick = e => { if (jogando) { abreAj(false); volta(); } e.currentTarget.blur(); }; $('bsom').onclick = e => { som(); if (!mudo) { ligaSom(); A?.x.resume?.(); } e.currentTarget.blur(); }; $('go').onclick = () => comeca('infinito'); $('goc').onclick = () => comeca('circuito'); $('fgo').onclick = () => comeca('infinito'); $('fmenu').onclick = $('bini').onclick = inicio;
 
 // 360: gasta a carga, que volta com o tempo e mais rápido no drift
 const RECARGA = 7;
 function pirueta() { if (!jogando || J.fim || !$('ajustes').hidden) return; if (J.carga < 1) return avisa('360 recarregando', .7); const d = entrada().dir, lado = Math.abs(d) > .2 ? Math.sign(d) : Math.abs(c.deslize) > .15 ? Math.sign(c.deslize) : 1;
   if (c.gira(lado)) { J.carga = 0; c.piruetaOk = false; } else avisa('Muito devagar para o 360', .9); }
-function flip() { if (!jogando || J.fim || !$('ajustes').hidden || c.flip) return; if (J.cargaF < 1) return avisa('Flip recarregando', .7); const d = entrada().dir;
+// Double flip: libera a cada 50 mil pontos, um uso por vez. Dois toques rápidos no flip, ou a tecla G
+const META = 50000, impulsoFlip = () => { molaV = 1.4; for (let k = 0; k < 8; k++) solta(c.x + aleat(1), c.z + aleat(1.8), c.vx * .3 + aleat(3), c.vz * .3 + aleat(3), .25, .6); batida(2); if (vibrar && pc) ctl.vibra(.5, .5, 160); };
+// Modo de teste: double sempre liberado. A corrida em que ele é usado não conta para o recorde
+let livreD = mem.ler('duploLivre', false); const pintaLivre = () => $('blivre').textContent = `Double flip livre (teste): ${livreD ? 'ligado' : 'desligado'}`; pintaLivre();
+$('blivre').onclick = () => { livreD = !livreD; mem.por('duploLivre', livreD); if (!livreD) J.duplo = false; pintaLivre(); $('blivre').blur(); };
+function duploFlip() { if (!jogando || J.fim || !$('ajustes').hidden) return; if (!J.duplo) return avisa(`Double flip em ${num(J.marcoD * META + META - J.pontos)} pontos`, 1.2); const d = entrada().dir;
+  if (c.flip ? c.dobraFlip() : c.flipa(d < -.2 ? -1 : 1, true)) { J.duplo = false; if (livreD) J.testou = true; J.cargaF = 0; c.flipOk = null; J.toqueF = -9; impulsoFlip(); } else if (c.vel < 8) avisa('Muito devagar para o flip', .9); }
+function libera() { if (livreD) J.duplo = true; J.pontos = modo === 'infinito' ? pontosI() : J.total; const m = Math.floor(J.pontos / META); if (m > J.marcoD) { J.marcoD = m; if (!J.duplo) { J.duplo = true; avisa('Double flip liberado! Flip duas vezes', 3); if (vibrar && pc) ctl.vibra(.3, .9, 350); } } }
+function flip() { if (!jogando || J.fim || !$('ajustes').hidden) return; const dois = tJogo - J.toqueF < .4; J.toqueF = tJogo; if (J.duplo && dois) return duploFlip(); if (c.flip) return; if (J.cargaF < 1) return avisa('Flip recarregando', .7); const d = entrada().dir;
   if (c.flipa(d < -.2 ? -1 : 1)) { J.cargaF = 0; c.flipOk = null; molaV = 1.4; for (let k = 0; k < 8; k++) solta(c.x + aleat(1), c.z + aleat(1.8), c.vx * .3 + aleat(3), c.vz * .3 + aleat(3), .25, .6); batida(2); if (vibrar && pc) ctl.vibra(.4, .4, 120); } else avisa('Muito devagar para o flip', .9); }
 // Repetir a mesma manobra vale cada vez menos (100, 75, 50, 25%); drift, salto, loop, ponte ou desfiladeiro renovam o valor
 const repete = n => { const v = Math.max(.25, 1 - .25 * (J.rep[n] || 0)); J.rep[n] = (J.rep[n] || 0) + 1; return v; }, renova = () => { J.rep = {}; };
 // Pontos das manobras: 1.000 cada, dobro se começou no ar depois de uma rampa; juntas viram 360 flip, com +1.000
-function manobra(nome, m) { const g = Math.round((m.ar ? 2000 : 1000) * repete(nome === '360' ? '360' : 'flip')); J.total += g; let t = nome + (m.ar ? ' no ar' : ''), n = g;
-  if (m.junto) { if (J.tre) { const b = Math.round(1000 * repete('tre')); n = J.tre + g + b; J.total += b; J.tre = 0; J.tres++; t = '360 flip'; } else J.tre = g; } J.feito = `${t}! +${num(n)}`; avisa(J.feito, 1.5); if (vibrar && pc) ctl.vibra(.6, .6, 180); }
+function manobra(nome, m) { const duplo = m.voltas === 2, g = duplo ? (m.ar ? 10000 : 5000) : Math.round((m.ar ? 2000 : 1000) * repete(nome === '360' ? '360' : 'flip')); if (duplo) J.duplos++; if (duplo || J.treD) J.treD = m.junto; J.total += g; let t = nome + (m.ar ? ' no ar' : ''), n = g;
+  if (m.junto) { if (J.tre) { const b = Math.round(1000 * repete('tre')); n = J.tre + g + b; J.total += b; J.tre = 0; J.tres++; t = J.treD ? '360 double flip' : '360 flip'; J.treD = false; } else J.tre = g; } J.feito = `${t}! +${num(n)}`; avisa(J.feito, 1.5); if (vibrar && pc) ctl.vibra(.6, .6, 180); }
 function carga(dt, bateu) {
   const v = dt / RECARGA * (J.tempo > 0 ? 2 : 1); if (!c.pirueta) J.carga = Math.min(1, J.carga + v); if (!c.flip) J.cargaF = Math.min(1, J.cargaF + v);
   if (c.pirueta && bateu > 1.5) { if (!c.pirueta.oleo) avisa('360 interrompido', 1); c.pirueta = null; J.tre = 0; }
-  if (c.flipOk) { const m = c.flipOk; c.flipOk = null; J.flips++; manobra(m.lado > 0 ? 'Kickflip' : 'Heelflip', m); }
+  if (c.flipOk) { const m = c.flipOk; c.flipOk = null; J.flips++; manobra((m.voltas === 2 ? 'Double ' : '') + (m.lado > 0 ? 'kickflip' : 'heelflip').replace(/^./, x => m.voltas === 2 ? x : x.toUpperCase()), m); }
   if (c.piruetaOk) { const m = c.piruetaOk; c.piruetaOk = false; J.giros++; manobra('360', m); }
-  if (!c.pirueta && !c.flip) J.tre = 0; }
+  if (!c.pirueta && !c.flip) { J.tre = 0; J.treD = false; } libera(); }
 function zeraCombo() { J.combo = 0; J.mult = 1; J.tempo = 0; }
 function perde(n) { const p = Math.min(n, Math.max(0, modo === 'infinito' ? pontosI() : J.total)); J.total -= p; return p; } // nunca abaixo de zero
 // Areia: sangra pontos cada vez mais rápido até voltar para a pista
@@ -610,26 +716,15 @@ function pontua(dt, bateu, fora) {
 function anda(q, dt) { if (modo === 'infinito') { c.i = q.i; J.dist = Math.max(J.dist, (q.i - 8) * 2); return; } let d = q.i - c.i; if (d > pista.n / 2) d -= pista.n; if (d < -pista.n / 2) d += pista.n; c.i = q.i; if (!jogando) return; J.prog += d; if (J.prog >= 4 && !J.saiu) { J.saiu = true; J.volta = 0; }
   if (J.prog >= pista.n + 4) { J.prog -= pista.n; if (J.valendo) { const t = J.volta, novo = !J.melhor || t < J.melhor; if (novo) { J.melhor = t; mem.por(chave('volta'), t); placar(); } avisa((novo ? 'Melhor volta: ' : 'Volta: ') + fmt(t), 2.6); } J.valendo = true; J.volta = 0; } }
 
-// ================= Conta-giros =================
-const gx = $('giro').getContext('2d');
-let fundoG = null; const pintaFundo = () => { const cv = document.createElement('canvas'); cv.width = cv.height = 380;  const g = cv.getContext('2d'), W = 380, r = 176, a0 = Math.PI * .75, a1 = Math.PI * 2.05, an = v => a0 + (a1 - a0) * v / 8; g.clearRect(0, 0, W, W); g.save(); g.translate(W / 2, W / 2);
-  g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = '#f7eedd'; g.fill(); g.lineWidth = 10; g.strokeStyle = '#1d1512'; g.stroke();
-  g.beginPath(); g.arc(0, 0, r - 20, an(6.6), an(8)); g.lineWidth = 18; g.strokeStyle = '#e2231a'; g.stroke();
-  g.strokeStyle = g.fillStyle = '#1d1512'; g.font = '700 30px "Saira Semi Condensed",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  for (let i = 0; i <= 16; i++) { const a = an(i / 2), k = i % 2 ? 14 : 26; g.lineWidth = i % 2 ? 3 : 6; g.beginPath(); g.moveTo(Math.cos(a) * (r - 10), Math.sin(a) * (r - 10)); g.lineTo(Math.cos(a) * (r - 10 - k), Math.sin(a) * (r - 10 - k)); g.stroke(); if (!(i % 2)) g.fillText(i / 2, Math.cos(a) * (r - 56), Math.sin(a) * (r - 56)); } g.restore(); return cv; };
-document.fonts?.ready.then(() => { fundoG = null; });
-function mostrador() { const g = gx, W = 380, r = 176, a0 = Math.PI * .75, a1 = Math.PI * 2.05, an = v => a0 + (a1 - a0) * v / 8; g.clearRect(0, 0, W, W); g.drawImage(fundoG ??= pintaFundo(), 0, 0); g.save(); g.translate(W / 2, W / 2); g.fillStyle = '#1d1512'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = '900 78px "Saira Semi Condensed",sans-serif'; g.fillText(Math.round(c.vel * 3.6), 0, 74); g.font = '700 24px "Saira Semi Condensed",sans-serif'; g.fillText('km/h', 0, 122);
-  g.fillStyle = '#1d1512'; g.fillRect(-24, -92, 48, 54); g.fillStyle = '#fff'; g.font = '900 46px "Saira Semi Condensed",sans-serif'; g.fillText(c.marcha < 0 ? 'R' : c.marcha, 0, -63);
-  const a = an(clamp(c.rpm / 1000, 0, 8)); g.rotate(a); g.fillStyle = '#e2231a'; g.beginPath(); g.moveTo(-24, -7); g.lineTo(r - 34, -2); g.lineTo(r - 34, 2); g.lineTo(-24, 7); g.fill(); g.beginPath(); g.arc(0, 0, 17, 0, 7); g.fillStyle = '#1d1512'; g.fill(); g.restore(); }
-const txt = (id, v) => { const e = $(id); if (e._t !== v) e.textContent = e._t = v; }; let vezP = 0;
+// ================= Painel =================
+const txt = (id, v) => { const e = $(id); if (e._t !== v) e.textContent = e._t = v; }; let vezP = 0; const t0 = $('pontos');
 function painel(ja) { if (!ja && ++vezP % 2) return; const at = J.combo > 0; const inf = modo === 'infinito'; txt('pts', num(at ? J.combo : inf ? pontosI() : J.total)); txt('sub', at ? `${Math.round(Math.abs(c.deslize) * 57.3)}°   ×${J.mult}` : 'Total'); txt('volta', inf ? num(J.dist) + ' m' : fmt(J.volta));
   if (inf) { $('poe').firstElementChild.style.width = clamp(falta / 110, 0, 1) * 100 + '%'; $('poe').className = falta < 30 ? 'perto' : ''; txt('rec', `${tema.perigo[1]} a ${Math.max(0, Math.round(falta))} m`); $('nuvem').style.opacity = clamp(1 - (falta - 4) / 34, 0, 1); }
-  const w = clamp(c.deslize / 1.05, -1, 1) * 50, b = $('ang').firstElementChild.style; b.width = Math.abs(w) + '%'; b.left = (w > 0 ? 50 - w : 50) + '%'; { const g = $('g360'), t = $('t3'); g.style.setProperty('--c', J.carga * 100 + '%'); g.classList.toggle('ok', J.carga >= 1); t.classList.toggle('sem', J.carga < 1); const h = $('gflip'); h.style.setProperty('--c', J.cargaF * 100 + '%'); h.classList.toggle('ok', J.cargaF >= 1); $('t4').classList.toggle('sem', J.cargaF < 1); } mostrador(); }
+  const w = clamp(c.deslize / 1.05, -1, 1) * 50, b = $('ang').firstElementChild.style; b.width = Math.abs(w) + '%'; b.left = (w > 0 ? 50 - w : 50) + '%'; { const g = $('g360'), t = $('t3'); g.style.setProperty('--c', J.carga * 100 + '%'); g.classList.toggle('ok', J.carga >= 1); t.classList.toggle('sem', J.carga < 1); const h = $('gflip'); h.style.setProperty('--c', J.cargaF * 100 + '%'); h.classList.toggle('ok', J.cargaF >= 1); const o = $('gduplo'); o.style.setProperty('--c', (J.pontos % META) / META * 100 + '%'); o.classList.toggle('ok', J.duplo); const f4 = $('t4'); f4.classList.toggle('sem', J.cargaF < 1 && !J.duplo); f4.classList.toggle('duplo', J.duplo); txt('t4', J.duplo ? 'Flip ×2' : 'Flip'); } t0.classList.toggle('drift', at); corpoC.toggle('acabou', !!J.fim); if (toqueT) { $('t3').style.setProperty('--c', J.carga * 100 + '%'); $('t4').style.setProperty('--c', J.cargaF * 100 + '%'); } txt('vkm', Math.round(c.vel * 3.6)); txt('vma', c.marcha < 0 ? 'R' : c.marcha + 'ª'); }
 
 // ================= Laço =================
 const P3 = new T.Vector3(), olho = new T.Vector3(), mira = new T.Vector3(); let W = 0, Hh = 0;
-function tamanho() { const w = innerWidth, h = innerHeight; if (w === W && h === Hh) return; W = w; Hh = h; R.setPixelRatio(dpr); R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 56 : 42; cam.updateProjectionMatrix(); }
+function tamanho() { const w = innerWidth, h = innerHeight; if (w === W && h === Hh) return; W = w; Hh = h; R.setPixelRatio(dpr); R.setSize(w, h, false); V.tamanho(w, h, dpr); cam.aspect = w / h; cam.fov = w < h ? 56 : h < 460 ? 47 : 42; cam.updateProjectionMatrix(); }
 function camera(dt, ja) {
   const dv = c.vel > 2.5 && (c.u > -1 || c.pirueta) ? Math.atan2(-c.vx, -c.vz) : c.h; let e = dv - camRumo; e = Math.atan2(Math.sin(e), Math.cos(e)); let e2 = c.h - dv; e2 = Math.atan2(Math.sin(e2), Math.cos(e2)); camRumo += (e + (c.pirueta ? 0 : clamp(e2, -.9, .9)) * .22) * (ja ? 1 : 1 - Math.exp(-dt * 3.2));
   const el = suave(1.2, 6.5, altC) * .85, ve = clamp(c.vel / 45, 0, 1), [d, a, f] = [[13.5 + ve * 4, 12 + ve * 3, 4.5 + ve * 3], [8 + ve * 2, 5 + ve, 4.5], [17, 24, 0]][camModo].map((v, i) => i < 2 && W < Hh ? v * 1.3 : v).map((v, i) => camModo ? v : v * (1 - el) + [15.5, 7.2, 11][i] * (W < Hh && i < 2 ? 1.25 : 1) * el), r = camModo === 2 ? .6 : camRumo, sx = -Math.sin(r), sz = -Math.cos(r);
@@ -640,7 +735,7 @@ function camera(dt, ja) {
   if (camL > .004 && loopV) { const L = loopV, fx = -Math.sin(L.h), fz = -Math.cos(L.h), ex = -Math.cos(L.h) * L.lado, ez = Math.sin(L.h) * L.lado, k = camL * camL * (3 - 2 * camL), D = W < Hh ? 40 : 27; P4.set(L.x - fx * D - ex * 11 + t(), 12.5, L.z - fz * D - ez * 11 + t()); olho.lerp(P4, k); P4.set(L.x + ex * L.desvio * .5, L.raio * .82, L.z + ez * L.desvio * .5).lerp(P5.set(c.x, c.y + .5, c.z), .3); mira.lerp(P4, k); }
   cam.position.copy(olho); cam.lookAt(mira);
 }
-const P4 = new T.Vector3(), P5 = new T.Vector3(); let altC = 0, incP = 0, incR = 0, camL = 0, loopV = null, mola = 0, molaV = 0, pausado = false, ant = 0, acum = 0, sF = 0, lento = 0, conta = 0, nivel = 0;
+const P4 = new T.Vector3(), P5 = new T.Vector3(); let altC = 0, incP = 0, incR = 0, camL = 0, loopV = null, mola = 0, molaV = 0, pausado = false, ant = 0, acum = 0, sF = 0;
 const PASSO = 1 / 300;
 function passoJogo(dt) {
   const inf = modo === 'infinito'; if (J.fim) { const a = J.fimT; J.fimT += dt; const te = c.caindo ? 3.4 : J.explodiu ? 2 : 1.1; if (a < te && J.fimT >= te) mostraFim(); const real = dt; dt = c.caindo ? (J.fimT < 5 ? dt * .85 : 0) : J.fimT < 1.1 ? dt * .3 : c.noAr && J.fimT < 4 ? dt * .6 : 0; // no ar, continua até cair
@@ -669,6 +764,7 @@ function passoJogo(dt) {
   const sh = Math.sin(c.h), ch = Math.cos(c.h);
   for (const k in CAR.wheels) { const w = CAR.wheels[k], tr = k[0] === 'B', x = c.x + ch * w[0] + sh * w[2], z = c.z - sh * w[0] + ch * w[2], s = tr ? c.escorrT : c.escorrF; w[3] = x; w[4] = z; marca(k, x, z, c.noAr || c.rampa || c.loop ? 0 : clamp((s - 1.2) / 9, 0, tr ? .6 : .32) * (fora ? .5 : 1), c.alt - c.sl * (Math.sin(c.rumoP) * (x - c.x) + Math.cos(c.rumoP) * (z - c.z))); }
   const f = clamp((c.escorrT - 1.5) / 9, 0, 1), po = fora ? 1 : .1; sF += dt * (f * 85 + (fora && c.vel > 5 && !c.noAr ? 35 : 0)); while (sF > 1) { sF--; const w = CAR.wheels[Math.random() < .5 ? 'BL' : 'BR']; solta(w[3], w[4], c.vx * .28 + sh * f * 2.5, c.vz * .28 + ch * f * 2.5, .13 + f * .24, po); }
+  { const v = fora && c.vel > 5 ? 1 : c.escorrT > 5 ? .3 : 0; sLa += c.noAr || c.loop ? 0 : dt * 55 * v; while (sLa > 1) { sLa--; const w = CAR.wheels[Math.random() < .5 ? 'BL' : 'BR']; lasca(w[3], w[4], c.vx * .35 + sh * 3, c.vz * .35 + ch * 3); } passoLascas(dt); }
   if (!J.fim) efeitos(dt); fumaca(dt); audio(c, fora, dt);
 }
 function desenha(dt) {
@@ -678,16 +774,17 @@ function desenha(dt) {
   corpoR += (clamp(-c.ay * .0065, -.075, .075) - corpoR) * k; corpoP += (clamp(c.ax * .0045, -.045, .04) - corpoP) * k; corpo.rotation.set(corpoP, 0, corpoR);
   for (const w in rodas) { const { e, s } = rodas[w], F = w[0] === 'F'; if (F) e.rotation.y += (c.esterco - e.rotation.y) * (1 - Math.exp(-dt * 16)); s.rotation.x = -((F ? c.giroF : c.giroT) % 6.28318); }
   lant.emissiveIntensity = c.freio > .1 && c.marcha > 0 ? 7 : 1.4;
-  camera(dt); P3.set(c.x, altC, c.z); sol.target.position.copy(P3); sol.position.copy(P3).add(SOL); if (chuva.visible) { const U = mCh.uniforms; U.c.value.copy(P3); U.t.value += dt; U.h.value = R.domElement.height * .5; } R.render(cena, cam);
+  camera(dt); P3.set(c.x, altC, c.z); sol.target.position.copy(P3); sol.position.copy(P3).add(SOL); if (chuva.visible) { const U = mCh.uniforms; U.c.value.copy(P3); U.t.value += dt; U.h.value = R.domElement.height * .5; } if (folhas.visible) mFo.uniforms.L.value = sol.intensity * .42; const U = fM.uniforms; U.piso.value = altC; U.Lv.value.copy(SOL).normalize().transformDirection(cam.matrixWorldInverse.copy(cam.matrixWorld).invert());
+  V.render(dt, { x: c.x, y: c.alt, z: c.z, sl: c.sl, rumo: c.rumoP, reflexo: !c.loop && !c.caindo && camL < .05 && c.y > -.5, carro: carro3d });
 }
 function quadro(t) {
   requestAnimationFrame(quadro); const bruto = (t - ant) / 1000; ant = t; const dt = clamp(bruto, 0, .05); if (!dt) return; tamanho();
-  if (bruto < .2) { lento += (bruto - lento) * .03; if (++conta > 120 && lento > .021 && nivel < 4) { nivel++; conta = 0; if (nivel === 2) { sol.shadow.mapSize.set(1024, 1024); sol.shadow.map?.dispose(); sol.shadow.map = null; } else { dpr = Math.max(.7, dpr * .82); W = 0; } } } // baixa a resolução se estiver pesado
-  leControle(); const pausa = jogando && modo === 'infinito' && !J.fim && (!$('ajustes').hidden || ctl.aprende); if (pausa !== pausado) { pausado = pausa; A?.sai.gain.setTargetAtTime(pausa || mudo ? 0 : .5, A.x.currentTime, .05); } if (!pausa) passoJogo(dt); desenha(dt); if (jogando) painel(false); if (avT > 0 && (avT -= dt) <= 0) { $('aviso').style.opacity = 0; J.feito = ''; }
+  ritmo(bruto);
+  leControle(); const pausa = jogando && !J.fim && (!$('ajustes').hidden || !!ctl.aprende); if (pausa !== pausado) { pausado = pausa; A?.sai.gain.setTargetAtTime(pausa || mudo ? 0 : .5, A.x.currentTime, .05); } if (!pausa) passoJogo(dt); desenha(dt); if (jogando) painel(false); if (avT > 0 && (avT -= dt) <= 0) { $('aviso').style.opacity = 0; J.feito = ''; }
 }
-document.querySelectorAll('.hud').forEach(e => e.hidden = true); aplicaMapa(mapa); usaAjuste(); estadoCtl(); c.ajuste = PRESETS.facil; placar(); poe(LARGADA - 4); tamanho(); camera(0, true);
-R.compile(cena, cam); $('go').disabled = $('goc').disabled = false; $('go').textContent = 'Infinito';
-if (!window.TESTE) requestAnimationFrame(quadro); else Object.assign(window, { passoJogo, desenha, painel, c, J, pista, tq, comeca, R, tamanho, poe, setCam: m => camModo = m, leControle, ctl, pirueta, EF: () => fumega > 0, AU: () => A, ambB, aplicaMapa, trechos, ambiente, fazTrecho, X: { get pista() { return pista; }, get falta() { return falta; }, get altC() { return altC; }, trechosB, afunda, mG, get modo() { return modo; } } });
+document.querySelectorAll('.hud').forEach(e => e.hidden = true); aplicaMapa(mapa); usaAjuste(); estadoCtl(); c.ajuste = PRESETS.facil; placar(); poe(LARGADA - 4); usaQual(grafico === 'auto' ? toqueT ? 1 : 2 : grafico); tamanho(); camera(0, true);
+V.compila(); $('go').disabled = $('goc').disabled = false; $('go').textContent = 'Infinito';
+if (!window.TESTE) requestAnimationFrame(quadro); else Object.assign(window, { ritmo, RI, get dprA() { return dpr; }, V, usaQual, cam, info: R.info, passoJogo, desenha, painel, c, J, pista, tq, comeca, R, tamanho, poe, setCam: m => camModo = m, leControle, ctl, pirueta, EF: () => fumega > 0, AU: () => A, ambB, aplicaMapa, trechos, ambiente, fazTrecho, X: { get pista() { return pista; }, get falta() { return falta; }, get altC() { return altC; }, trechosB, afunda, mG, get modo() { return modo; } } });
 </script>
 <script>
 // Se a biblioteca 3D não carregar, avisa em vez de ficar parado
