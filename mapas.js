@@ -59,7 +59,7 @@ window.criaMapas = (T, tela, grao) => {
       }
     },
     gelo: {
-      nome: 'Neve', fosso: { alto: 0x8cc6ee, baixo: 0x44708f, fundo: 0x123c5e, agua: 1, lago: 0x2a6f9c, margem: 0xc3d6e6 }, som: { chao: [640, 1], pneu: .28, derrapa: .75, onda: 75 }, claro: true, piso: .86, perigo: ['A avalanche', 'Avalanche'], fora: 'Neve', mancha: ['Gelo', 0x35c4f2, .03, .82],
+      nome: 'Neve', fosso: { alto: 0x8cc6ee, baixo: 0x44708f, fundo: 0x123c5e, agua: 1, lago: 0x2a6f9c, margem: 0xc3d6e6 }, som: { chao: [640, 1], pneu: .28, derrapa: .75, onda: 75 }, claro: true, piso: .79, perigo: ['A avalanche', 'Avalanche'], fora: 'Neve', mancha: ['Gelo', 0x35c4f2, .03, .82],
       texturas: () => ({ chao: () => fundo('#eef3f8', ['#ffffff', '#c6d5e4', '#dbe6f0'], '#a9c0d6'), brita: () => beira('#d3dfe9', ['#ffffff', '#aebfce', '#eef4f8', '#93a7b8']), asf: () => asfalto('#7d8d9b', ['#a5b5c2', '#5d6d7b', '#cbd7e0'], '#33404c', '#eaf1f6', '#c23a2c', .62) }),
       terra: [0xe2ebf3, 0xbdd0e2, 0xd5e1ec], brilho: .38, madeira: 0x4a382c, marca: [.035, .05, .075], fumo: [.95, .97, 1], po: [.93, .96, 1], onda: [.9, .94, .99], nuvem: '#eaf2f9f0', env: .5,
       chuva: { n: 900, cor: [1, 1, 1], tam: .13, queda: 3.2, vai: 1.2, pisca: 0, op: [.75, 1] },

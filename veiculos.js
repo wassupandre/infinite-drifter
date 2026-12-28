@@ -1,16 +1,25 @@
 // Veículos: ficha de cada um e montagem dos modelos da pasta "veiculos".
-// A física é a mesma para todos (o ranking continua justo); mudam aparência, rodas, som e balanço.
+// fis: diferenças de pilotagem (ver FICHA em fisica.js); salto: tamanho dos vãos; som e atrito: ver motor.js; duro: força de batida que aguenta;
+// recarga: tempo de recarga das manobras; poeira: ritmo da poeira; notas (0 a 10): velocidade, arrancada, aderência, agilidade e peso.
 (function (G) {
   const FROTA = [
     // meio: altura do eixo dos giros; dim: meia largura, altura, frente e traseira; tom: som do motor (0 = sem motor); rola: balanço da carroceria (negativo = inclina para dentro da curva); vira: quanto as rodas da frente esterçam
-    { id: 'mustang', nome: 'Mustang', cor: 0xc40d10, meio: .62, dim: [1.12, 1.75, -2.65, 2.65], tom: 1, rola: 1 },
-    { id: 'camaro', nome: 'Camaro 69', cor: 0xe8e8e4, meio: .6, dim: [1.1, 1.42, -2.5, 2.52], tom: .92, rola: 1.1 },
-    { id: 'f1', nome: 'Fórmula 1', cor: 0xc8100c, meio: .48, dim: [1.1, 1.25, -2.9, 2.5], farol: -2.4, tom: 1.7, rola: .3, luzes: [[0, .42, 2.24, .1, .16]] },
-    { id: 'f250', nome: 'Caminhão', cor: 0xc8502c, meio: 1.2, dim: [1.3, 2.65, -2.6, 3.5], farol: -2.4, tom: .7, rola: 1.4, longe: 1.12 },
-    { id: 'jcb', nome: 'Escavadeira', cor: 0xd98a10, meio: 1.4, dim: [1.25, 3.75, -2.95, 2.95], farol: -2.95, tom: .52, rola: .6, longe: 1.18, chao: { FL: [-.85, 0, -1.1], FR: [.85, 0, -1.1], BL: [-.85, 0, 1.4], BR: [.85, 0, 1.4] }, luzes: [[-.7, 1.35, 2.82, .16, .1], [.7, 1.35, 2.82, .16, .1]] },
-    { id: 'bike', nome: 'Bicicleta', cor: 0xc8142c, meio: .8, dim: [.5, 1.8, -1.3, 1.3], farol: -0.9, tom: 0, rola: -4.5, luzes: [[0, 1.28, .43, .05, .07]] },
-    { id: 'skate', nome: 'Skate', cor: 0x8a5a34, meio: .24, dim: [.5, .55, -1.55, 1.55], farol: -1.3, tom: 0, longe: .7, rola: -1.6, maxR: .13, vira: .22 },
-    { id: 'trike', nome: 'Triciclo', cor: 0x18a08c, meio: .8, dim: [.9, 2.1, -1.15, .95], farol: -1, tom: 0, longe: .8, rola: .5, luzes: [[0, .32, .72, .12, .06]] }
+    { id: 'mustang', fis: {arrasto: 1.7, forca: 0.95}, salto: 1.35, som: "v8", atrito: ["pneu", 1], notas: [7, 7, 6, 6, 5], poeira: 1, duro: 1, recarga: 1, dica: "Equilibrado em tudo.",
+      nome: 'Mustang', cor: 0xc40d10, meio: .62, dim: [1.12, 1.75, -2.65, 2.65], tom: 1, rola: 1 },
+    { id: 'camaro', fis: {forca: 1.12, tras: 0.92, inercia: 1.15, resposta: 0.88, arrasto: 2.1, freia: 0.88}, salto: 1.3, som: "muscle", atrito: ["pneu", 0.88], notas: [7, 6, 5, 5, 6], poeira: 1, duro: 1.1, recarga: 1, dica: "Traseira solta: entra e fica de lado fácil.",
+      nome: 'Camaro 69', cor: 0xe8e8e4, meio: .6, dim: [1.1, 1.42, -2.5, 2.52], tom: .92, rola: 1.1 },
+    { id: 'f1', fis: {forca: 2.3, arrasto: 1.15, frente: 1.26, tras: 1.4, inercia: 0.62, resposta: 1.35, freia: 1.9, hcg: 0.6, asa: 0.35}, salto: 1.8, som: "f1", atrito: ["pneu", 1.18], notas: [10, 10, 10, 8, 2], poeira: 1.12, duro: 0.85, recarga: 1, dica: "O mais rápido e o que salta mais longe, mas frágil.",
+      nome: 'Fórmula 1', cor: 0xc8100c, meio: .48, dim: [1.1, 1.25, -2.9, 2.5], farol: -2.4, tom: 1.7, rola: .3, luzes: [[0, .42, 2.24, .1, .16]] },
+    { id: 'f250', fis: {forca: 0.62, arrasto: 6.2, frente: 0.74, tras: 0.88, inercia: 2.1, resposta: 0.5, esterco: 0.74, freia: 0.62, hcg: 1.5}, salto: 1.05, som: "diesel", atrito: ["pneu", 0.68], notas: [3, 3, 3, 2, 9], poeira: 0.88, duro: 1.6, sente: .42, recarga: 1.2, dica: "Pesado e lento para virar. Aguenta batidas mais fortes.",
+      nome: 'Caminhão', cor: 0xc8502c, meio: 1.2, dim: [1.3, 2.65, -2.6, 3.5], farol: -2.4, tom: .7, rola: 1.4, longe: 1.12 },
+    { id: 'jcb', fis: {forca: 0.6, arrasto: 9.5, frente: 0.9, tras: 0.95, inercia: 1.7, resposta: 0.45, esterco: 0.85, freia: 0.85}, salto: 0.95, som: "trator", atrito: ["esteira", 1], notas: [2, 3, 5, 3, 10], poeira: 0.82, duro: 1.9, sente: .35, recarga: 1.3, dica: "A mais lenta e a mais resistente.",
+      nome: 'Escavadeira', cor: 0xd98a10, meio: 1.4, dim: [1.25, 3.75, -2.95, 2.95], farol: -2.95, tom: .52, rola: .6, longe: 1.18, chao: { FL: [-.85, 0, -1.1], FR: [.85, 0, -1.1], BL: [-.85, 0, 1.4], BR: [.85, 0, 1.4] }, luzes: [[-.7, 1.35, 2.82, .16, .1], [.7, 1.35, 2.82, .16, .1]] },
+    { id: 'bike', fis: {forca: 0.86, arrasto: 8.4, frente: 0.96, tras: 0.9, inercia: 0.5, resposta: 1.5, esterco: 1.05, freia: 0.8}, salto: 1.1, som: "bike", atrito: ["pneu", 1.55], notas: [3, 4, 5, 10, 1], poeira: 0.88, duro: 0.85, recarga: 0.8, dica: "Vira num instante. Frágil.",
+      nome: 'Bicicleta', cor: 0xc8142c, meio: .8, dim: [.5, 1.8, -1.3, 1.3], farol: -0.9, tom: 0, rola: -4.5, luzes: [[0, 1.28, .43, .05, .07]] },
+    { id: 'skate', fis: {forca: 0.84, arrasto: 6.4, frente: 0.92, tras: 0.8, inercia: 0.55, resposta: 1.2, esterco: 0.95, freia: 0.55}, salto: 1.2, som: "skate", atrito: ["uretano", 1], notas: [4, 4, 2, 7, 1], poeira: 0.92, duro: 0.85, recarga: 0.55, dica: "Escorrega muito. Flip e 360 recarregam quase duas vezes mais rápido.",
+      nome: 'Skate', cor: 0x8a5a34, meio: .24, dim: [.5, .55, -1.55, 1.55], farol: -1.3, tom: 0, longe: .7, rola: -1.6, maxR: .13, vira: .22 },
+    { id: 'trike', fis: {forca: 0.82, arrasto: 10.5, frente: 0.98, tras: 0.95, inercia: 0.6, resposta: 1.15, esterco: 1.1, freia: 1}, salto: 1.05, som: "trike", atrito: ["pneu", 1.4], notas: [2, 3, 6, 8, 2], poeira: 0.85, duro: 0.95, recarga: 0.8, dica: "Lento e ágil: bom para aprender.",
+      nome: 'Triciclo', cor: 0x18a08c, meio: .8, dim: [.9, 2.1, -1.15, .95], farol: -1, tom: 0, longe: .8, rola: .5, luzes: [[0, .32, .72, .12, .06]] }
   ];
   const pedidos = {};
   // Baixa o arquivo só quando o veículo é escolhido (com <script>, que também funciona abrindo o jogo direto do disco)

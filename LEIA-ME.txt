@@ -48,7 +48,10 @@ GRAFICOS
 Em Menu > Graficos: Automatica, Alta, Media ou Baixa. O desfoque de movimento liga e desliga ali.
 
 VEICULOS
-Mustang, Camaro 69, Formula 1, caminhao, escavadeira, bicicleta, skate e triciclo. A fisica e a mesma para todos.
+Cada um tem velocidade, arrancada, aderencia, agilidade, peso e som proprios (fichas em veiculos.js).
+Mustang: equilibrado. Camaro: traseira solta. Formula 1: o mais rapido, mas fragil.
+Caminhao e escavadeira: lentos e resistentes. Bicicleta e triciclo: ageis.
+Skate: escorrega muito e recarrega as manobras mais rapido.
 Modelo do Formula 1: Dil Afroze Ahmad.
 
 COMBO
@@ -58,7 +61,8 @@ O multiplicador nao tem limite: +1 a cada 2,2 s de drift, +1 por 360 ou flip,
 CENARIOS E CLIMA
 A corrida comeca no deserto e, a cada 30 mil pontos mais ou menos, passa aos poucos
 para a selva, a neve e de volta ao deserto. A chuva aparece e some sozinha.
-Tuneis, lagos, desfiladeiros e loops marcam as mudancas.
+Tuneis, lagos, desfiladeiros e loops marcam as mudancas. Neve e chuva deixam a pista mais escorregadia.
+Ha carros em movimento, rampas com arco de fogo (+2.000 e +2 no multiplicador) e pontes e viadutos sem mureta.
 
 RANKING
 O nome e pedido na abertura e fica salvo no navegador. Endereco e chave publica do Supabase: ranking.js.

@@ -17,6 +17,9 @@
     marchas: [3.2, 2.2, 1.62, 1.26, 1.0, 0.82], re: 3.0, diferencial: 3.55,
     giroMax: 7400, giroMin: 900
   };
+  // Ficha de cada veículo, em relação ao Mustang (1). forca: arrancada; arrasto: quanto maior, menor a velocidade final;
+  // frente/tras: aderência de cada eixo; inercia: peso para girar; resposta: rapidez do volante; esterco: ângulo das rodas; freia: freio; asa: aderência extra com a velocidade
+  const FICHA = { forca: 1, arrasto: 1, frente: 1, tras: 1, inercia: 1, resposta: 1, esterco: 1, freia: 1, hcg: 1, asa: 0 };
   // Curva do pneu: sobe até o pico e perde aderência ao escorregar
   const pneu = s => Math.sin(1.36 * Math.atan(10 * s));
   const torque = rpm => {
@@ -25,7 +28,7 @@
   };
 
   class Carro {
-    constructor() { this.ajuste = { ...PRESETS.facil }; this.reset(0, 0, 0); }
+    constructor() { this.ajuste = { ...PRESETS.facil }; this.ficha = { ...FICHA }; this.reset(0, 0, 0); }
     reset(x, z, h) {
       Object.assign(this, { x, z, h, vx: 0, vz: 0, r: 0, w: 0, esterco: 0, volante: 0, marcha: 1, rpm: 900, troca: 0,
         ax: 0, ay: 0, giroF: 0, giroT: 0, deslize: 0, escorrT: 0, escorrF: 0, vel: 0, u: 0, piso: 1, gas: 0, freio: 0, golpe: 0, pirueta: null, curvaR: 0, sabao: 0,
@@ -59,25 +62,25 @@
       const pesoDrift = clamp((vel - 4) / 5, 0, 1) * (u > 0 ? 1 : 0);
 
       // Direção: comando do jogador + contraesterço automático
-      const max = A.esterco * Math.PI / 180;
-      this.volante += clamp(ent.dir - this.volante, -dt * 5.5, dt * 5.5);
+      const F = this.ficha, max = A.esterco * F.esterco * Math.PI / 180, giraV = 5.5 * F.resposta * dt;
+      this.volante += clamp(ent.dir - this.volante, -giraV, giraV);
       const alcance = max * (1 - 0.52 * clamp((vel - 8) / 32, 0, 1));
       const contra = beta * (0.35 + 0.55 * A.ajuda) * pesoDrift;
       const alvo = clamp(this.volante * alcance + contra, -max, max);
-      this.esterco += clamp(alvo - this.esterco, -dt * 7, dt * 7);
+      this.esterco += clamp(alvo - this.esterco, -dt * 7 * F.resposta, dt * 7 * F.resposta);
       const sd = Math.sin(this.esterco), cd = Math.cos(this.esterco);
 
       // Carga por eixo com transferência de peso
       const g = 9.81, L = C.a + C.b, P = C.massa * g;
-      const transf = clamp(C.massa * this.ax * C.hcg / L, -P * 0.25, P * 0.25);
+      const transf = clamp(C.massa * this.ax * C.hcg * F.hcg / L, -P * 0.25, P * 0.25);
       const Nf = P * C.b / L - transf, Nt = P * C.a / L + transf;
-      const muF = C.atritoFrente * piso, muT = C.atritoTras * piso * A.traseira;
+      const asa = 1 + F.asa * vel * vel / 1000, muF = C.atritoFrente * F.frente * piso * asa, muT = C.atritoTras * F.tras * piso * A.traseira * asa, IN = C.inercia * F.inercia;
 
       // Pneus dianteiros
       const fy = v + C.a * this.r;
       const wx = cd * u + sd * fy, wy = -sd * u + cd * fy;
       const ref = Math.max(Math.abs(wx), 3);
-      const sl = -wy / ref, fr = freio * 0.13 * -clamp(wx / 0.5, -1, 1), sF = Math.hypot(sl, fr) || 1e-6;
+      const sl = -wy / ref, fr = freio * 0.13 * Math.min(1, F.freia) * -clamp(wx / 0.5, -1, 1), sF = Math.hypot(sl, fr) || 1e-6;
       const fF = muF * Nf * pneu(sF) / sF, Ffx = fF * fr, Ffy = fF * sl;
       this.escorrF = Math.max(0, sF - 0.16) * ref;
 
@@ -89,7 +92,7 @@
       this.rpm += (alvoRpm - this.rpm) * Math.min(1, dt * 18);
       let Tm = 0;
       if (this.troca <= 0 && !ent.mao) {
-        Tm = giroRoda > C.giroMax ? 0 : gas * torque(this.rpm) * A.potencia * rel * 0.88;
+        Tm = giroRoda > C.giroMax ? 0 : gas * torque(this.rpm) * A.potencia * F.forca * rel * 0.88;
         if (gas < 0.05 && giroRoda > 1200) Tm = -45 * rel * Math.sign(this.w) * (re ? -1 : 1);
         if (re) Tm = -Tm;
       }
@@ -106,7 +109,7 @@
       const refT = Math.max(Math.abs(u), Math.abs(this.w * C.raio) * 0.8, 3);
       const lx = (this.w * C.raio - u) / refT, ly = -ty / refT, sT = Math.hypot(lx, ly) || 1e-6;
       const fT = muT * Nt * pneu(sT) / sT, Ftx = fT * lx, Fty = fT * ly;
-      const Tf = freio * 1900 + (ent.mao ? 4200 : 0);
+      const Tf = freio * 1900 * F.freia + (ent.mao ? 4200 : 0);
       const rig = fT * C.raio * C.raio / refT;            // termo implícito: mantém estável
       let w = this.w + dt * (Tm - Ftx * C.raio) / (I + dt * rig);
       const df = dt * Tf / (I + dt * rig);
@@ -115,22 +118,22 @@
       this.escorrT = Math.max(0, sT - 0.17) * refT;
 
       // Somatório
-      const arr = 0.42 * u * Math.abs(u) + (12 + (1 - this.piso) * 900) * clamp(u, -8, 8);
+      const arr = 0.42 * F.arrasto * u * Math.abs(u) + (12 + (1 - this.piso) * 900) * clamp(u, -8, 8);
       const Fx = Ftx + cd * Ffx - sd * Ffy - arr;
       const Fy = Fty + sd * Ffx + cd * Ffy - 0.5 * v * Math.abs(v);
       let M = C.a * (sd * Ffx + cd * Ffy) - C.b * Fty;
 
       // Ajuda: segura o ângulo pedido pelo volante e evita rodar
       if (pesoDrift > 0 && A.ajuda > 0) {
-        const solto = clamp((Math.abs(this.deslize) - 0.14) / 0.2, 0, 1);
+        const solto = clamp((Math.abs(this.deslize) - 0.14) / 0.2, 0, 1), vivo = clamp(F.resposta, 0.6, 1.3);
         const pede = this.volante * (gas > 0.2 || ent.mao ? 0.68 : 0.25);
         const caminho = (Fy / C.massa * Math.cos(beta) - Fx / C.massa * Math.sin(beta)) / Math.max(vel, 6);
         const rAlvo = caminho + 2.6 * (pede - this.deslize);
-        M += C.inercia * A.ajuda * pesoDrift * solto * clamp(5 * (rAlvo - this.r), -5, 5);
+        M += IN * A.ajuda * pesoDrift * solto * clamp(5 * vivo * (rAlvo - this.r), -5 * vivo, 5 * vivo);
       }
       this.ax += (Fx / C.massa - this.ax) * Math.min(1, dt * 12);
       this.ay += (Fy / C.massa - this.ay) * Math.min(1, dt * 12);
-      this.r += M / C.inercia * dt;
+      this.r += M / IN * dt;
       this.curvaR += ((vel > 3 ? (Fy * Math.cos(beta) - Fx * Math.sin(beta)) / C.massa / vel : 0) - this.curvaR) * Math.min(1, dt * 8); // quanto a trajetória está curvando
       if (vel < 3) this.r *= 1 - Math.min(1, dt * 2);
       const ex = Fx / C.massa, ey = Fy / C.massa;
@@ -320,5 +323,5 @@
     return { dir: clamp(e * 2.6, -1, 1), gas: c.vel < vm ? 1 : 0.25, freio: c.vel > vm + 3 ? 0.7 : 0, mao: 0 };
   }
 
-  G.Drift = { Carro, Pista, PRESETS, TRACADO, C, piloto, clamp };
+  G.Drift = { FICHA, Carro, Pista, PRESETS, TRACADO, C, piloto, clamp };
 })(globalThis);
