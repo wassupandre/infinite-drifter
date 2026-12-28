@@ -523,7 +523,7 @@ function anima(dt) { for (let i = voando.length - 1; i >= 0; i--) { const q = vo
 const horaDe = d => { const x = d / 4200 % 2.5; return x < 1 ? x : x < 1.5 ? 1 : 2.5 - x; };
 const ORDEM = ['deserto', 'selva', 'gelo'], META_CENA = 9000; let cena0 = 'deserto';
 // bio: A = cenário atual, B = o próximo; z0 a z1 = faixa do mundo onde um vira o outro; k = quanto o carro já passou dela
-const bio = { A: 'deserto', B: null, z0: 0, z1: 1, k: 0, meta: META_CENA, dMin: 200, pediu: false }, clima = { v: 0, quer: 0, t: 40, tu: 0, cam: 0 };
+const bio = { A: 'deserto', B: null, z0: 0, z1: 1, k: 0, meta: META_CENA, dMin: 200, pediu: false }, clima = { v: 0, quer: 0, t: 40, tu: 0, cam: 0, meio: 0, alvo: 0 };
 const CEU0 = ceu.color.clone(), CHAO0 = ceu.groundColor.clone(), LAMP = new T.Color(0xffc98a); // no túnel a luz ambiente vira a das lâmpadas
 const ca = new T.Color(), cb = new T.Color(), lA = { hor: new T.Color(), cor: new T.Color() }, lB = { hor: new T.Color(), cor: new T.Color() }, entre = (a, b) => a + (b - a) * bio.k;
 function luzDe(m, t, o) { const x = clamp(t, 0, 1) * 2, i = Math.min(1, x | 0), f = x - i, a = m.ceu[i], b = m.ceu[i + 1]; o.hor.set(a[0]).lerp(cb.set(b[0]), f); o.cor.set(a[3]).lerp(cb.set(b[3]), f); o.sol = a[1] + (b[1] - a[1]) * f; o.ceu = a[2] + (b[2] - a[2]) * f; }
@@ -553,9 +553,9 @@ function passoCena(dt) {
   if ((clima.t -= dt) <= 0) { clima.quer = clima.quer ? 0 : .65 + Math.random() * .35; clima.t = clima.quer ? 26 + Math.random() * 26 : 45 + Math.random() * 75; } clima.v += clamp(clima.quer - clima.v, -dt / 11, dt / 11);
   if (clima.v > .55 && !pesoNeve() && (clima.raio = (clima.raio ?? 6) - dt) <= 0) { clima.raio = 9 + Math.random() * 14; trovao(.25 + Math.random() * .45); }
   // Túnel: luz e câmera
-  let d = 0, m = 0; for (const t of pista.tuneis) { d = Math.max(d, Math.min(suave(t.a - 1, t.a + 5, c.i), 1 - suave(t.b - 5, t.b + 1, c.i))); m = Math.max(m, Math.min(suave(t.a - 30, t.a - 8, c.i), 1 - suave(t.b + 7, t.b + 24, c.i))); } clima.tu += (d - clima.tu) * Math.min(1, dt * 6); clima.cam = m;
+  let d = 0, m = 0; const i = c.ic ?? c.i; for (const t of pista.tuneis) { d = Math.max(d, Math.min(suave(t.a - 1, t.a + 5, i), 1 - suave(t.b - 5, t.b + 1, i))); m = Math.max(m, Math.min(suave(t.a - 52, t.a - 14, i), 1 - suave(t.b + 7, t.b + 40, i))); } clima.tu += (d - clima.tu) * (1 - Math.exp(-dt * 6)); clima.alvo = m;
 }
-function zeraCena() { poeCena(cena0); Object.assign(bio, { meta: META_CENA, dMin: 200 }); Object.assign(clima, { v: 0, quer: 0, t: 25 + Math.random() * 60, tu: 0, cam: 0, raio: 6 }); }
+function zeraCena() { poeCena(cena0); Object.assign(bio, { meta: META_CENA, dMin: 200 }); Object.assign(clima, { v: 0, quer: 0, t: 25 + Math.random() * 60, tu: 0, cam: 0, meio: 0, alvo: 0, raio: 6 }); }
 
 // Parede de poeira que persegue o carro
 const NP = 110, pO = new Float32Array(NP * 3), pA = new Float32Array(NP * 4), pG = new T.InstancedBufferGeometry(), pu = Array.from({ length: NP }, () => ({ l: (Math.random() * 2 - 1) * 24, a: -Math.random() * 16, y: Math.random() ** 1.5 * 9, s: 7 + Math.random() * 8, r: Math.random() * 6, g: (Math.random() - .5) * .9 }));
@@ -864,22 +864,23 @@ function camera(dt, ja) {
     const f = $('garagem').getBoundingClientRect(), lado = f.height > Hh * .8; cam.setViewOffset(W, Hh, lado ? (W - f.left) / 2 : 0, lado ? 0 : (Hh - f.top) / 2, W, Hh); cam.updateMatrixWorld(); return; }
   if (cam.view?.enabled) cam.clearViewOffset();
   const dv = c.vel > 2.5 && (c.u > -1 || c.pirueta) ? Math.atan2(-c.vx, -c.vz) : c.h; let e = dv - camRumo; e = Math.atan2(Math.sin(e), Math.cos(e)); let e2 = c.h - dv; e2 = Math.atan2(Math.sin(e2), Math.cos(e2)); camRumo += (e + (c.pirueta ? 0 : clamp(e2, -.9, .9)) * .22) * (ja ? 1 : 1 - Math.exp(-dt * 3.2));
+  { const k = ja ? 1 : 1 - Math.exp(-dt * 7); clima.meio += (clima.alvo - clima.meio) * k; clima.cam += (clima.meio - clima.cam) * k; camSl += ((c.noAr ? camSl : c.sl) - camSl) * (ja ? 1 : 1 - Math.exp(-dt * 4)); } // tudo o que move a câmera passa por um filtro: sem degraus
   const el = suave(1.2, 6.5, altC) * .85, ve = clamp(c.vel / 45, 0, 1), [d, a, f] = [[13.5 + ve * 4, 12 + ve * 3, 4.5 + ve * 3], [8 + ve * 2, 5 + ve, 4.5], [17, 24, 0]][camModo].map((v, i) => i < 2 ? v * (W < Hh ? 1.3 : 1) * (veic.longe || 1) : v).map((v, i) => camModo ? v : v * (1 - el) + [15.5, 7.2, 11][i] * (W < Hh && i < 2 ? 1.25 : 1) * el).map((v, i) => v + ([10.5, 4.3, 7][i] - v) * clima.cam), r = camModo === 2 ? .6 + Math.atan2(Math.sin(camRumo - .6), Math.cos(camRumo - .6)) * clima.cam : camRumo, sx = -Math.sin(r), sz = -Math.cos(r);
   tremor *= Math.exp(-dt * 7); const t = () => (Math.random() - .5) * tremor;
-  const cy = c.y < 0 ? c.y * .25 : c.y * .5; olho.set(c.x - sx * d + t(), altC + a + cy + t(), c.z - sz * d + t()); mira.set(c.x + sx * f, altC + .4 + clima.cam * .7 + c.sl * f * .8 + c.y * (c.y < 0 ? .8 : .6), c.z + sz * f);
-  if (clima.cam > .3 && pista.tuneis?.length) { const q = pista.perto(olho.x, olho.z, Math.max(pista.base + 9, c.i - 4)); if (q.p?.tunel) { const m = q.p.lim - .5, e = clamp(q.lat, -m, m) - q.lat; olho.x += q.ex * e; olho.z += q.ez * e; olho.y = Math.min(olho.y, 5.6); } } // dentro do túnel não atravessa a parede
+  const cy = c.y < 0 ? c.y * .25 : c.y * .5; olho.set(c.x - sx * d + t(), altC + a + cy + t(), c.z - sz * d + t()); mira.set(c.x + sx * f, altC + .4 + clima.cam * .7 + camSl * f * .8 + c.y * (c.y < 0 ? .8 : .6), c.z + sz * f);
+  { const s = suave(.45, 1, clima.cam); let x = 0, z = 0; if (s && modo === 'infinito') { const q = pista.perto(olho.x, olho.z, Math.max(pista.base + 9, c.i - 4)), m = (q.p?.lim ?? 9) - .5, e = (clamp(q.lat, -m, m) - q.lat) * s; x = q.ex * e; z = q.ez * e; olho.y += (Math.min(olho.y, 5.6) - olho.y) * s; } const k = ja ? 1 : 1 - Math.exp(-dt * 9); camLx += (x - camLx) * k; camLz += (z - camLz) * k; olho.x += camLx; olho.z += camLz; } // dentro do túnel não atravessa a parede
   // No loop a câmera abre para trás e para o lado, mostrando a volta inteira
   if (c.loop) loopV = c.loop.L; const quer = c.loop || c.capota ? 1 : 0; camL += (quer - camL) * (ja ? 1 : 1 - Math.exp(-dt * (quer ? 4.5 : 3))); if (ja) camL = 0;
   if (camL > .004 && loopV) { const L = loopV, fx = -Math.sin(L.h), fz = -Math.cos(L.h), ex = -Math.cos(L.h) * L.lado, ez = Math.sin(L.h) * L.lado, k = camL * camL * (3 - 2 * camL), D = W < Hh ? 40 : 27; P4.set(L.x - fx * D - ex * 11 + t(), 12.5, L.z - fz * D - ez * 11 + t()); olho.lerp(P4, k); P4.set(L.x + ex * L.desvio * .5, L.raio * .82, L.z + ez * L.desvio * .5).lerp(P5.set(c.x, c.y + .5, c.z), .3); mira.lerp(P4, k); }
   cam.position.copy(olho); cam.lookAt(mira);
 }
-const P4 = new T.Vector3(), P5 = new T.Vector3(); let altC = 0, incP = 0, incR = 0, camL = 0, loopV = null, mola = 0, molaV = 0, pausado = false, ant = 0, acum = 0, sF = 0;
+const P4 = new T.Vector3(), P5 = new T.Vector3(); let camSl = 0, camLx = 0, camLz = 0, altC = 0, incP = 0, incR = 0, camL = 0, loopV = null, mola = 0, molaV = 0, pausado = false, ant = 0, acum = 0, sF = 0;
 const PASSO = 1 / 300;
 function passoJogo(dt) {
   const inf = modo === 'infinito'; if (inf && jogando && !J.fim && (J.marcaT += dt) >= 10) { J.marcaT = 0; Ranking.marca(Math.round(Math.max(0, pontosI() + J.combo)), Math.round(J.dist)); } if (J.fim) { const a = J.fimT; J.fimT += dt; const te = c.caindo ? 3.4 : J.explodiu ? 2 : 1.1; if (a < te && J.fimT >= te) mostraFim(); const real = dt; dt = c.caindo ? (J.fimT < 5 ? dt * .85 : 0) : J.fimT < 1.1 ? dt * .3 : c.noAr && J.fimT < 4 ? dt * .6 : 0; // no ar, continua até cair
      efeitos(real * (dt ? .7 : 1)); if (!dt) { fumaca(real); c.rpm = 900; c.gas = c.vel = c.escorrT = c.escorrF = 0; audio(c, false, 1 / 60); return; } }
   const ent = J.fim ? { gas: 0, freio: .4, dir: 0, mao: 0 } : jogando ? entrada() : piloto(c, pista, true); let bateu = 0, fora = false, forte = ''; acum += dt; tJogo += dt; if (inf) avancaPista(c.i);
-  while (acum >= PASSO) { acum -= PASSO; const q = pista.perto(c.x, c.z, c.i); anda(q, PASSO); if (inf) pista.relevo(c, q, PASSO); { const e = Math.abs(q.lat) - (q.meia ?? H); fora = e > .1 && !c.loop && !c.noAr && !q.p?.ponte; c.piso = (bio.B ? entre(MAPAS[bio.A].piso, MAPAS[bio.B].piso) : tema.piso) * (1 - .05 * clima.v * (1 - clima.tu)) * (1 - .28 * clamp((e + .2) / 1.2, 0, 1)); }
+  while (acum >= PASSO) { acum -= PASSO; const q = pista.perto(c.x, c.z, c.i); c.ic = q.i + clamp((q.ao || 0) / 2, -.6, .6); anda(q, PASSO); if (inf) pista.relevo(c, q, PASSO); { const e = Math.abs(q.lat) - (q.meia ?? H); fora = e > .1 && !c.loop && !c.noAr && !q.p?.ponte; c.piso = (bio.B ? entre(MAPAS[bio.A].piso, MAPAS[bio.B].piso) : tema.piso) * (1 - .05 * clima.v * (1 - clima.tu)) * (1 - .28 * clamp((e + .2) / 1.2, 0, 1)); }
     if (inf) { const k = pista.toca(c); if (k.oleo && !J.fim) { const l = Math.abs(c.deslize) > .1 ? Math.sign(c.deslize) : Math.abs(c.volante) > .1 ? Math.sign(c.volante) : Math.random() < .5 ? 1 : -1; if (c.derrapa(l, (Math.random() < .5 ? -1 : 1) * (.15 + Math.random() * .2))) { zeraCombo(); avisa(tema.mancha[0] + '! Perdeu o controle', 1.5); if (vibrar && pc) ctl.vibra(.4, .9, 500); } } if (k.forca) { bateu = Math.max(bateu, k.forca, 2.6); if (k.forca * 3.6 > limBat) forte ||= causa('no obstáculo', k.forca); }
       for (const q of k.cones) { Object.assign(q, { t: 0, vx: c.vx * .7 + (Math.random() - .5) * 4, vz: c.vz * .7 + (Math.random() - .5) * 4, vy: 3 + Math.random() * 3, gx: Math.random() * 14 - 7, gz: Math.random() * 14 - 7 }); voando.push(q); batida(1.5); }
       if (k.multa && !J.fim) { const tinha = J.combo > 50; zeraCombo(); const p = perde(500 * k.multa); avisa(`Cone! −${num(p)}${tinha ? ' e combo perdido' : ''}`, 1.6); }
@@ -906,6 +907,11 @@ function passoJogo(dt) {
   if (!J.fim) efeitos(dt); fumaca(dt); audio(c, fora, dt);
 }
 function desenha(dt) {
+  // A física anda em passos fixos; a sobra de tempo é completada só no desenho, senão o carro treme de um quadro para o outro
+  const so = c.loop ? 0 : acum, g = [c.x, c.z, c.y, c.alt, c.h]; if (so) { c.x += c.vx * so; c.z += c.vz * so; if (c.noAr) c.y += c.vy * so; c.alt -= c.sl * (c.vx * Math.sin(c.rumoP) + c.vz * Math.cos(c.rumoP)) * so; c.h += c.r * so; }
+  desenhaCena(dt); [c.x, c.z, c.y, c.alt, c.h] = g;
+}
+function desenhaCena(dt) {
   const dh = c.h - c.rumoP, inc = Math.atan(c.sl); if (!c.noAr) { incP += (inc * Math.cos(dh) - incP) * (1 - Math.exp(-dt * 14)); incR += (-inc * Math.sin(dh) - incR) * (1 - Math.exp(-dt * 14)); } else incR *= Math.exp(-dt * 2);
   altC += (c.alt - altC) * (1 - Math.exp(-dt * 7)); if (Math.abs(c.alt - altC) > 6) altC = c.alt; carro3d.position.set(c.x, cY(), c.z); carro3d.rotation.set(c.arfa + incP, c.h, c.rol + incR, 'YXZ'); if (c.rol) { P3.set(0, veic.meio, 0).applyEuler(carro3d.rotation); carro3d.position.x -= P3.x; carro3d.position.y += veic.meio - P3.y; carro3d.position.z -= P3.z; } // gira em torno do meio do carro
   molaV += (-mola * 190 - molaV * 13) * dt; mola = clamp(mola + molaV * dt, -.13, .1); corpo.position.y = veic.rola < 0 ? 0 : mola; const k = 1 - Math.exp(-dt * 9), LR = veic.maxR ?? (veic.rola < 0 ? .5 : .075 * veic.rola);
