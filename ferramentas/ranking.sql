@@ -1,4 +1,4 @@
--- Ranking do Mustang Drift. As tabelas ficam fechadas: o jogo só usa as quatro funções abaixo.
+-- Ranking do Infinite Drifter. As tabelas ficam fechadas: o jogo só usa as quatro funções abaixo.
 create table public.jogadores (
   id bigint generated always as identity primary key,
   nome text not null,

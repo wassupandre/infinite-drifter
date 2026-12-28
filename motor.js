@@ -28,7 +28,7 @@
   }
   class Motor {
     constructor(x, saida) {
-      this.x = x; this.rpm = 900; this.carga = 0;
+      this.x = x; this.tom = 1; this.rpm = 900; this.carga = 0;
       this.lp = x.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.Q.value = .5; this.lp.frequency.value = 500;
       const hp = x.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 38; this.g = x.createGain(); this.g.gain.value = 0;
       this.lp.connect(hp); hp.connect(this.g); this.g.connect(saida);
@@ -39,7 +39,7 @@
       if (rpm > 5200) rpm = 5200 + (rpm - 5200) * .55; // evita o grito constante no limite de giro
       this.rpm += (rpm - this.rpm) * (1 - Math.exp(-dt * (rpm > this.rpm ? 9 : 7))); this.carga += ((trocando ? .1 : gas) - this.carga) * (1 - Math.exp(-dt * 12));
       const t = this.x.currentTime, w = pesos(this.rpm), k = this.rpm / 7000;
-      this.c.forEach((c, i) => { c.g.gain.setTargetAtTime(w[i], t, .025); c.s.playbackRate.setTargetAtTime(this.rpm / c.r, t, .025); });
+      this.c.forEach((c, i) => { c.g.gain.setTargetAtTime(w[i], t, .025); c.s.playbackRate.setTargetAtTime(this.rpm / c.r * this.tom, t, .025); });
       this.lp.frequency.setTargetAtTime(330 + 900 * k + this.carga * (1100 + 2700 * k), t, .04);
       this.g.gain.setTargetAtTime(vol * (.34 + .16 * k + this.carga * .5), t, .04);
     }

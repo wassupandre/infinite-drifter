@@ -1,0 +1,36 @@
+// Veículos: ficha de cada um e montagem dos modelos da pasta "veiculos".
+// A física é a mesma para todos (o ranking continua justo); mudam aparência, rodas, som e balanço.
+(function (G) {
+  const FROTA = [
+    // meio: altura do eixo dos giros; dim: meia largura, altura, frente e traseira; tom: som do motor (0 = sem motor); rola: balanço da carroceria
+    { id: 'mustang', nome: 'Mustang', cor: 0xc40d10, meio: .62, dim: [1.12, 1.75, -2.65, 2.65], tom: 1, rola: 1 },
+    { id: 'camaro', nome: 'Camaro 69', cor: 0xe8e8e4, meio: .6, dim: [1.1, 1.42, -2.5, 2.52], tom: .92, rola: 1.1 },
+    { id: 'f1', nome: 'Fórmula 1', cor: 0xc8100c, meio: .48, dim: [1.1, 1.25, -2.9, 2.5], farol: -2.4, tom: 1.7, rola: .3, luzes: [[0, .42, 2.24, .1, .16]] },
+    { id: 'f250', nome: 'Caminhão', cor: 0xc8502c, meio: 1.2, dim: [1.3, 2.65, -2.6, 3.5], farol: -2.4, tom: .7, rola: 1.4, longe: 1.12 },
+    { id: 'jcb', nome: 'Escavadeira', cor: 0xd98a10, meio: 1.4, dim: [1.25, 3.75, -2.95, 2.95], farol: -2.95, tom: .52, rola: .6, longe: 1.18, chao: { FL: [-.85, 0, -1.1], FR: [.85, 0, -1.1], BL: [-.85, 0, 1.4], BR: [.85, 0, 1.4] }, luzes: [[-.7, 1.35, 2.82, .16, .1], [.7, 1.35, 2.82, .16, .1]] },
+    { id: 'bike', nome: 'Bicicleta', cor: 0xc8142c, meio: .8, dim: [.5, 1.8, -1.3, 1.3], farol: -0.9, tom: 0, rola: -4.5, luzes: [[0, 1.28, .43, .05, .07]] }
+  ];
+  const pedidos = {};
+  // Baixa o arquivo só quando o veículo é escolhido (com <script>, que também funciona abrindo o jogo direto do disco)
+  const baixa = id => pedidos[id] ??= new Promise((ok, erro) => { const s = document.createElement('script'), fim = () => { delete pedidos[id]; s.remove(); erro(new Error(id)); }; s.src = `veiculos/${id}.js`; s.onload = () => G.VEICULOS?.[id] ? ok(G.VEICULOS[id]) : fim(); s.onerror = fim; document.head.append(s); });
+  async function monta(T, id, vidro) {
+    const D = await baixa(id), ficha = FROTA.find(f => f.id === id), b = Uint8Array.from(atob(D.dados), c => c.charCodeAt(0)); let pos = 0; const fatia = n => b.subarray(pos, pos += n);
+    const im = new Image(); im.src = 'data:image/webp;base64,' + D.textura; await im.decode(); const map = new T.Texture(im); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; map.needsUpdate = true;
+    const lant = new T.MeshStandardMaterial({ map, roughness: .3, emissive: 0xff1408, emissiveMap: map }), luz = new T.MeshStandardMaterial({ color: 0x5a0000, emissive: 0xff1408 });
+    const MT = [new T.MeshPhysicalMaterial({ map, roughness: .42, metalness: .1, clearcoat: 1, clearcoatRoughness: .1 }), new T.MeshStandardMaterial({ map, roughness: .78 }), new T.MeshStandardMaterial({ map, roughness: .3, metalness: .85 }), vidro, lant];
+    const corpo = new T.Group(), rodas = {};
+    for (const c in D.rodas) { const e = new T.Group(), s = new T.Group(); e.add(s); e.position.set(...D.rodas[c]); rodas[c] = { e, s }; }
+    for (const p of D.partes) {
+      const vb = new Uint8Array(p.v * 16), P = new Float32Array(p.v * 3), N = new Int8Array(p.v * 4), U = new Uint16Array(p.v * 2), a = new Uint8Array(p.i * 4), z = new Uint8Array(p.z * 4), g = new T.BufferGeometry();
+      Compacto.vertices(vb, p.v, 16, fatia(p.t[0])); Compacto.faces(a, p.i, 4, fatia(p.t[1])); Compacto.faces(z, p.z, 4, fatia(p.t[2]));
+      const d = new Int16Array(vb.buffer), n8 = new Int8Array(vb.buffer), u = new Uint16Array(vb.buffer), ix = new (p.v > 65535 ? Uint32Array : Uint16Array)(p.i + p.z); ix.set(new Uint32Array(a.buffer)); ix.set(new Uint32Array(z.buffer), p.i);
+      for (let i = 0; i < p.v; i++) { for (let k = 0; k < 3; k++) { P[i * 3 + k] = d[i * 8 + k] / 4000; N[i * 4 + k] = n8[i * 16 + 8 + k]; } U[i * 2] = u[i * 8 + 6]; U[i * 2 + 1] = u[i * 8 + 7]; }
+      g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 4, true)); g.setAttribute('uv', new T.BufferAttribute(U, 2, true)); g.setIndex(new T.BufferAttribute(ix, 1)); g.userData.faixas = [p.i, p.z];
+      const roda = p.g !== 'corpo', m = new T.Mesh(g, MT[roda && !p.c ? 1 : p.c]); m.castShadow = m.receiveShadow = true; (roda ? rodas[p.g].s : corpo).add(m);
+    }
+    for (const [x, y, z, l, h] of ficha.luzes || []) { const m = new T.Mesh(new T.BoxGeometry(l, h, .04), luz); m.position.set(x, y, z); corpo.add(m); }
+    D.dados = D.textura = null;
+    return { corpo, rodas, chao: ficha.chao || D.rodas, lant: [lant, luz], pinta: MT.filter(m => m !== vidro).map(m => [m, m.color.clone()]), map };
+  }
+  G.Veiculos = { FROTA, monta };
+})(globalThis);
