@@ -8,12 +8,16 @@
   const TUBO = [[[68, .026, .75], [142, .017, .8], [265, .010, .8], [520, .0055, .75], [980, .003, .5]],
                 [[74, .025, .75], [128, .018, .8], [292, .010, .75], [465, .006, .75], [1120, .0028, .45]]];
   // Tipos de motor. cil: explosões por ciclo; k: rotação real em relação à do jogo; tubo: ressonâncias do escape;
-  // treme: irregularidade; bate: batida metálica do diesel; apito: turbina ou sopro agudo [múltiplo da rotação, volume]; pipoca: estouros ao soltar o gás
+  // treme: irregularidade; bate: batida metálica do diesel; apito: turbina ou sopro agudo [múltiplo da rotação, volume]; pipoca: estouros ao soltar o gás; sopro: alívio da turbina ao soltar o gás
   const escala = (b, f, q, v = 1) => b.map(t => t.map(([a, c, d]) => [a * f, c * q, d * v]));
   const TIPOS = {
     v8: { cil: 8, k: 1, banco: BANCO, forca: FORCA, tubo: TUBO, treme: .0035, brilho: 1, pipoca: .35 },
     muscle: { cil: 8, k: .82, banco: [0, 1, 1, 0, 1, 0, 0, 1], forca: [1, .7, 1.1, .82, 1.12, .74, .96, .86], tubo: escala(TUBO, .78, 1.45), treme: .008, brilho: .72, pipoca: .8 },
     f1: { cil: 6, k: 2.35, banco: [0, 1, 0, 1, 0, 1], forca: [1, .97, 1.02, .98, 1.01, .99], tubo: [[[190, .010, .7], [430, .007, .9], [900, .0042, 1], [1750, .0026, .8], [3300, .0013, .5]], [[205, .010, .7], [470, .0065, .9], [980, .004, 1], [1900, .0024, .8], [3600, .0012, .5]]], treme: .0008, brilho: 2.6, apito: [11.5, .05], pipoca: 1 },
+    boxer: { cil: 4, k: .92, banco: [0, 1, 1, 0], forca: [1, .66, 1.08, .74], tubo: [[[72, .030, .9], [150, .018, .9], [300, .009, .7], [610, .005, .5]], [[96, .024, .8], [205, .014, .8], [410, .007, .7], [840, .0035, .45]]], treme: .005, brilho: .9, apito: [58, .012], pipoca: .7, sopro: .8 },
+    rotativo: { cil: 4, k: 1.55, banco: [0, 1, 0, 1], forca: [1, .95, 1.03, .97], tubo: [[[118, .018, .8], [260, .012, 1], [545, .007, .9], [1180, .0035, .7], [2300, .0016, .35]], [[126, .018, .8], [282, .011, 1], [590, .0065, .9], [1260, .0032, .7], [2450, .0015, .35]]], treme: .004, brilho: 1.7, apito: [40, .010], pipoca: 1.5, sopro: .7 },
+    turbo4: { cil: 4, k: 1.12, banco: [0, 0, 0, 0], forca: [1, .9, 1.04, .94], tubo: [[[92, .024, .9], [188, .015, 1], [372, .009, .8], [760, .0045, .65], [1500, .002, .3]]], treme: .003, brilho: 1.15, apito: [62, .016], pipoca: .6, sopro: 1 },
+    seda: { cil: 4, k: .8, banco: [0, 0, 0, 0], forca: [1, .97, 1.02, .98], tubo: [[[84, .026, 1], [168, .016, .8], [330, .008, .45], [690, .0035, .2]]], treme: .0012, brilho: .55 },
     diesel: { cil: 6, k: .4, banco: [0, 0, 0, 0, 0, 0], forca: [1, .93, 1.05, .96, 1.03, .9], tubo: [[[46, .040, 1], [92, .028, .9], [178, .015, .7], [390, .007, .4], [820, .003, .2]]], treme: .0025, bate: .55, brilho: .6, apito: [46, .035] },
     trator: { cil: 4, k: .36, banco: [0, 0, 0, 0], forca: [1, .84, 1.08, .9], tubo: [[[38, .050, 1], [83, .034, 1], [150, .02, .8], [320, .009, .5], [700, .004, .25]]], treme: .006, bate: .95, brilho: .5, apito: [31, .02] }
   };
@@ -55,12 +59,13 @@
   }
   class Motor {
     constructor(x, saida) {
-      this.x = x; this.rpm = 900; this.carga = 0; this.nome = ''; this.c = []; this.gasA = 0;
+      this.x = x; this.saida = saida; this.rpm = 900; this.carga = 0; this.nome = ''; this.c = []; this.gasA = 0;
       this.lp = x.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.Q.value = .5; this.lp.frequency.value = 500;
       const hp = x.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 38; this.g = x.createGain(); this.g.gain.value = 0;
       this.lp.connect(hp); hp.connect(this.g); this.gr = x.createGain(); this.gr.gain.value = 0; this.g.connect(saida); this.gr.connect(saida); // gr: sons de roda, sem o filtro do escape
       this.ap = x.createOscillator(); this.apg = x.createGain(); this.apg.gain.value = 0; this.ap.frequency.value = 900; this.ap.connect(this.apg); this.apg.connect(this.g); this.ap.start();
       const n = x.sampleRate * .16 | 0, b = this.po = x.createBuffer(1, n, x.sampleRate), d = b.getChannelData(0); let y = 0; for (let i = 0; i < n; i++) { const t = i / x.sampleRate; y += (Math.random() * 2 - 1 - y) * .3; d[i] = (y * 2.2 + Math.sin(6.28318 * 95 * t)) * Math.exp(-t / .022); }
+      { const m = x.sampleRate * .38 | 0, q = this.al = x.createBuffer(1, m, x.sampleRate), o = q.getChannelData(0); let l = 0, z = 0; for (let i = 0; i < m; i++) { const t = i / x.sampleRate, r = Math.random() * 2 - 1; l += (r - l) * (.55 - .9 * t); z += (l - z) * .12; o[i] = (l - z) * Math.min(1, t * 120) * Math.exp(-t / .1) * (.75 + .25 * Math.sin(6.28318 * 26 * t)); } }
     }
     // Troca as camadas de som pelas do novo veículo
     usa(nome, dados) { const x = this.x, t = x.currentTime; for (const c of this.c) { c.g.gain.setTargetAtTime(0, t, .04); c.s.stop(t + .4); } this.nome = nome;
@@ -78,7 +83,8 @@
       if (M.apito) { this.ap.frequency.setTargetAtTime(Math.min(9000, this.rpm * M.k / 60 * M.apito[0]), t, .08); this.apg.gain.setTargetAtTime(M.apito[1] * k * (.25 + this.carga), t, .12); } else this.apg.gain.setTargetAtTime(0, t, .05);
       this.g.gain.setTargetAtTime(vol * (.34 + .16 * k + this.carga * .5), t, .04);
       // Soltou o acelerador em giro alto: estouros no escape
-      if (M.pipoca && vol && this.rpm > 3600 && this.gasA > .5 && gas < .2) this.estoura = .45; this.gasA = gas;
+      if (M.pipoca && vol && this.rpm > 3600 && this.gasA > .5 && gas < .2) this.estoura = .45;
+      if (M.sopro && vol && this.rpm > 3000 && this.gasA > .5 && gas < .2 && t > (this.alT || 0)) { this.alT = t + .7; const s = this.x.createBufferSource(), g = this.x.createGain(); s.buffer = this.al; g.gain.value = vol * .5 * M.sopro; s.connect(g); g.connect(this.saida); s.start(); } this.gasA = gas;
       if (this.estoura > 0) { this.estoura -= dt; if (gas > .3) this.estoura = 0; else if (Math.random() < dt * 22 * M.pipoca) { const s = this.x.createBufferSource(), g = this.x.createGain(); s.buffer = this.po; s.playbackRate.value = .8 + Math.random() * .7; g.gain.value = vol * (.25 + Math.random() * .5); s.connect(g); g.connect(this.lp); s.start(); } }
     }
   }

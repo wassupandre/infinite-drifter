@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Infinite Drifter</title>
-<meta name="claude:search" content="Jogo de drift 3D em português visto de cima e por trás, com oito veículos à escolha, de Mustang a skate. O jogador acelera, puxa o freio de mão e segura o carro de lado ao entardecer. No modo Infinito a pista é gerada à frente, com curvas mais fechadas, colinas, viadutos, pontes, rampas, desfiladeiros, loops, bifurcações e obstáculos, enquanto uma parede de poeira persegue. Três mapas: deserto, selva e neve. Tem ajustes de física, tempo de volta, som e controles por teclado, toque ou controle, com botões configuráveis e vibração. Estilo jogo de rali arcade.">
+<meta name="claude:search" content="Jogo de drift 3D em português visto de cima e por trás, com doze veículos à escolha, de Mustang a skate. O jogador acelera, puxa o freio de mão e segura o carro de lado ao entardecer. No modo Infinito a pista é gerada à frente, com curvas mais fechadas, colinas, viadutos, pontes, rampas, desfiladeiros, loops, bifurcações e obstáculos, enquanto uma parede de poeira persegue. Três mapas: deserto, selva e neve. Tem ajustes de física, tempo de volta, som e controles por teclado, toque ou controle, com botões configuráveis e vibração. Estilo jogo de rali arcade.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Infinite Drifter"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1d1512">
 <link rel="apple-touch-icon" href="icone.png">
@@ -24,12 +24,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 #tempo{left:18px;top:14px;line-height:1.25}
 #tempo b{display:block;font-size:30px;font-weight:700;line-height:1.05}
 #pontos{left:50%;top:12px;transform:translateX(-50%);text-align:center;white-space:nowrap}
-#pontos b{display:block;font-size:54px;font-weight:900;line-height:1}
-#pontos b.perde{color:#ff6a55}#pontos span{font-size:18px;font-weight:700}
+#pts{display:block;font-size:50px;font-weight:900;line-height:1}#tot{display:flex;justify-content:center;align-items:baseline;gap:8px;line-height:1.1}#tot i{font-style:normal}#ptot{font-size:34px;font-weight:900}#ptot.perde{color:#ff6a55}#pontos span{font-size:18px;font-weight:700}#pontos:not(.drift) :is(#pts,#sub,#ang){display:none}
 #ang{width:220px;height:8px;margin:6px auto 0;background:#0007;position:relative}
 #ang i{position:absolute;top:0;bottom:0;left:50%;background:var(--red)}
 .claro #tempo,.claro #pontos,.claro #aviso{background:#1d2733b8;padding:6px 14px 9px}.claro #tempo{left:10px;top:10px}.claro #aviso{padding:4px 16px}
-#aviso{left:50%;top:27%;transform:translateX(-50%);font-size:26px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .25s}
+#aviso{left:50%;top:max(27%,152px);transform:translateX(-50%);font-size:26px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .25s}
 #poe{display:block;width:170px;height:10px;margin-top:6px;background:#0007}#poe i{display:block;height:100%;background:#e0a45c}#poe.perto i{background:var(--red)}
 #nuvem{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(120% 90% at 50% 0,#0000 45%,var(--nuvem,#a87440e6) 100%)}
 #fim{position:fixed;left:50%;top:max(12px,9vh);transform:translateX(-50%);width:min(440px,calc(100vw - 32px));padding:26px 28px 28px;background:var(--cream);color:var(--dark)}
@@ -49,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .carga{right:18px;bottom:16px;width:92px;height:44px;text-shadow:none;background:linear-gradient(90deg,#e0a45c var(--c,0%),#1d1512c4 var(--c,0%));display:grid;place-items:center}.carga b{font-size:22px;font-weight:900}.carga.ok{background:var(--cream);color:var(--dark)}#gflip{right:116px}#gduplo{right:214px}#gduplo.ok{background:var(--red);color:#fff}#toque .duplo{background:var(--red)}.touch .carga{display:none}
 #te{left:14px;bottom:24px}#td{left:102px;bottom:24px}#tg{right:14px;bottom:24px;height:104px!important;border-radius:38px!important}#tf{right:102px;bottom:24px}#tm{right:102px;bottom:112px}
 .touch.jogo #toque{display:block}
-.touch #pontos{top:66px}.touch #pontos b{font-size:40px}.touch #ang{width:130px}
+.touch #pontos{top:66px}.touch #ang{width:130px}
 #inicio{position:fixed;inset:0;display:flex;align-items:flex-end;padding:clamp(20px,5vw,56px);background:linear-gradient(90deg,#1d1512d9,#1d151200 72%)}
 #inicio h1{margin:0;font-size:clamp(52px,9vw,104px);font-weight:900;line-height:.88;text-transform:none}
 #inicio p{max-width:34ch;margin:14px 0 18px}
@@ -57,10 +56,11 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 22px;font
 dt{font-weight:700}dd{margin:0}
 .go{background:var(--red);height:56px;padding:0 34px;font-size:21px;font-weight:700}
 .go:hover{background:#ff3a2e}.modos{display:flex;gap:8px;flex-wrap:wrap}.dois{background:#f7eedd;color:var(--dark)}.dois:hover{background:#fff}#inicio #expl{font-size:15px;margin:12px 0 0;max-width:46ch}
-#bveic{display:flex;align-items:center;gap:10px;padding:0 18px 0 8px;background:#1d1512c4;font-size:18px;line-height:1.15;font-weight:700;text-align:left}#bveic small{display:block;font-size:13px;font-weight:500}#bveic:hover{background:#3a2a22}#bveic i,#frota i{display:block;background:url(veiculos/miniaturas.webp) calc(var(--i)*100%/7) 0/800% 100%;aspect-ratio:16/10}#bveic i{width:70px;background-color:#6a5140}
-#garagem{position:fixed;left:0;right:0;bottom:0;padding:18px clamp(16px,4vw,48px) calc(18px + env(safe-area-inset-bottom,0px));background:#1d1512e0}#garagem h2{margin:0 0 12px;font-size:24px}#frota{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;max-width:1240px}#frota button{padding:6px 6px 10px;background:#4a382c;font-weight:700;font-size:clamp(12px,1.45vw,16px);white-space:nowrap;outline-offset:3px}#frota button:hover{background:#5c473a}#frota button.on{background:var(--cream);color:var(--dark);box-shadow:0 0 0 3px var(--red)}.pe{display:flex;align-items:center;gap:20px;margin-top:14px}#ficha{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 16px;flex:1;max-width:760px}#ficha span{font-size:14px;font-weight:700}#ficha span i{display:block;height:6px;margin-top:4px;background:linear-gradient(90deg,var(--red) var(--n),#f7eedd2e var(--n))}#ficha p{grid-column:1/-1;margin:4px 0 0;font-size:14px;line-height:1.3}.pe .go{min-width:170px;flex:none}.naGaragem #baj{display:none}
+#bveic{display:flex;align-items:center;gap:10px;padding:0 18px 0 8px;background:#1d1512c4;font-size:18px;line-height:1.15;font-weight:700;text-align:left}#bveic small{display:block;font-size:13px;font-weight:500}#bveic:hover{background:#3a2a22}#bveic i,#frota i{display:block;background:url(veiculos/miniaturas.webp) calc(var(--i)*100%/11) 0/1200% 100%;aspect-ratio:16/10}#bveic i{width:70px;background-color:#6a5140}
+#garagem{position:fixed;left:0;right:0;bottom:0;padding:18px clamp(16px,4vw,48px) calc(18px + env(safe-area-inset-bottom,0px));background:#1d1512e0}#garagem h2{margin:0 0 12px;font-size:24px}#frota{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;max-width:1500px}#frota button{padding:6px 6px 10px;background:#4a382c;font-weight:700;font-size:clamp(12px,1.08vw,16px);white-space:nowrap;outline-offset:3px}#frota button:hover{background:#5c473a}#frota button.on{background:var(--cream);color:var(--dark);box-shadow:0 0 0 3px var(--red)}.pe{display:flex;align-items:center;gap:20px;margin-top:14px}#ficha{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 16px;flex:1;max-width:760px}#ficha span{font-size:14px;font-weight:700}#ficha span i{display:block;height:6px;margin-top:4px;background:linear-gradient(90deg,var(--red) var(--n),#f7eedd2e var(--n))}#ficha p{grid-column:1/-1;margin:4px 0 0;font-size:14px;line-height:1.3}.pe .go{min-width:170px;flex:none}.naGaragem #baj{display:none}
+@media(max-width:1150px){#frota{grid-template-columns:repeat(6,1fr)}#frota button{font-size:14px;padding:5px 4px 7px}#frota i{width:84%;margin:auto}}
 @media(max-width:620px){#frota{grid-template-columns:repeat(4,1fr);gap:6px}.pe{flex-direction:column;align-items:stretch;gap:10px}#ficha{gap:4px 8px;max-width:none}#ficha span{font-size:12px}#ficha p{min-height:37px}#frota button{font-size:13px;padding:6px 2px 8px}}
-@media(max-height:480px) and (orientation:landscape){#garagem{left:auto;top:0;width:min(410px,50vw);padding:12px calc(12px + env(safe-area-inset-right,0px)) 12px 12px;overflow:auto;touch-action:pan-y}#garagem h2{font-size:19px;margin-bottom:8px}#frota{grid-template-columns:repeat(4,1fr);gap:6px}#frota button{font-size:12px;padding:4px 2px 6px}#frota i{width:92%;margin:auto}.pe{gap:10px;margin-top:10px}.pe .go{min-width:112px;padding:0 14px}#ficha{gap:2px 8px}#ficha span{font-size:10px}#ficha span i{height:4px;margin-top:2px}#ficha p{font-size:11px;line-height:1.2;margin:1px 0 0}}
+@media(max-height:480px) and (orientation:landscape){#garagem{left:auto;top:0;width:min(476px,56vw);padding:12px calc(12px + env(safe-area-inset-right,0px)) 12px 12px;overflow:auto;touch-action:pan-y}#garagem h2{font-size:19px;margin-bottom:8px}#frota{grid-template-columns:repeat(6,1fr);gap:6px}#frota button{font-size:11.5px;letter-spacing:-.2px;padding:5px 1px 7px}#frota i{width:92%;margin:auto}.pe{gap:10px;margin-top:10px}.pe .go{min-width:112px;padding:0 14px}#ficha{gap:2px 8px}#ficha span{font-size:10px}#ficha span i{height:4px;margin-top:2px}#ficha p{font-size:11px;line-height:1.2;margin:1px 0 0}}
 #ajustes{position:fixed;z-index:5;right:12px;top:68px;width:min(340px,calc(100vw - 24px));max-height:calc(100% - 80px);overflow:auto;background:var(--cream);color:var(--dark);padding:16px;touch-action:pan-y}
 #ajustes h2{margin:0 0 10px;font-size:20px}
 #ajustes label{display:grid;grid-template-columns:1fr auto;margin-top:10px;font-weight:700;font-size:15px}
@@ -73,7 +73,7 @@ dt{font-weight:700}dd{margin:0}
 #graf{display:grid;grid-template-columns:1fr 1fr}#graf .on{background:var(--red);color:#fff}#notag{margin:8px 0;font-size:13px;line-height:1.3}#ajustes .bts .off{background:#5a4a3c;color:#fff}#ajustes input:disabled{opacity:.4}
 #assist{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 32px));padding:22px;background:var(--cream);color:var(--dark);text-align:center}#assist p{margin:6px 0 18px;font-size:18px}#assist b{display:block;font-size:32px;font-weight:900;line-height:1.1}#assist button{height:44px;padding:0 22px;background:#e4d6bd;font-weight:700}
 #carga{position:fixed;left:0;right:0;bottom:0;padding:10px 18px;background:var(--dark)}
-@media(max-width:720px){#tempo,.claro #tempo{left:12px;top:64px}#tempo b{font-size:22px}#pontos{top:118px!important}#pontos b{font-size:40px}#poe{width:104px}}
+@media(max-width:720px){#tempo,.claro #tempo{left:12px;top:64px}#tempo b{font-size:22px}#pontos{top:118px!important}#pts{font-size:40px}#ptot{font-size:28px}#poe{width:104px}}
 @media(max-height:720px){#inicio{padding-block:18px;overflow:auto;align-items:safe end}#inicio h1{font-size:52px}#inicio p{margin:8px 0 10px}dl{gap:2px 14px;font-size:14px;margin-bottom:12px}.go{height:48px}}
 @media(max-height:560px){#inicio .dica{display:none}#inicio dl{grid-template-columns:auto 1fr auto 1fr;max-width:640px}#inicio h1 br{display:none}}
 .claro #inicio{background:linear-gradient(90deg,#141b24f0,#141b2499 45%,#141b2400 85%)}
@@ -87,9 +87,9 @@ dt{font-weight:700}dd{margin:0}
 .touch .hud{text-shadow:0 0 2px #14100d,0 0 5px #14100dcc,0 1px 2px #14100d}
 .touch #tempo,.touch.claro #tempo{left:var(--e);top:var(--t);padding:0;background:none}.touch #tempo b{font-size:20px}
 .touch #poe{width:92px;height:5px;margin-top:4px}.touch #tempo:has(.perto) #rec{display:block;font-weight:700;font-size:14px;color:#ffb3a6}
-.touch #pontos,.touch.claro #pontos{top:var(--t)!important;padding:0;background:none}.touch #pontos b{font-size:32px}.touch #pontos span{display:block;font-size:15px;line-height:1.2}
-.touch #ang{width:110px;height:5px;margin-top:3px}.touch #pontos:not(.drift) :is(#sub,#ang){visibility:hidden}
-.touch #aviso,.touch.claro #aviso{top:calc(var(--t) + 58px);padding:0;background:none;font-size:19px}
+.touch #pontos,.touch.claro #pontos{top:var(--t)!important;padding:0;background:none}.touch #pts{font-size:29px}.touch #ptot{font-size:21px}.touch #tot{gap:6px}.touch #pontos span{font-size:15px;line-height:1.15}.touch #sub{display:block}
+.touch #ang{width:110px;height:5px;margin-top:2px}
+.touch #aviso,.touch.claro #aviso{top:calc(var(--t) + 80px);padding:0;background:none;font-size:19px}
 .touch #kmh{right:calc(var(--d) + 58px);top:var(--t);bottom:auto;height:48px;line-height:48px;font-size:13px}.touch #kmh b{font-size:20px}.touch #vma{margin-left:6px}
 .touch #baj{right:var(--d);top:var(--t)}.touch #fps{right:calc(var(--d) + 58px);top:calc(var(--t) + 34px);line-height:20px}
 .acabou :is(#toque,#kmh,.carga){display:none!important}
@@ -117,7 +117,7 @@ dt{font-weight:700}dd{margin:0}
 <canvas id="c" aria-label="Pista de drift"></canvas>
 
 <div class="hud" id="tempo"><b id="volta">0:00,00</b><span id="melhor">Melhor volta: sem tempo</span><br><span id="rec">Recorde de drift: 0</span><span id="poe" hidden><i></i></span></div>
-<div class="hud" id="pontos"><b id="pts">0</b><span id="sub">Total</span><div id="ang"><i></i></div></div>
+<div class="hud" id="pontos"><span id="tot"><i id="tos">Total</i><b id="ptot">0</b></span><b id="pts">0</b><span id="sub"></span><div id="ang"><i></i></div></div>
 <div class="hud" id="aviso" role="status"></div>
 <div id="nuvem" aria-hidden="true"></div>
 <section id="fim" role="dialog" aria-label="Fim da corrida" hidden><div><h2 id="fcausa"></h2><b id="fpts"></b><p id="fdet"></p><p id="frec"></p><button class="go" id="fgo">De novo</button> <button class="go dois" id="fmenu">Início</button></div>
@@ -855,7 +855,7 @@ function zeraCombo() { J.combo = J.bonus = J.tempo = 0; J.mult = 1; }
 const multiplica = () => { J.mult = 1 + Math.floor(J.tempo / 2.2) + J.bonus; }, somaMult = n => { J.bonus += n; J.folga = Math.max(J.folga, 2.2); multiplica(); };
 function perde(n) { const p = Math.min(n, Math.max(0, modo === 'infinito' ? pontosI() : J.total)); J.total -= p; return p; } // nunca abaixo de zero
 // Areia: sangra pontos cada vez mais rápido até voltar para a pista
-function areia(dt, fora) { fora = fora && !c.noAr; if (fora) { J.areiaT += dt; if (J.areiaT > .12) { J.areia += perde((450 + 450 * Math.min(J.areiaT, 2)) * dt); if (J.areia >= 1) avisa(`${tema.fora}! −${num(J.areia)}`, .7); } } else { J.areiaT = 0; if (avT <= 0) J.areia = 0; } $('pts').classList.toggle('perde', fora && J.areiaT > .12 && J.areia >= 1); }
+function areia(dt, fora) { fora = fora && !c.noAr; if (fora) { J.areiaT += dt; if (J.areiaT > .12) { J.areia += perde((450 + 450 * Math.min(J.areiaT, 2)) * dt); if (J.areia >= 1) avisa(`${tema.fora}! −${num(J.areia)}`, .7); } } else { J.areiaT = 0; if (avT <= 0) J.areia = 0; } $('ptot').classList.toggle('perde', fora && J.areiaT > .12 && J.areia >= 1); }
 function pontua(dt, bateu, fora) {
   const ang = Math.abs(c.deslize), e = pista.em(c.i), av = c.vel > 2 ? (c.vx * e.tx + c.vz * e.tz) / c.vel : 1; J.rumo += (av - J.rumo) * Math.min(1, dt * 1.6); // quanto do movimento é para a frente
   const em = ang > .21 && ang < 1.9 && c.vel > 7 && !fora && c.sabao <= 0 && J.rumo > .35;
@@ -869,7 +869,7 @@ function anda(q, dt) { if (modo === 'infinito') { c.i = q.i; J.dist = Math.max(J
 
 // ================= Painel =================
 const txt = (id, v) => { const e = $(id); if (e._t !== v) e.textContent = e._t = v; }; let vezP = 0; const t0 = $('pontos');
-function painel(ja) { if (!ja && ++vezP % 2) return; const at = J.combo > 0; const inf = modo === 'infinito'; txt('pts', num(at ? J.combo : inf ? pontosI() : J.total)); txt('sub', at ? `${Math.round(Math.abs(c.deslize) * 57.3)}°   ×${J.mult}` : J.bonus ? `Total   ×${J.mult}` : 'Total'); txt('volta', inf ? num(J.dist) + ' m' : fmt(J.volta));
+function painel(ja) { if (!ja && ++vezP % 2) return; const at = J.combo > 0; const inf = modo === 'infinito'; txt('ptot', num(inf ? pontosI() : J.total)); txt('tos', !at && J.bonus ? `Total ×${J.mult}` : 'Total'); if (at) { txt('pts', num(J.combo)); txt('sub', `${Math.round(Math.abs(c.deslize) * 57.3)}°   ×${J.mult}`); } txt('volta', inf ? num(J.dist) + ' m' : fmt(J.volta));
   if (inf) { $('poe').firstElementChild.style.width = clamp(falta / 110, 0, 1) * 100 + '%'; $('poe').className = falta < 30 ? 'perto' : ''; txt('rec', `${tema.perigo[1]} a ${Math.max(0, Math.round(falta))} m`); $('nuvem').style.opacity = clamp(1 - (falta - 4) / 34, 0, 1); }
   const w = clamp(c.deslize / 1.05, -1, 1) * 50, b = $('ang').firstElementChild.style; b.width = Math.abs(w) + '%'; b.left = (w > 0 ? 50 - w : 50) + '%'; { const g = $('g360'), t = $('t3'); g.style.setProperty('--c', J.carga * 100 + '%'); g.classList.toggle('ok', J.carga >= 1); t.classList.toggle('sem', J.carga < 1); const h = $('gflip'); h.style.setProperty('--c', J.cargaF * 100 + '%'); h.classList.toggle('ok', J.cargaF >= 1); const o = $('gduplo'); o.style.setProperty('--c', (J.pontos % META) / META * 100 + '%'); o.classList.toggle('ok', J.duplo); const f4 = $('t4'); f4.classList.toggle('sem', J.cargaF < 1 && !J.duplo); f4.classList.toggle('duplo', J.duplo); txt('t4', J.duplo ? 'Flip ×2' : 'Flip'); } t0.classList.toggle('drift', at); corpoC.toggle('acabou', !!J.fim); if (toqueT) { $('t3').style.setProperty('--c', J.carga * 100 + '%'); $('t4').style.setProperty('--c', J.cargaF * 100 + '%'); } txt('vkm', Math.round(c.vel * 3.6)); txt('vma', c.marcha < 0 ? 'R' : c.marcha + 'ª'); }
 
@@ -898,7 +898,7 @@ function passoJogo(dt) {
   const inf = modo === 'infinito'; if (inf && jogando && !J.fim && (J.marcaT += dt) >= 10) { J.marcaT = 0; Ranking.marca(Math.round(Math.max(0, pontosI() + J.combo)), Math.round(J.dist)); } if (J.fim) { const a = J.fimT; J.fimT += dt; const te = c.caindo ? 3.4 : J.explodiu ? 2 : 1.1; if (a < te && J.fimT >= te) mostraFim(); const real = dt; dt = c.caindo ? (J.fimT < 5 ? dt * .85 : 0) : J.fimT < 1.1 ? dt * .3 : c.noAr && J.fimT < 4 ? dt * .6 : 0; // no ar, continua até cair
      efeitos(real * (dt ? .7 : 1)); if (!dt) { fumaca(real); c.rpm = 900; c.gas = c.vel = c.escorrT = c.escorrF = 0; audio(c, false, 1 / 60); return; } }
   const ent = J.fim ? { gas: 0, freio: .4, dir: 0, mao: 0 } : jogando ? entrada() : piloto(c, pista, true); let bateu = 0, fora = false, forte = ''; acum += dt; tJogo += dt; if (inf) { avancaPista(c.i); pista.passoTransito(dt, c); }
-  while (acum >= PASSO) { acum -= PASSO; const q = pista.perto(c.x, c.z, c.i); c.ic = q.i + clamp((q.ao || 0) / 2, -.6, .6); anda(q, PASSO); if (inf) pista.relevo(c, q, PASSO); { const e = Math.abs(q.lat) - (q.meia ?? H); fora = e > .1 && !c.loop && !c.noAr && !q.p?.ponte && !(q.p?.viaduto && c.caindo); c.piso = (bio.B ? entre(MAPAS[bio.A].piso, MAPAS[bio.B].piso) : tema.piso) * (1 - .12 * clima.v * (1 - clima.tu)) * (1 - .28 * clamp((e + .2) / 1.2, 0, 1)); }
+  while (acum >= PASSO) { acum -= PASSO; const q = pista.perto(c.x, c.z, c.i); c.ic = q.i + clamp((q.ao || 0) / 2, -.6, .6); anda(q, PASSO); if (inf) pista.relevo(c, q, PASSO); { const e = Math.abs(q.lat) - (q.meia ?? H); fora = e > .1 && !c.loop && !c.noAr && !q.p?.ponte && !(q.p?.viaduto && c.caindo); c.piso = (bio.B ? entre(MAPAS[bio.A].piso, MAPAS[bio.B].piso) : tema.piso) * (1 - .12 * clima.v * (1 - clima.tu)) * (1 - .28 * clamp((e + .2) / 1.2, 0, 1)); if (veic.seguro) c.piso = 1 - (1 - c.piso) * veic.seguro; }
     if (inf) { const k = pista.toca(c); if (k.oleo && !J.fim) { const l = Math.abs(c.deslize) > .1 ? Math.sign(c.deslize) : Math.abs(c.volante) > .1 ? Math.sign(c.volante) : Math.random() < .5 ? 1 : -1; if (c.derrapa(l, (Math.random() < .5 ? -1 : 1) * (.15 + Math.random() * .2))) { zeraCombo(); avisa(tema.mancha[0] + '! Perdeu o controle', 1.5); if (vibrar && pc) ctl.vibra(.4, .9, 500); } } if (k.forca) { bateu = Math.max(bateu, k.forca, 2.6); if (k.forca * 3.6 > limBat * veic.duro) forte ||= causa('no obstáculo', k.forca); }
       for (const q of k.cones) { Object.assign(q, { t: 0, vx: c.vx * .7 + (Math.random() - .5) * 4, vz: c.vz * .7 + (Math.random() - .5) * 4, vy: 3 + Math.random() * 3, gx: Math.random() * 14 - 7, gz: Math.random() * 14 - 7 }); voando.push(q); batida(1.5); }
       if (k.multa && !J.fim) { const tinha = J.combo > 50; zeraCombo(); const p = perde(500 * k.multa); avisa(`Cone! −${num(p)}${tinha ? ' e combo perdido' : ''}`, 1.6); }

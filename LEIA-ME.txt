@@ -51,8 +51,10 @@ VEICULOS
 Cada um tem velocidade, arrancada, aderencia, agilidade, peso e som proprios (fichas em veiculos.js).
 Mustang: equilibrado. Camaro: traseira solta. Formula 1: o mais rapido, mas fragil.
 Caminhao e escavadeira: lentos e resistentes. Bicicleta e triciclo: ageis.
+Impreza: tracao nas quatro, quase nao perde aderencia em chuva, neve e terra. RX-7: leve, feito para drift.
+Sileighty: traseira bem solta, manobras recarregam mais rapido. Camry: estavel e resistente.
 Skate: escorrega muito e recarrega as manobras mais rapido.
-Modelo do Formula 1: Dil Afroze Ahmad.
+Modelos: Formula 1 de Dil Afroze Ahmad; Sileighty de LexyC16 e Myedsu; RX-7 de vecarz.com.
 
 COMBO
 O multiplicador nao tem limite: +1 a cada 2,2 s de drift, +1 por 360 ou flip,

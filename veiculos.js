@@ -1,5 +1,5 @@
 // Veículos: ficha de cada um e montagem dos modelos da pasta "veiculos".
-// fis: diferenças de pilotagem (ver FICHA em fisica.js); salto: tamanho dos vãos; som: ver motor.js; duro: força de batida que aguenta;
+// fis: diferenças de pilotagem (ver FICHA em fisica.js); salto: tamanho dos vãos; som: ver motor.js; duro: força de batida que aguenta; seguro: quanto o piso ruim (chuva, neve, terra) atrapalha (1 = normal);
 // recarga: tempo de recarga das manobras; poeira: ritmo da poeira; notas (0 a 10): velocidade, arrancada, aderência, agilidade e peso.
 (function (G) {
   const FROTA = [
@@ -10,6 +10,14 @@
       nome: 'Camaro 69', cor: 0xe8e8e4, meio: .6, dim: [1.1, 1.42, -2.5, 2.52], tom: .92, rola: 1.1 },
     { id: 'f1', fis: {forca: 2.3, arrasto: 1.15, frente: 1.26, tras: 1.4, inercia: 0.62, resposta: 1.35, freia: 1.9, hcg: 0.6, asa: 0.35}, salto: 1.8, som: "f1", notas: [10, 10, 10, 8, 2], poeira: 1.12, duro: 0.85, recarga: 1, dica: "O mais rápido e o que salta mais longe, mas frágil.",
       nome: 'Fórmula 1', cor: 0xc8100c, meio: .48, dim: [1.1, 1.25, -2.9, 2.5], farol: -2.4, tom: 1.7, rola: .3, luzes: [[0, .42, 2.24, .1, .16]] },
+    { id: 'impreza', fis: {forca: 1.2, arrasto: 2.3, frente: 1.1, tras: 1.1, inercia: 0.92, resposta: 1.12, freia: 1.2, hcg: 0.95}, salto: 1.3, som: "boxer", notas: [6, 8, 9, 7, 5], poeira: 1, duro: 1.1, seguro: .45, recarga: 1, dica: "Tração nas quatro: quase não escorrega na chuva, na neve e na terra.",
+      nome: 'Impreza', cor: 0x1450c8, meio: .6, dim: [1.04, 1.49, -2.31, 2.29], farol: -2.3, tom: .9, rola: .9 },
+    { id: 'rx7', fis: {forca: 1.06, arrasto: 1.75, frente: 1.1, tras: 0.94, inercia: 0.78, resposta: 1.25, esterco: 1.14, freia: 1.12, hcg: 0.85}, salto: 1.35, som: "rotativo", notas: [7, 7, 6, 9, 3], poeira: 1.03, duro: .92, recarga: .85, dica: "Feito para drift: leve, vira muito e segura ângulos grandes.",
+      nome: 'RX-7', cor: 0xd01418, meio: .54, dim: [1.01, 1.25, -2.17, 2.38], farol: -2.15, tom: 1.25, rola: .7 },
+    { id: 'sileighty', fis: {forca: 0.92, arrasto: 2.05, frente: 1.04, tras: 0.88, inercia: 0.84, resposta: 1.18, esterco: 1.1, freia: 0.98, hcg: 0.92}, salto: 1.3, som: "turbo4", notas: [6, 6, 4, 8, 3], poeira: 1, duro: .95, recarga: .75, dica: "A traseira sai com um toque. 360 e flip recarregam mais rápido.",
+      nome: 'Sileighty', cor: 0x5a2ca8, meio: .56, dim: [.97, 1.33, -2.25, 2.37], farol: -2.2, tom: 1.1, rola: 1 },
+    { id: 'camry', fis: {forca: 0.62, arrasto: 1.9, frente: 1.04, tras: 1.06, inercia: 1.12, resposta: 0.88, esterco: 0.92, freia: 1.05}, salto: 1.25, som: "seda", notas: [5, 4, 7, 5, 6], poeira: .97, duro: 1.3, recarga: 1, dica: "Estável e resistente: o mais fácil de controlar.",
+      nome: 'Camry', cor: 0xb8bcc2, meio: .6, dim: [1.04, 1.43, -2.32, 2.42], farol: -2.3, tom: .85, rola: 1.25 },
     { id: 'f250', fis: {forca: 0.62, arrasto: 6.2, frente: 0.74, tras: 0.88, inercia: 2.1, resposta: 0.5, esterco: 0.74, freia: 0.62, hcg: 1.5}, salto: 1.05, som: "diesel", notas: [3, 3, 3, 2, 9], poeira: 0.88, duro: 1.6, sente: .42, recarga: 1.2, dica: "Pesado e lento para virar. Aguenta batidas mais fortes.",
       nome: 'Caminhão', cor: 0xc8502c, meio: 1.2, dim: [1.3, 2.65, -2.6, 3.5], farol: -2.4, tom: .7, rola: 1.4, longe: 1.12 },
     { id: 'jcb', fis: {forca: 0.6, arrasto: 9.5, frente: 0.9, tras: 0.95, inercia: 1.7, resposta: 0.45, esterco: 0.85, freia: 0.85}, salto: 0.95, som: "trator", notas: [2, 3, 5, 3, 10], poeira: 0.82, duro: 1.9, sente: .35, recarga: 1.3, dica: "A mais lenta e a mais resistente.",
