@@ -83,7 +83,7 @@ window.criaVisual = (T, R, cena, cam, { sol, farol, toque }) => {
   const CEU = { deserto: { z: [0x3f6f9e, 0x3b3a68, 0x070b20], nuvem: .5, serra: [.075, 0x7a5a48], sss: [1.1, 1, .55], neve: 0, poca: 0, seco: .16, dens: .0017 },
     selva: { z: [0x4f8fa8, 0x4b5a6e, 0x07121f], nuvem: .72, serra: [.1, 0x3f5f3c], sss: [1.25, 1.35, .4], neve: 0, poca: .52, seco: .12, dens: .0021 },
     gelo: { z: [0x3d7dbd, 0x55609e, 0x050c24], nuvem: .55, serra: [.13, 0x8fa8c4], sss: [.55, .85, 1.35], neve: 1, poca: .46, seco: .22, dens: .0013 } };
-  const rCeu = new T.WebGLRenderTarget(1024, 512, { type: MEIO, depthBuffer: false, wrapS: T.RepeatWrapping }); rCeu.texture.mapping = T.EquirectangularReflectionMapping;
+  const rCeu = new T.WebGLRenderTarget(1024, 512, { type: MEIO, depthBuffer: false, wrapS: T.RepeatWrapping }); rCeu.texture.mapping = T.EquirectangularReflectionMapping; const rCeuL = new T.WebGLRenderTarget(512, 256, { type: MEIO, depthBuffer: false, wrapS: T.RepeatWrapping }); rCeuL.texture.mapping = T.EquirectangularReflectionMapping; let falta = 0;
   const uCeu = { hor: { value: new T.Color() }, zen: { value: new T.Color() }, corS: { value: new T.Color() }, serra: { value: new T.Color() }, dS: { value: V3(0, 1, 0) }, nuv: { value: .5 }, alt: { value: .08 }, noite: { value: 0 } };
   const mCeu = tela(uCeu, `uniform vec3 hor,zen,corS,serra,dS;uniform float nuv,alt,noite;\n${RUIDO}
   void main(){float a=(vUv.x-.5)*6.283185,b=(vUv.y-.5)*3.141593;vec3 d=vec3(cos(b)*cos(a),sin(b),cos(b)*sin(a));float y=d.y,s=max(0.,dot(d,dS));
@@ -103,12 +103,14 @@ window.criaVisual = (T, R, cena, cam, { sol, farol, toque }) => {
     { const x = Math.min(1, Math.max(0, t)) * 2, i = Math.min(1, x | 0), k = cena.environmentIntensity * Math.PI; cA.set(C.z[i]).lerp(cB.set(C.z[i + 1]), x - i); envM.value.set((hor.r + cA.r) * .5 * k, (hor.g + cA.g) * .5 * k, (hor.b + cA.b) * .5 * k); }
     if (id === ceuId && Math.abs(t - ceuT) < .08) return; ceuId = id; ceuT = t; const x = Math.min(1, Math.max(0, t)) * 2, i = Math.min(1, x | 0), U = uCeu;
     U.hor.value.copy(hor); U.zen.value.set(C.z[i]).lerp(cA.set(C.z[i + 1]), x - i); U.corS.value.copy(corSol).multiplyScalar(1.5 - .7 * t); U.serra.value.set(C.serra[1]); U.alt.value = C.serra[0]; U.dS.value.copy(dirSol).normalize(); U.nuv.value = C.nuvem; U.noite.value = Math.max(0, x - 1);
-    passe(mCeu, rCeu); const a = rEnv; rEnv = pm.fromEquirectangular(rCeu.texture, rEnv); if (a && a !== rEnv) a.dispose(); cena.environment = rEnv.texture; }
+    passe(mCeu, rCeu); falta = 2; if (!rEnv) luzCeu(); }
+  function luzCeu() { falta = 0; passe(mCeu, rCeuL); const a = rEnv; rEnv = pm.fromEquirectangular(rCeuL.texture, rEnv); if (a && a !== rEnv) a.dispose(); cena.environment = rEnv.texture; }
   const tema = { id: 'deserto', C: CEU.deserto, t: 0 };
 
   // ================= Reflexo planar =================
   const espelho = new T.PerspectiveCamera(), rRef = new T.WebGLRenderTarget(4, 4, { type: MEIO, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter }), nP = V3(0, 1, 0), pP = V3(0, 0, 0), v1 = V3(), v2 = V3(), v3 = V3(), pl = new T.Plane(), v4 = new T.Vector4(), q4 = new T.Vector4(); G.reflT.value = rRef.texture;
-  espelho.layers.set(1); for (const l of [sol, farol, domo]) l.layers.enable(1); let kRef = 0, vezR = 0, temAgua = false;
+  espelho.layers.set(1); cena.traverse(o => { if (o.isLight) o.layers.enable(1); }); farol.layers.enable(1); domo.layers.enable(1); // as mesmas luzes nas duas câmeras: senão cada material seria compilado duas vezes
+  let kRef = 0, vezR = 0, temAgua = false;
   const reflete = o => o.traverse(m => m.layers.enable(1));
   function espelha(e) { // e: posição do carro, altura e inclinação da pista
     if (!(vezR % 6)) { temAgua = false; if (G.poca.value) for (let d = 3; d < 46 && !temAgua; d += 3) for (let l = -5; l <= 5; l += 2.5) if (molhado(e.x - Math.sin(e.rumo) * d + Math.cos(e.rumo) * l, e.z - Math.cos(e.rumo) * d - Math.sin(e.rumo) * l)) { temAgua = true; break; } } vezR++;
@@ -159,27 +161,33 @@ window.criaVisual = (T, R, cena, cam, { sol, farol, toque }) => {
 
   // ================= Qualidade =================
   // malha/material: a partir de quantos metros entram as versões simples; vista: até onde a pista é montada
-  const NIV = [{ pos: 0, reflexo: 0, carroLeve: 1, malha: 30, material: 30, vista: 95, nevoa: [50, 175] }, { pos: 1, carroLeve: 1, msaa: 0, luz: .25, passos: 6, ao: 4, borr: 4, reflexo: .25, malha: 45, material: 55, vista: 115, nevoa: [60, 210] }, { pos: 1, msaa: 2, luz: .4, passos: 10, ao: 6, borr: 7, reflexo: .4, malha: 75, material: 100, vista: 145, nevoa: [70, 260] }]; let Q = NIV[0], borrao = true;
+  const NIV = [{ pos: 1, reflexo: 0, luz: 0, msaa: 0, borr: 1, passos: 1, ao: 1, carroLeve: 1, malha: 30, material: 30, vista: 95, nevoa: [50, 175] }, { pos: 1, carroLeve: 1, msaa: 0, luz: .25, passos: 6, ao: 4, borr: 4, reflexo: .25, malha: 45, material: 55, vista: 115, nevoa: [60, 210] }, { pos: 1, msaa: 2, luz: .4, passos: 10, ao: 6, borr: 7, reflexo: .4, malha: 75, material: 100, vista: 145, nevoa: [70, 260] }]; let Q = NIV[0], borrao = true;
   // Cor da cena em 32 bits por ponto, em vez de 64, onde o aparelho aceita
   const compacto = T.UnsignedInt101111Type && R.extensions.has('EXT_color_buffer_float'); let tipoC = compacto ? { type: T.UnsignedInt101111Type, format: T.RGBFormat } : { type: MEIO };
-  function alvos() { rCena?.depthTexture?.dispose(); rCena?.dispose(); rL1?.dispose(); rL2?.dispose(); rCena = rL1 = rL2 = null; temAntes = false; const w = Math.max(1, Math.round(W * dpr)), h = Math.max(1, Math.round(H * dpr)); if (!Q.pos || !W) return;
-    rCena = new T.WebGLRenderTarget(w, h, { ...tipoC, samples: dpr > 1.3 ? 0 : Q.msaa, depthTexture: new T.DepthTexture(w, h, T.UnsignedIntType) }); const a = Math.round(w * Q.luz), b = Math.round(h * Q.luz); rL1 = new T.WebGLRenderTarget(a, b, { type: MEIO, depthBuffer: false }); rL2 = rL1.clone();
-    comum.tD.value = rCena.depthTexture; for (const m of [mLuz, mBorra, mFim]) m.uniforms.tD.value = rCena.depthTexture; mLuz.uniforms.px.value.set(1 / a, 1 / b); mBorra.uniforms.px.value.set(1 / a, 1 / b); mFim.uniforms.px.value.set(1 / w, 1 / h); mFim.uniforms.nit.value = dpr < Math.min(devicePixelRatio || 1, 2) - .05 ? .16 : .07; rRef.setSize(Math.max(8, Math.round(w * Q.reflexo)), Math.max(8, Math.round(h * Q.reflexo))); }
-  function nivel(n) { Q = NIV[n]; [cena.fog.near, cena.fog.far] = Q.nevoa; cam.far = Q.nevoa[1] + 30; cam.updateProjectionMatrix(); if (Q.pos) { mLuz.defines.PASSOS = Q.passos; mLuz.defines.AOS = Q.ao; mFim.defines.BORR = Q.borr; mLuz.needsUpdate = mFim.needsUpdate = true; } else G.reflK.value = kRef = 0; alvos(); }
+  let semAlvo = false; // aparelho sem alvo em ponto flutuante: desenho direto
+  function alvos() { rCena?.depthTexture?.dispose(); rCena?.dispose(); rL1?.dispose(); rL2?.dispose(); rCena = rL1 = rL2 = null; temAntes = false; const w = Math.max(1, Math.round(W * dpr)), h = Math.max(1, Math.round(H * dpr)); if (semAlvo || !W) return;
+    rCena = new T.WebGLRenderTarget(w, h, { ...tipoC, samples: dpr > 1.3 ? 0 : Q.msaa, depthTexture: new T.DepthTexture(w, h, T.UnsignedIntType) }); const a = Math.max(2, Math.round(w * Q.luz)), b = Math.max(2, Math.round(h * Q.luz)); rL1 = new T.WebGLRenderTarget(a, b, { type: MEIO, depthBuffer: false }); rL2 = rL1.clone();
+    comum.tD.value = rCena.depthTexture; for (const m of [mLuz, mBorra, mFim]) m.uniforms.tD.value = rCena.depthTexture; mLuz.uniforms.px.value.set(1 / a, 1 / b); mBorra.uniforms.px.value.set(1 / a, 1 / b); mFim.uniforms.px.value.set(1 / w, 1 / h); mFim.uniforms.nit.value = dpr < Math.min(devicePixelRatio || 1, 2) - .05 ? .16 : .07; rRef.setSize(Math.max(8, Math.round(w * (Q.reflexo || .01))), Math.max(8, Math.round(h * (Q.reflexo || .01)))); }
+  function nivel(n) { Q = NIV[n]; [cena.fog.near, cena.fog.far] = Q.nevoa; cam.far = Q.nevoa[1] + 30; cam.updateProjectionMatrix(); if (Q.pos) { mLuz.defines.PASSOS = Q.passos; mLuz.defines.AOS = Q.ao; mFim.defines.BORR = Q.borr; mLuz.needsUpdate = mFim.needsUpdate = true; } if (!Q.reflexo) G.reflK.value = kRef = 0; alvos(); }
   function tamanho(w, h, p) { if (w === W && h === H && p === dpr) return; W = w; H = h; dpr = p; alvos(); }
   // Se o aparelho não aceitar o alvo em ponto flutuante, volta para o desenho direto
-  const aceita = () => { if (!rCena) return; R.setRenderTarget(rCena); const g = R.getContext(), ok = g.checkFramebufferStatus(g.FRAMEBUFFER) === g.FRAMEBUFFER_COMPLETE; R.setRenderTarget(null); if (!ok && tipoC.format) { tipoC = { type: MEIO }; alvos(); aceita(); } else if (!ok) nivel(0); };
+  const aceita = () => { if (!rCena) return; R.setRenderTarget(rCena); const g = R.getContext(), ok = g.checkFramebufferStatus(g.FRAMEBUFFER) === g.FRAMEBUFFER_COMPLETE; R.setRenderTarget(null); if (!ok && tipoC.format) { tipoC = { type: MEIO }; alvos(); aceita(); } else if (!ok) { semAlvo = true; alvos(); } };
+  // Compila sem travar: o navegador trabalha em paralelo e avisa quando terminou
+  const compilaA = o => { aceita(); R.setRenderTarget(rCena); let p; try { p = R.compileAsync(o, cam, cena); } catch { p = Promise.resolve(); } R.setRenderTarget(null); return Promise.race([p, new Promise(r => setTimeout(r, 15000))]); };
+  // Desenha as amostras uma vez num alvo minúsculo: prepara também os materiais do mapa de sombra
+  const mini = new T.WebGLRenderTarget(8, 8, { type: MEIO }), aqueceSombra = (g, l) => { g.position.copy(l.target.position); g.updateMatrixWorld(true); const v = []; for (const f of cena.children) if (f !== g && !f.isLight && f.visible) { v.push(f); f.visible = false; } R.setRenderTarget(mini); R.render(cena, cam); R.render(cena, cam); R.setRenderTarget(null); for (const f of v) f.visible = true; };
   const compila = () => { aceita(); R.setRenderTarget(rCena); R.compile(cena, cam); R.setRenderTarget(null); };
 
-  function render(dt, e) { cam.updateMatrixWorld();
-    if (!Q.pos || !rCena) { R.render(cena, cam); return; }
+  function render(dt, e) { cam.updateMatrixWorld(); if (falta && !--falta) luzCeu(); // um quadro depois do céu, para dividir o trabalho
+   
+    if (!rCena) { R.render(cena, cam); return; }
     espelha(e); R.setRenderTarget(rCena); R.render(cena, cam); R.setRenderTarget(null);
     VP.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); iVP.copy(VP).invert(); const o = comum.olho.value.setFromMatrixPosition(cam.matrixWorld), t = tema.t, sM = sol.shadow.map?.depthTexture, L = mLuz.uniforms, F = mFim.uniforms;
-    if (sM) { L.sM.value = sM; L.dS.value.copy(sol.position).sub(sol.target.position).normalize(); L.corS.value.copy(sol.color).multiplyScalar(sol.intensity); L.dens.value = tema.C.dens * (1 + .5 * t); L.base.value = e.y; farol.getWorldPosition(L.fP.value); farol.target.getWorldPosition(dF); L.fD.value.copy(dF).sub(L.fP.value).normalize(); L.fK.value = .004 + .05 * t * t; passe(mLuz, rL1); mBorra.uniforms.tL.value = rL1.texture; passe(mBorra, rL2); }
-    F.temL.value = sM ? 1 : 0; F.tC.value = rCena.texture; F.tL.value = rL2.texture; F.asp.value = W / H; F.t.value = (F.t.value + .137) % 1; F.exp.value = R.toneMappingExposure * (1 + .22 * t);
+    if (sM && Q.luz) { L.sM.value = sM; L.dS.value.copy(sol.position).sub(sol.target.position).normalize(); L.corS.value.copy(sol.color).multiplyScalar(sol.intensity); L.dens.value = tema.C.dens * (1 + .5 * t); L.base.value = e.y; farol.getWorldPosition(L.fP.value); farol.target.getWorldPosition(dF); L.fD.value.copy(dF).sub(L.fP.value).normalize(); L.fK.value = .004 + .05 * t * t; passe(mLuz, rL1); mBorra.uniforms.tL.value = rL1.texture; passe(mBorra, rL2); }
+    F.temL.value = sM && Q.luz ? 1 : 0; F.tC.value = rCena.texture; F.tL.value = rL2.texture; F.asp.value = W / H; F.t.value = (F.t.value + .137) % 1; F.exp.value = R.toneMappingExposure * (1 + .22 * t);
     const [s, a, sat, k] = COR[tema.id]; F.somb.value.set(...s).multiplyScalar(1 + t); F.alta.value.set(...a); F.sat.value = sat; F.cont.value = k; F.noite.value = t;
-    F.bor.value = borrao && temAntes && dt > .002 && o.distanceTo(olhoA) < 6 ? Math.min(1.2, .3 / 60 / dt) : 0; carroI.copy(e.carro.matrixWorld).invert(); { let a = 9, b = 9, x = -9, y = -9; for (let i = 0; i < 8; i++) { v1.set(i & 1 ? 1.2 : -1.2, i & 2 ? 1.8 : 0, i & 4 ? 2.75 : -2.75).applyMatrix4(e.carro.matrixWorld).project(cam); a = Math.min(a, v1.x); x = Math.max(x, v1.x); b = Math.min(b, v1.y); y = Math.max(y, v1.y); } F.cx.value.set(a * .5 + .5, b * .5 + .5, x * .5 + .5, y * .5 + .5); } passe(mFim, null);
+    F.bor.value = borrao && Q.luz && temAntes && dt > .002 && o.distanceTo(olhoA) < 6 ? Math.min(1.2, .3 / 60 / dt) : 0; carroI.copy(e.carro.matrixWorld).invert(); { let a = 9, b = 9, x = -9, y = -9; for (let i = 0; i < 8; i++) { v1.set(i & 1 ? 1.2 : -1.2, i & 2 ? 1.8 : 0, i & 4 ? 2.75 : -2.75).applyMatrix4(e.carro.matrixWorld).project(cam); a = Math.min(a, v1.x); x = Math.max(x, v1.x); b = Math.min(b, v1.y); y = Math.max(y, v1.y); } F.cx.value.set(a * .5 + .5, b * .5 + .5, x * .5 + .5, y * .5 + .5); } passe(mFim, null);
     if (dt > .002) { aVP.copy(VP); olhoA.copy(o); temAntes = true; } }
 
-  return { reveste, vivo, ceu, longe, sincroniza, reflete, nivel, tamanho, render, compila, G, get Q() { return Q; }, get borrao() { return borrao; }, set borrao(v) { borrao = v; }, corta: () => { temAntes = false; }, _: { rRef, rL2, rCeu, get rCena() { return rCena; } } };
+  return { reveste, vivo, ceu, longe, sincroniza, compilaA, aqueceSombra, reflete, nivel, tamanho, render, compila, G, get Q() { return Q; }, get borrao() { return borrao; }, set borrao(v) { borrao = v; }, corta: () => { temAntes = false; }, _: { rRef, rL2, rCeu, get rCena() { return rCena; } } };
 };

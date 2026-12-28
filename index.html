@@ -14,7 +14,8 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:500 16px/1.45 "Saira Semi Condensed","Arial Narrow",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
-canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}canvas#c.pronto{opacity:1}
+.go:disabled{background:linear-gradient(90deg,#e2231a55 25%,#e2231acc 50%,#e2231a55 75%) 0/200% 100%;animation:vai 1.2s linear infinite;cursor:default}.dois:disabled{background:#f7eedd66;animation:none}@keyframes vai{to{background-position:-200% 0}}
 button{font:inherit;color:inherit;cursor:pointer;border:0}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}
@@ -87,7 +88,7 @@ dt{font-weight:700}dd{margin:0}
 .touch #aviso,.touch.claro #aviso{top:calc(var(--t) + 58px);padding:0;background:none;font-size:19px}
 .touch #kmh{right:calc(var(--d) + 58px);top:var(--t);bottom:auto;height:48px;line-height:48px;font-size:13px}.touch #kmh b{font-size:20px}.touch #vma{margin-left:6px}
 .touch #baj{right:var(--d);top:var(--t)}.touch #fps{right:calc(var(--d) + 58px);top:calc(var(--t) + 34px);line-height:20px}
-.touch.acabou :is(#toque,#kmh){display:none!important}
+.acabou :is(#toque,#kmh,.carga){display:none!important}
 .touch #toque button{width:var(--w,64px);height:var(--w,64px)!important;border-radius:50%!important;padding:0;display:grid;place-items:center;background:#1d151259;border:1.5px solid #ffffff73;font-size:14px;text-shadow:0 0 4px #000}
 .touch #toque button::before{content:"";position:absolute;inset:-7px;border-radius:50%}
 .touch #toque button.on{background:#e2231ab3;border-color:#fff}
@@ -185,6 +186,7 @@ dt{font-weight:700}dd{margin:0}
 <script src="controle.js"></script>
 <script src="car.js"></script>
 <script src="lib/three.js"></script>
+<script src="compacto.js"></script>
 <script type="module">
 const T = window.THREE; // versão local da biblioteca Three.js 0.187.0
 const $ = i => document.getElementById(i), { Carro, Pista, PRESETS, TRACADO, piloto, clamp } = Drift;
@@ -192,7 +194,7 @@ const mem = { ler: (k, p) => { try { return JSON.parse(localStorage.getItem('mdr
 let semente = 7; const rnd = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
 
 // ================= Cena =================
-const R = new T.WebGLRenderer({ canvas: $('c'), antialias: (() => { try { return localStorage.getItem('mdrift.grafico') === '0'; } catch { return false; } })(), // com o pós-processamento ligado, a suavização é feita no alvo da cena
+const R = new T.WebGLRenderer({ canvas: $('c'), antialias: false, // a suavização é feita no passe final
   powerPreference: 'high-performance' });
 let dpr = Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1.5 : 1.75);
 R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap;
@@ -257,7 +259,8 @@ const LARGADA = circuito.perto(0, 20).i;
 }
 // Vegetação e pedras de um trecho, fora da pista e longe de qualquer outra curva
 MP.flora = V.vivo(new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .95, side: T.DoubleSide, envMapIntensity: .6 }), { folha: true });
-function planta(pt, i0, n, G, t, jan) { const o = new T.Object3D(), todos = pt === circuito, a0 = todos ? 0 : Math.max(pt.base, i0 - jan), a1 = todos ? pt.n : Math.min(pt.fim, i0 + n + jan);
+const planta = (...a) => { for (const _ of plantaE(...a)); };
+function* plantaE(pt, i0, n, G, t, jan) { const o = new T.Object3D(), todos = pt === circuito, a0 = todos ? 0 : Math.max(pt.base, i0 - jan), a1 = todos ? pt.n : Math.min(pt.fim, i0 + n + jan);
   for (const e of floraDe(t)) { const L = [];
     for (let k = 0; k < e.dens; k++) { const p = pt.em(i0 + (Math.random() * n | 0)), lim = p.lim ?? LIM, l = (Math.random() < .5 ? 1 : -1) * ((lim > 20 ? 9 : lim) + e.min + (p.y ? Math.min(p.y, PILAR) * 1.5 : 0) + Math.random() ** 1.4 * (e.perto ? 20 : 46)), x = p.x + p.ex * l, z = p.z + p.ez * l, d2 = ((lim > 20 ? 9 : lim) + e.min - .4 + (p.y ? Math.min(p.y, PILAR) * 1.5 : 0)) ** 2; let ok = true;
       for (let j = a0; j < a1; j += 2) { const a = pt.em(j); if ((a.x - x) ** 2 + (a.z - z) ** 2 < d2) { ok = false; break; } } if (ok && !todos) { const f = pt.outro; if (f) for (let j = Math.max(f.base, i0 - jan); j < Math.min(f.fim, i0 + n + jan); j += 2) { const a = f.em(j); if ((a.x - x) ** 2 + (a.z - z) ** 2 < d2) { ok = false; break; } }
@@ -265,7 +268,7 @@ function planta(pt, i0, n, G, t, jan) { const o = new T.Object3D(), todos = pt =
         for (const L of pt.loops) if (L.x != null && Math.hypot(x - (L.x + L.sx) / 2, z - (L.z + L.sz) / 2) < (e.perto ? 17 : 30)) ok = false; }
       if (!ok) continue;
       const s = e.esc(), u = Math.random(); o.position.set(x, s * e.y, z); o.rotation.set(e.livre ? u * 3 : (u - .5) * .12, u * 37, e.livre ? u * 5 : (.5 - u) * .1); o.scale.set(s, e.livre ? s * .8 : s, s); o.updateMatrix(); L.push([o.matrix.clone(), e.cor(u).clone()]); }
-    if (!L.length) continue; const I = new T.InstancedMesh(e.g, MP.flora, L.length); L.forEach((v, i) => { I.setMatrixAt(i, v[0]); I.setColorAt(i, v[1]); }); I.castShadow = !e.perto; I.receiveShadow = true; Object.assign(I.userData, { cheia: e.g, leve: MAPAS.leve(e.g), miudo: !!e.perto }); I.layers.enable(1); I.computeBoundingSphere(); G.add(I); } }
+    if (!L.length) continue; const I = new T.InstancedMesh(e.g, MP.flora, L.length); L.forEach((v, i) => { I.setMatrixAt(i, v[0]); I.setColorAt(i, v[1]); }); I.castShadow = !e.perto; I.receiveShadow = true; Object.assign(I.userData, { cheia: e.g, leve: MAPAS.leve(e.g), miudo: !!e.perto }); I.layers.enable(1); I.computeBoundingSphere(); G.add(I); yield; } }
 
 // ================= Carro =================
 const M = {
@@ -277,10 +280,11 @@ const M = {
   disc: new T.MeshStandardMaterial({ color: 0x8a8a8e, roughness: .4, metalness: .9 })
 };
 const carro3d = new T.Group(), corpo = new T.Group(), rodas = {}; carro3d.add(corpo); cena.add(carro3d);
-{ const b = Uint8Array.from(atob(CAR.data), c => c.charCodeAt(0)).buffer, G = {}, MR = {}; CAR.data = null; // MR: materiais das rodas, visíveis dos dois lados
-  for (const p of CAR.parts) { const g = new T.BufferGeometry(), src = new Int16Array(b, p.p, p.v * 4), P = new Float32Array(p.v * 3);
-    for (let i = 0; i < p.v; i++) for (let k = 0; k < 3; k++) P[i * 3 + k] = src[i * 4 + k] / 1e4;
-    g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(b, p.n, p.v * 4), 4, true)); const TI = p.b ? Uint32Array : Uint16Array, ix = new TI(p.i + p.z); ix.set(new TI(b, p.x, p.i)); ix.set(new TI(b, p.y, p.z), p.i); g.setIndex(new T.BufferAttribute(ix, 1)); g.userData.faixas = [p.i, p.z]; // completo e, em seguida, o leve
+{ const b = Uint8Array.from(atob(CAR.data), c => c.charCodeAt(0)), G = {}, MR = {}; let pos = 0; const fatia = n => b.subarray(pos, pos += n); CAR.data = null; // MR: materiais das rodas, visíveis dos dois lados
+  for (const p of CAR.parts) { const g = new T.BufferGeometry(), vb = new Uint8Array(p.v * 12), P = new Float32Array(p.v * 3), N = new Int8Array(p.v * 4), TI = p.v > 65535 ? Uint32Array : Uint16Array, ix = new TI(p.i + p.z), w = p.v > 65535 ? 4 : 2, ib = new Uint8Array(ix.buffer);
+    Compacto.vertices(vb, p.v, 12, fatia(p.t[0])); for (const [n, de, t] of [[p.i, 0, 1], [p.z, p.i, 2]]) { const q = new Uint8Array(n * w); Compacto.faces(q, n, w, fatia(p.t[t])); ib.set(q, de * w); } const d = new Int16Array(vb.buffer), n8 = new Int8Array(vb.buffer);
+    for (let i = 0; i < p.v; i++) for (let k = 0; k < 3; k++) { P[i * 3 + k] = d[i * 6 + k] / 2500; N[i * 4 + k] = n8[i * 12 + 8 + k]; }
+    g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 4, true)); g.setIndex(new T.BufferAttribute(ix, 1)); g.userData.faixas = [p.i, p.z]; // completo e, em seguida, o leve
     const roda = p.g !== 'body', m = new T.Mesh(g, roda ? (MR[p.m] ??= Object.assign(M[p.m].clone(), { side: T.DoubleSide })) : M[p.m]); m.castShadow = ['paint', 'glass', 'matte'].includes(p.m); m.receiveShadow = true; (G[p.g] ??= new T.Group()).add(m); }
   corpo.add(G.body);
   // As rodas dianteiras do arquivo vêm esterçadas e bambeariam ao girar: usa as traseiras, que estão retas, nos dois eixos
@@ -415,7 +419,9 @@ function elevado(i0, i1, br, G) { const te = [], tu = [], co = [], cu = [], ma =
       if (o.y <= PILAR || PT.em(i + 2).y <= PILAR) { const b = o.y <= PILAR ? p : q; quad(co, cu, pt(b, W, b.y - .1), pt(b, -W, b.y - .1), pt(b, W, -.2), pt(b, -W, -.2), 0, 0); for (const l of [-1, 1]) quad(te, tu, pt(b, l * W, b.y - .02), pt(b, l * (W + b.y * 1.5), -.1), pt(b, l * W, -.1), pt(b, l * W, -.1), 1, 0); }
       if (i % 9 === 0) { const f = dentro(p) ? -21 : -.2, h = p.y - e - f, m = malha(gCubo, MP.conc, p.x, f + h / 2, p.z), t = malha(gCubo, MP.conc, p.x, p.y - e - .45, p.z); m.scale.set(2.4, h, 1.5); t.scale.set(W * 1.75, .95, 1.9); m.rotation.y = t.rotation.y = p.h; G.add(m, t); } } }
   for (const m of [pele(te, MP.talude, tu), pele(co, MP.conc, cu), pele(ma, MP.tabua, mu)]) if (m) G.add(m); }
-function fazTrecho(k, br = pista, mapaT = trechos) { PT = br; const gi = (br.garfo || br.outro?.garfo)?.i ?? -99, solo = p => !p.buraco && !p.quebra, cruzaL = (i, lado) => br.loops.some(L => i > L.i && i < L.i + 6 && lado === -L.lado || i >= L.i - 6 && i < L.i && lado === L.lado), i0 = k * TR, i1 = i0 + TR, G = new T.Group(), o = new T.Object3D(), bl = [], ps = [], rp = []; o.rotation.order = 'YXZ'; const add = m => m && G.add(m);
+// Montar um trecho leva vários milissegundos: em corrida, é feito em etapas, uma por quadro
+let obra = null; const fazTrecho = (...a) => { for (const _ of trechoE(...a)); };
+function* trechoE(k, br = pista, mapaT = trechos) { PT = br; const gi = (br.garfo || br.outro?.garfo)?.i ?? -99, solo = p => !p.buraco && !p.quebra, cruzaL = (i, lado) => br.loops.some(L => i > L.i && i < L.i + 6 && lado === -L.lado || i >= L.i - 6 && i < L.i && lado === L.lado), i0 = k * TR, i1 = i0 + TR, G = new T.Group(), o = new T.Object3D(), bl = [], ps = [], rp = []; o.rotation.order = 'YXZ'; const add = m => m && G.add(m);
   add(fita(i0, i1, p => -p.meia, p => p.meia, br.ramo ? .006 : 0, MP.asf, 13, p => solo(p) && !p.ponte)); add(fita(i0, i1, p => p.meia - .3, p => p.lim + .8, -.02, MP.brita, 4.5, (p, i) => solo(p) && !p.ponte && !cruzaL(i, 1))); add(fita(i0, i1, p => -p.lim - .8, p => -p.meia + .3, -.02, MP.brita, 4.5, (p, i) => solo(p) && !p.ponte && !cruzaL(i, -1)));
   add(fita(i0, i1, p => p.meia - .15, p => p.meia + .85, .02, MP.zebra, 3, (p, i) => p.c > 1 / 62 && (i < gi || i > gi + 24))); add(fita(i0, i1, p => -p.meia - .85, p => -p.meia + .15, .02, MP.zebra, 3, (p, i) => p.c < -1 / 62 && (i < gi || i > gi + 24)));
   for (const lado of [1, -1]) for (let i = i0; i < i1; i++) { const p = PT.em(i), q = PT.em(i + 1), a = (p.lim + .25) * lado, b = (q.lim + .25) * lado, x = p.x + p.ex * a, z = p.z + p.ez * a, x2 = q.x + q.ex * b, z2 = q.z + q.ez * b, L = Math.hypot(x2 - x, z2 - z); let c = 0; for (let d = -7; d <= 7; d++) c = Math.max(c, -PT.em(i + d).c * lado);
@@ -423,12 +429,13 @@ function fazTrecho(k, br = pista, mapaT = trechos) { PT = br; const gi = (br.gar
     const ym = (p.y + q.y) / 2, alto = p.folga < 2 || p.y > 3.2; o.position.set((x + x2) / 2, .4 + ym, (z + z2) / 2); o.rotation.set(-Math.atan2(q.y - p.y, L), Math.atan2(x2 - x, z2 - z), 0); o.scale.set(1, 1, L);
     if (c > 1 / 75 || alto) { for (const f of [-.25, .25]) { o.position.set(x + (x2 - x) * (.5 + f), .4 + p.y + (q.y - p.y) * (.5 + f), z + (z2 - z) * (.5 + f)); o.scale.z = L / 2; o.updateMatrix(); bl.push([o.matrix.clone(), c > 1 / 75 ? i % 2 ? MP.vm : MP.br : i % 6 ? MP.cz : MP.vm]); } }
     else { for (const y of [.5, .95]) { o.position.y = y + ym; o.updateMatrix(); rp.push([o.matrix.clone()]); } o.position.set(x, .6 + p.y, z); o.rotation.x = 0; o.scale.set(1, 1, 1); o.updateMatrix(); ps.push([o.matrix.clone()]); } }
-  elevado(i0, i1, br, G);
-  planta(PT, i0, TR, G, tema, 70);
+  yield; PT = br; elevado(i0, i1, br, G); yield;
+  for (const _ of plantaE(br, i0, TR, G, tema, 70)) yield;
+  PT = br;
   for (const [g, m, L] of [[MP.gB, MP.bloco, bl], [MP.gP, MP.mad, ps], [MP.gR, MP.mad, rp]]) if (L.length) { const I = new T.InstancedMesh(g, m, L.length); L.forEach((e, i) => { I.setMatrixAt(i, e[0]); if (e[1]) I.setColorAt(i, e[1]); }); I.userData.poste = g === MP.gP; I.castShadow = I.receiveShadow = true; I.computeBoundingSphere(); G.add(I); }
   for (const b of PT.obs) if (b.i >= i0 && b.i < i1) { const g = new T.Group(); g.position.y = PT.em(b.i).y; desenhaObst(b, g); G.add(g); }
   for (const q of br.placas) if (q.i >= i0 && q.i < i1) desenhaPlaca(q, G); for (const q of br.canions) if (q.x != null && q.i >= i0 && q.i < i1) desenhaFosso(q, G); for (const L of br.loops) if (L.x != null && L.i >= i0 && L.i < i1) desenhaLoop(L, G);
-  funde(G); G.traverse(m => { if (m.isMesh && !CHAO.has(m.material) && !m.material.transparent) m.layers.enable(1); }); gInf.add(G); mapaT.set(k, G); }
+  yield; PT = br; funde(G); G.traverse(m => { if (m.isMesh && !CHAO.has(m.material) && !m.material.transparent) m.layers.enable(1); }); gInf.add(G); mapaT.set(k, G); }
 // Junta as malhas paradas de um trecho por material: dezenas de desenhos viram poucos
 function funde(G) { G.updateMatrixWorld(true); const inv = new T.Matrix4().copy(G.matrixWorld).invert(), P = new Map(), fora = [], v = new T.Vector3(), nm = new T.Matrix3(), mt = new T.Matrix4();
   const visita = m => { if (m.userData.vivo) return; if (m.isMesh && !m.isInstancedMesh && !m.material.transparent) { const k = m.material.uuid + (m.castShadow ? 1 : 0) + (m.geometry.attributes.uv ? 1 : 0) + (m.geometry.attributes.color ? 1 : 0); (P.get(k) || P.set(k, []).get(k)).push(m); } for (const f of m.children) visita(f); }; for (const f of G.children) visita(f);
@@ -449,13 +456,15 @@ const troca = new Map(), LONGE = () => { if (!troca.size) for (const m of [MP.br
 function detalhe(G, d) { const q = V.Q, n = d > q.material ? 2 : d > q.malha ? 1 : 0, some = d > q.malha * 1.5, ch = n + (some ? 8 : 0) + (d < q.malha * 2.4 ? 16 : 0); if (G.userData.n === ch) return; G.userData.n = ch; const L = LONGE();
   G.traverse(m => { if (!m.isMesh) return; const u = m.userData; if (u.leve) m.geometry = n ? u.leve : u.cheia; if (u.miudo) m.visible = !some; if (u.poste) m.visible = d < q.malha * 2.4; const s = u.mat || m.material; if (L.has(s)) { u.mat = s; m.material = n > 1 ? L.get(s) : s; m.receiveShadow = n < 2; } }); }
 function detalha(i) { for (const M of [trechos, trechosB]) for (const [k, G] of M) detalhe(G, Math.max(0, Math.abs(k * TR + TR / 2 - i) - TR / 2) * 2); }
-function avancaPista(i, tudo) { pista.gera(i + 260); const longeAtras = c.loop || camL > .01 || camModo === 2 ? 30 : 14, a = Math.max(0, Math.floor((i - longeAtras) / TR)), b = Math.floor((i + V.Q.vista) / TR), guarda = Math.max(0, Math.floor((i - 30) / TR)); for (const k of [...trechos.keys()]) if (k < a) tiraTrecho(k); let fez = 0;
-  for (let k = a; k <= b; k++) if (!trechos.has(k)) { fazTrecho(k); fez = 1; if (!tudo) break; } detalha(i);
-  if (pista.outro && pista.garfo && !fez) for (let k = pista.garfo.i / TR; k <= Math.floor((i + Math.min(118, V.Q.vista)) / TR); k++) if (!trechosB.has(k)) { fazTrecho(k, pista.outro, trechosB); break; }
+function avancaPista(i, tudo) { pista.gera(i + 260); const longeAtras = c.loop || camL > .01 || camModo === 2 ? 30 : 14, a = Math.max(0, Math.floor((i - longeAtras) / TR)), b = Math.floor((i + V.Q.vista) / TR), guarda = Math.max(0, Math.floor((i - 30) / TR)); for (const k of [...trechos.keys()]) if (k < a) tiraTrecho(k);
+  if (tudo) { obra = null; for (let k = a; k <= b; k++) if (!trechos.has(k)) fazTrecho(k); }
+  else { if (!obra) { for (let k = a; k <= b && !obra; k++) if (!trechos.has(k)) obra = trechoE(k); if (!obra && pista.outro && pista.garfo) for (let k = pista.garfo.i / TR; k <= Math.floor((i + Math.min(118, V.Q.vista)) / TR) && !obra; k++) if (!trechosB.has(k)) obra = trechoE(k, pista.outro, trechosB); }
+    if (obra && obra.next().done) obra = null; }
+  detalha(i);
   pista.poda(Math.max(0, guarda * TR - 10));
   const F = pista.canions.concat(pista.outro?.canions || []).filter(q => q.x != null && q.i > i - 30).sort((x, y) => x.i - y.i); FOS.value.forEach((v, n) => { const q = F[n]; if (q) v.set(q.x, q.z, q.h, q.g); else v.w = 0; }); chao.material = F.length && F[0].i < i + V.Q.vista + 20 ? chaoFuro : chaoLiso; }
 // Escolheu um caminho: o outro afunda e some
-function escolhe(qual, gi) { const k0 = gi / TR; if (qual === 'outro') { for (const k of [...trechos.keys()]) if (k >= k0) { afunda.push({ G: trechos.get(k), t: 0 }); trechos.delete(k); } for (const [k, G] of trechosB) trechos.set(k, G); } else for (const G of trechosB.values()) afunda.push({ G, t: 0 }); trechosB.clear(); }
+function escolhe(qual, gi) { obra = null; const k0 = gi / TR; if (qual === 'outro') { for (const k of [...trechos.keys()]) if (k >= k0) { afunda.push({ G: trechos.get(k), t: 0 }); trechos.delete(k); } for (const [k, G] of trechosB) trechos.set(k, G); } else for (const G of trechosB.values()) afunda.push({ G, t: 0 }); trechosB.clear(); }
 function passoAfunda(dt) { for (let i = afunda.length - 1; i >= 0; i--) { const q = afunda[i]; q.t += dt; q.G.position.y = -9 * q.t * q.t; if (q.t > 1.5) { soltaG(q.G); afunda.splice(i, 1); } } }
 
 // Cones derrubados
@@ -508,7 +517,8 @@ bG.setAttribute('position', fG.attributes.position); bG.setIndex([0, 1, 2, 0, 2,
 const mBat = new T.Mesh(bG, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { m: fM.uniforms.m }, vertexShader: VFUM,
   fragmentShader: 'uniform sampler2D m;varying vec4 v;varying vec2 q;void main(){float c=cos(v.z),s=sin(v.z),r=length(q);float k=v.w>1.5?smoothstep(.5,.0,r):texture2D(m,mat2(c,-s,s,c)*q+.5).a*smoothstep(.5,.3,r);float h=min(v.w,1.);vec3 f=mix(vec3(.75,.07,.01),mix(vec3(1.,.36,.04),vec3(1.,.86,.5),smoothstep(.55,1.,h)),smoothstep(0.,.55,h));gl_FragColor=vec4(f*k*v.y*.85,1.);\n#include <colorspace_fragment>\n}' }));
 mBat.frustumCulled = false; mBat.renderOrder = 5; cena.add(mBat);
-const clarao = new T.PointLight(0xff9a3c, 0, 45, 1.4); cena.add(clarao);
+// O clarão reaproveita o farol: uma luz a mais mudaria o conjunto de luzes e obrigaria a recompilar todos os materiais
+const clarao = { intensity: 0, ligado: false }; function poeClarao(v) { if (v === clarao.ligado) return; clarao.ligado = v; if (v) { farol.color.set(0xff9a3c); farol.position.set(0, 5.5, -1.2); farol.target.position.set(0, 0, -1.2); farol.angle = 1.25; farol.penumbra = 1; } else { farol.color.set(0xffe2ad); farol.position.set(0, 1.3, -2); farol.target.position.set(0, 0, -11); farol.angle = .5; farol.penumbra = .75; } }
 const gDest = new T.Group(), pecas = [], gPeca = new T.BoxGeometry(1, 1, 1); cena.add(gDest); const COR0 = M.paint.color.clone(), QUEIM = new T.Color(0x120c0a);
 let fumega = 0, queima = 0, sFum = 0;
 function chama(x, y, z, vx, vy, vz, e, d, faisca) { const p = fogo[bi]; bi = (bi + 1) % NB; Object.assign(p, { x, y, z, vx, vy, vz, e, d, faisca, t: 0, r: Math.random() * 6 }); }
@@ -517,13 +527,13 @@ const cY = () => c.y + c.alt, pisoY = () => c.caindo ? -20 : c.alt;
 function faiscas(p, n) { for (let k = 0; k < n; k++) chama(p.x, cY() + .4 + Math.random() * .5, p.z, c.vx * .5 + aleat(6), 1.5 + Math.random() * 4.5, c.vz * .5 + aleat(6), .13 + Math.random() * .12, .25 + Math.random() * .45, true); }
 function destroco(p, n) { for (let k = 0; k < n; k++) { const m = new T.Mesh(gPeca, k % 3 ? M.matte : M.paint); m.scale.set(.1 + Math.random() * .4, .04 + Math.random() * .06, .1 + Math.random() * .3); m.castShadow = true; m.position.set(p.x + aleat(.6), cY() + .5 + Math.random() * .6, p.z + aleat(.6)); gDest.add(m); pecas.push({ m, vx: c.vx * .4 + aleat(6), vy: 3 + Math.random() * 6, vz: c.vz * .4 + aleat(6), a: aleat(12), b: aleat(12), t: 0 }); } }
 const capo = d => ({ x: c.x - Math.sin(c.h) * d, z: c.z - Math.cos(c.h) * d });
-function explode() { const p = capo(1.2); queima = .01; clarao.position.set(p.x, cY() + 2.2, p.z); clarao.intensity = 420;
+function explode() { const p = capo(1.2); queima = .01; poeClarao(true); clarao.intensity = 900;
   for (let k = 0; k < 46; k++) { const a = Math.random() * 6.28, v = 1 + Math.random() * 5.5; chama(p.x + aleat(.7), cY() + .7 + Math.random() * .8, p.z + aleat(.7), Math.cos(a) * v + c.vx * .2, 1 + Math.random() * 6, Math.sin(a) * v + c.vz * .2, 1.6 + Math.random() * 2.2, .45 + Math.random() * .6); }
   for (let k = 0; k < 22; k++) { const a = Math.random() * 6.28, v = 1 + Math.random() * 4, q = solta(p.x, p.z, Math.cos(a) * v, Math.sin(a) * v, .75, 2); q.y = cY() + 1 + Math.random(); q.vy = 2 + Math.random() * 3; q.d = 1.8 + Math.random() * 1.4; q.e = 1.15; }
   faiscas(p, 40); destroco(p, 18); tremor = 1.6; }
-function limpaBatida() { for (const p of fogo) p.t = 9; for (const p of pecas) gDest.remove(p.m); pecas.length = 0; fumega = queima = 0; clarao.intensity = 0; M.paint.color.copy(COR0); bG.instanceCount = 0; }
+function limpaBatida() { for (const p of fogo) p.t = 9; for (const p of pecas) gDest.remove(p.m); pecas.length = 0; fumega = queima = 0; clarao.intensity = 0; poeClarao(false); M.paint.color.copy(COR0); bG.instanceCount = 0; }
 function efeitos(dt) {
-  clarao.intensity *= Math.exp(-dt * 6); if (queima) { queima = Math.min(1, queima + dt * 1.6); M.paint.color.copy(COR0).lerp(QUEIM, queima * .85); if (clarao.intensity < 60) clarao.intensity = 35 + Math.random() * 25; }
+  clarao.intensity *= Math.exp(-dt * 6); if (queima) { queima = Math.min(1, queima + dt * 1.6); M.paint.color.copy(COR0).lerp(QUEIM, queima * .85); if (clarao.intensity < 130) clarao.intensity = 80 + Math.random() * 50; farol.intensity = clarao.intensity; }
   if (fumega > 0 || queima) { fumega -= dt; sFum += dt * (queima ? 26 : 15 + fumega * 6); while (sFum > 1) { sFum--; const p = capo(1.3 + Math.random() * .6), q = solta(p.x + aleat(.4), p.z + aleat(.3), c.vx * .3, c.vz * .3, queima ? .6 : .5, queima ? 2 : 1.7); q.y = cY() + 1; q.vy = 1.8 + Math.random() * 1.4; q.d = 1.3 + Math.random(); q.e = queima ? .8 : .62;
       if (queima) chama(p.x + aleat(.5), cY() + 1 + Math.random() * .3, p.z + aleat(.4), aleat(.4), 1.4 + Math.random() * 1.6, aleat(.4), .7 + Math.random() * .7, .35 + Math.random() * .4); } }
   const fr = Math.exp(-dt * 2.6), y0 = pisoY(); let n = 0;
@@ -592,7 +602,7 @@ function entrada() {
 
 // ================= Som (sintetizado) =================
 let A = null, volMotor = mem.ler('volMotor', .8), mudo = mem.ler('mudo', false), mudoC = mem.ler('mudoC', false), mudoA = mem.ler('mudoA', false);
-const TIPOS = ['leve', 'forte', 'explosao'], SONS = {}, sons = k => SONS[k] ??= V8.choque(44100, k); TIPOS.forEach((k, i) => setTimeout(() => sons(k), 400 + i * 500)); // prepara os sons antes de jogar
+const TIPOS = ['leve', 'forte', 'explosao'], SONS = {}, sons = k => SONS[k] ??= V8.choque(44100, k); (() => { const direto = () => TIPOS.forEach((k, i) => setTimeout(() => sons(k), 1500 + i * 700)); try { const w = new Worker('motor.js'); w.onmessage = e => { SONS[e.data.k] ??= e.data.d; if (TIPOS.every(k => SONS[k])) w.terminate(); }; w.onerror = e => { e.preventDefault?.(); direto(); }; TIPOS.forEach(k => w.postMessage(k)); } catch { direto(); } })(); // prepara os sons antes de jogar, sem travar a tela
 function ligaSom() { if (A) return; try {
   const x = new (window.AudioContext || window.webkitAudioContext)(), sai = x.createGain(); sai.gain.value = mudo ? 0 : .5; sai.connect(x.destination);
   const comp = x.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; const busC = x.createGain(), busA = x.createGain(); busC.gain.value = mudoC ? 0 : 1; busA.gain.value = mudoA ? 0 : 1; busC.connect(sai); busA.connect(sai); // carro e ambiente em canais separados
@@ -633,10 +643,22 @@ function poe(i) { const p = pista.em(i), h = pista.rumo(i); c.reset(p.x, p.z, h)
 function volta() { if (modo === 'infinito') return comeca('infinito'); poe(c.i); J.combo = 0; J.mult = 1; J.tempo = 0; J.valendo = false; }
 let recI = mem.ler('inf', { pts: 0, dist: 0 }); let poeira = null, falta = 99, tJogo = 0;
 function placar() { const inf = modo === 'infinito'; $('melhor').textContent = inf ? 'Recorde: ' + num(recI.pts) + ' pontos' : 'Melhor volta: ' + (J.melhor ? fmt(J.melhor) : 'sem tempo'); $('rec')._t = null; $('rec').textContent = inf ? tema.perigo[1] : 'Recorde de drift: ' + num(J.rec); $('poe').hidden = !inf; $('bres').textContent = inf ? 'Recomeçar' : 'Voltar à pista'; }
-function limpaInfinito() { for (const k of [...trechos.keys()]) tiraTrecho(k); for (const k of [...trechosB.keys()]) tiraTrecho(k, trechosB); for (const q of afunda) soltaG(q.G); afunda.length = 0; for (const v of FOS.value) v.w = 0; voando.length = 0; }
+function limpaInfinito() { obra = null; for (const k of [...trechos.keys()]) tiraTrecho(k); for (const k of [...trechosB.keys()]) tiraTrecho(k, trechosB); for (const q of afunda) soltaG(q.G); afunda.length = 0; for (const v of FOS.value) v.w = 0; voando.length = 0; }
 function trocaModo(m) { if (modo === 'infinito' && jogando && !J.fim && J.guarda) salvaRec(); J.guarda = false; modo = m; limpaInfinito(); const inf = m === 'infinito'; gInf.visible = inf; gCirc.visible = !inf; pista = inf ? new PistaInfinita(Math.floor(Math.random() * 2e9)) : circuito; poeira = inf ? new Poeira() : null; falta = 99; mPo.visible = false; $('nuvem').style.opacity = 0; ambiente(0); mTot = mi = 0; mG.setDrawRange(0, 0); for (const p of fum) p.t = 9; limpaBatida(); placar(); }
-let aqueceu = false; // compila antes os materiais dos trechos especiais: sem engasgo no primeiro loop, viaduto ou ponte
-function aquece() { if (aqueceu) return; aqueceu = true; mPistaL ??= V.reveste(new T.MeshStandardMaterial({ map: MP.asf.map, roughness: .8, side: T.DoubleSide, envMapIntensity: .5 }), 'asfalto', 3, 3); const G = new T.Group(), g = new T.BoxGeometry(.01, .01, .01); for (const m of [MP.talude, MP.conc, MP.tabua, mPistaL, mCasca, mAco, mTa, mTb, OB.mRampa, OB.mOleo, OB.mLuz, OB.mCone, OB.mAnel, OB.mV, OB.mB, OB.mVid, OB.mRod, ...OB.cores]) { const k = new T.Mesh(g, m); k.castShadow = k.receiveShadow = true; G.add(k); if (m.map) R.initTexture(m.map); } for (const l of LONGE().values()) G.add(new T.Mesh(g, l)); for (const M of trechos.values()) M.traverse(m => { const s = m.userData.mat || m.material; if (!m.isMesh || !troca.has(s)) return; const u = m.isInstancedMesh ? new T.InstancedMesh(m.geometry, troca.get(s), 1) : null; if (u) { if (m.instanceColor) u.setColorAt(0, MP.br); G.add(u); } }); for (const m of [chaoFuro, chaoLiso]) { const k = new T.Mesh(g, m); k.receiveShadow = true; G.add(k); } gInf.add(G); mBat.visible = mPo.visible = true; V.compila(); mBat.visible = mPo.visible = false; gInf.remove(G); g.dispose(); }
+// Prepara, enquanto a pessoa está no menu, todos os materiais que a corrida pode usar: monta uma pista de amostra em segundo plano,
+// guarda uma cópia minúscula de cada combinação de malha e material e manda compilar sem travar a tela
+let aqueceu = 0; const respiro = () => new Promise(r => (window.requestIdleCallback || (f => setTimeout(f, 24)))(r, { timeout: 80 }));
+async function aquece() { if (aqueceu) return; aqueceu = 1; mPistaL ??= V.reveste(new T.MeshStandardMaterial({ map: MP.asf.map, roughness: .8, side: T.DoubleSide, envMapIntensity: .5 }), 'asfalto', 3, 3);
+  const G = new T.Group(), g = new T.BoxGeometry(1e-4, 1e-4, 1e-4), visto = new Set(); g.setAttribute('color', new T.BufferAttribute(new Float32Array(72).fill(1), 3)); G.name = 'amostras';
+  const amostra = (m, s, inst, corI, sombra, recebe) => { const k = [s.uuid, inst, corI, sombra].join(); if (visto.has(k)) return; visto.add(k); const x = inst ? new T.InstancedMesh(g, s, 1) : new T.Mesh(g, s); if (inst) { x.setMatrixAt(0, new T.Matrix4()); if (corI) x.setColorAt(0, MP.br); } x.castShadow = sombra; x.receiveShadow = recebe; x.frustumCulled = false; x.layers.enable(1); G.add(x); };
+  const colhe = R0 => R0.traverse(m => { if (!m.isMesh) return; const s = m.userData.mat || m.material, a = [!!m.isInstancedMesh, !!m.instanceColor, m.castShadow]; amostra(m, s, ...a, true); const l = LONGE().get(s); if (l) amostra(m, l, ...a, false); });
+  for (const m of [MP.talude, MP.conc, MP.tabua, mPistaL, mCasca, mAco, mTa, mTb, OB.mRampa, OB.mOleo, OB.mLuz, OB.mCone, OB.mAnel, OB.mV, OB.mB, OB.mVid, OB.mRod, ...OB.cores, M.matte, M.paint, chaoFuro, chaoLiso]) { amostra(null, m, false, false, true, true); if (m.map) R.initTexture(m.map); } amostra(null, mLa, true, false, false, false);
+  for (let v = 0; v < 2; v++) { const t = new PistaInfinita(4242 + v * 977), tmp = new Map(), tipos = new Set(); for (let i = 200; i <= 1300; i += 100) { t.gera(i); if (i % 200 === 0) await respiro(); }
+    for (let k = 1; k < 60; k++) { const i0 = k * TR, dentro = q => q.i >= i0 && q.i < i0 + TR, n = []; for (const o of t.obs) if (dentro(o)) n.push('o' + o.tipo + !!o.salta); if (t.loops.some(dentro)) n.push('loop'); if (t.canions.some(q => q.x != null && dentro(q))) n.push('canion'); if (t.placas.some(dentro)) n.push('placa'); for (let i = i0; i < i0 + TR; i += 4) { const p = t.em(i); if (p.ponte) n.push('ponte'); if (p.y > 1) n.push('alto'); if (p.y > 3.4) n.push('viaduto'); if (Math.abs(p.c) > 1 / 60) n.push('curva'); }
+      if (!n.some(x => !tipos.has(x)) && k > 2) continue; n.forEach(x => tipos.add(x)); fazTrecho(k, t, tmp); const Q = tmp.get(k); gInf.remove(Q); colhe(Q); soltaG(Q); await respiro(); } }
+  gInf.updateMatrixWorld(); cena.add(G); const vis = [mBat, mPo, folhas, iLa].map(m => [m, m.visible]); mBat.visible = mPo.visible = folhas.visible = true; const espera = V.compilaA(G); for (const [m, v] of vis) m.visible = v; await espera;
+  V.aqueceSombra(G, sol); cena.remove(G); G.traverse(m => m.isInstancedMesh && m.dispose()); aqueceu = 2; }
+
 // Ranking online: nome na abertura, corrida aberta no início e pontos enviados no fim
 let semRank = false; const NMAPA = { deserto: 'Deserto', selva: 'Selva', gelo: 'Neve' };
 function pedeNome() { if (!Ranking.ligado || Ranking.nome || semRank) return false; $('quem').hidden = false; if (!toqueT) $('qnome').focus({ preventScroll: true }); return true; }
@@ -644,7 +666,7 @@ function mostraEu() { $('eu').hidden = !Ranking.nome; $('eu').textContent = `Jog
 $('quem').onsubmit = async e => { e.preventDefault(); const n = $('qnome').value.trim().replace(/\s+/g, ' '), erro = t => { $('qerro').textContent = t; }; if ($('qok').disabled) return; if (n.length < 3) return erro('Use de 3 a 16 caracteres.');
   $('qok').disabled = true; $('qok').textContent = 'Entrando'; erro(''); const r = await Ranking.registra(n); $('qok').disabled = false; $('qok').textContent = 'Entrar';
   if (r.chave) { $('qnome').blur(); $('quem').hidden = true; mostraEu(); return; } if (r.erro === 'conexao') $('qsem').hidden = false;
-  erro({ nome_em_uso: 'Esse nome já está em uso. Tente outro.', nome_invalido: 'Use só letras, números, espaço, ponto, hífen ou _.' }[r.erro] || 'Sem conexão com o ranking. Tente de novo.'); };
+  erro({ nome_em_uso: 'Esse nome já está em uso. Tente outro.', nome_invalido: 'Use só letras, números, espaço, ponto, hífen ou _.', muitos: 'Muitos cadastros nesta rede. Tente de novo mais tarde.' }[r.erro] || 'Sem conexão com o ranking. Tente de novo.'); };
 $('qsem').onclick = () => { semRank = true; $('quem').hidden = true; };
 let vezRk = 0;
 async function mostraRank(envio, vale) { if (!Ranking.ligado) return; const v = ++vezRk, pos = $('fpos'); $('fim').classList.add('online'); $('frank').hidden = false; $('flista').textContent = ''; pos.textContent = envio ? 'Enviando sua pontuação' : 'Carregando';
@@ -653,7 +675,7 @@ async function mostraRank(envio, vale) { if (!Ranking.ligado) return; const v = 
   $('flista').replaceChildren(...r.ranking.map((x, i) => { const li = document.createElement('li'), a = document.createElement('b'), b = document.createElement('span'), d = document.createElement('b'); a.textContent = i + 1; b.textContent = x.nome; b.title = NMAPA[x.mapa] || ''; d.textContent = num(x.pontos); li.append(a, b, d); if (x.nome === Ranking.nome) li.className = 'eu'; return li; }));
   pos.textContent = r.posicao ? `Você está em ${r.posicao}º, com ${num(r.melhor)} pontos` : !vale ? 'Esta corrida não conta para o ranking.' : falha ? 'Esta pontuação não foi para o ranking.' : !r.ranking.length ? 'Ninguém pontuou ainda.' : ''; }
 function comeca(m) { if ($('go').disabled || !$('quem').hidden || pedeNome()) return; m = m === 'circuito' ? m : 'infinito'; if (modo === 'infinito' && jogando && !J.fim && J.guarda) salvaRec(); J.guarda = false; ligaSom(); A?.x.resume?.(); jogando = true; document.body.classList.add('jogo'); $('inicio').hidden = $('fim').hidden = true; abreAj(false); $('bini').hidden = false; document.querySelectorAll('.hud').forEach(e => e.hidden = false); pintaFps();
-  Object.assign(J, { total: 0, combo: 0, mult: 1, tempo: 0, folga: 0, volta: 0, prog: 0, valendo: true, saiu: false, fim: null, explodiu: false, fimT: 0, areia: 0, areiaT: 0, loops: 0, carga: 1, cargaF: 1, giros: 0, flips: 0, tres: 0, tre: 0, treD: false, duplo: false, testou: false, duplos: 0, marcoD: 0, pontos: 0, toqueF: -9, rep: {}, melhorSalto: -99, limMax: 0, rumo: 1, feito: '', saltos: 0, maiorS: 0, dist: 0, marco: 0, quase: 0, maior: 0 }); trocaModo(m); vezRk++; J.envio = null; if (m === 'infinito') Ranking.abre(mapa); usaAjuste(); poe(m === 'infinito' ? 8 : LARGADA - 4); if (m === 'infinito') { avancaPista(8, true); aquece(); } camera(0, true); acum = 0; $('aviso').style.opacity = 0; document.activeElement?.blur?.();
+  Object.assign(J, { total: 0, combo: 0, mult: 1, tempo: 0, folga: 0, volta: 0, prog: 0, valendo: true, saiu: false, fim: null, explodiu: false, fimT: 0, areia: 0, areiaT: 0, loops: 0, carga: 1, cargaF: 1, giros: 0, flips: 0, tres: 0, tre: 0, treD: false, duplo: false, testou: false, duplos: 0, marcoD: 0, pontos: 0, toqueF: -9, rep: {}, melhorSalto: -99, limMax: 0, rumo: 1, feito: '', saltos: 0, maiorS: 0, dist: 0, marco: 0, quase: 0, maior: 0 }); trocaModo(m); vezRk++; J.envio = null; J.marcaT = 0; if (m === 'infinito') Ranking.abre(mapa); usaAjuste(); poe(m === 'infinito' ? 8 : LARGADA - 4); if (m === 'infinito') { avancaPista(8, true); if (!aqueceu) aquece(); } camera(0, true); acum = 0; $('aviso').style.opacity = 0; document.activeElement?.blur?.();
   setTimeout(() => { if (A && A.x.state === 'suspended') avisa('Clique na tela para ligar o som', 4); }, 700); }
 function inicio() { corpoC.remove('acabou'); if (modo === 'infinito' && jogando && !J.fim && J.guarda) salvaRec(); J.guarda = false; jogando = false; J.fim = null; trocaModo('circuito'); document.body.classList.remove('jogo'); $('fim').hidden = true; $('inicio').hidden = false; $('bini').hidden = true; abreAj(false); document.querySelectorAll('.hud').forEach(e => e.hidden = true); c.ajuste = PRESETS.facil; poe(LARGADA - 4); camera(0, true); }
 let limBat = mem.ler('limBat', FORTE); const causa = (onde, f) => `Bateu ${onde} com ${Math.round(f * 3.6)} km/h de impacto`;
@@ -675,8 +697,8 @@ function escala(e) { RI.e = e; dpr = Math.max(.6, dprBase * ESC[e]); W = 0; RI.a
 function ritmo(bruto) { RI.t += bruto; if (bruto > .25) { RI.a.length = 0; RI.pula = 20; return; } if (RI.pula-- > 0) return; RI.a.push(bruto); if (RI.a.length < 40) return; const m = RI.a.sort((a, b) => a - b)[20]; RI.a.length = 0; RI.fps = Math.round(1 / m); if ($('fps').hidden === false) $('fps').textContent = `${RI.fps} fps, ${['Baixa', 'Média', 'Alta'][qAtual]} ${Math.round(ESC[RI.e] * 100)}%`;
   if (RI.fim) return; if (m > .0195) { RI.bom = 0; if (++RI.ruim < 2) return; if (RI.t - RI.subiu < 12) RI.trava = true; const auto = grafico === 'auto'; if (RI.e < 2) escala(RI.e + 1); else if (auto && qAtual > 0) { usaQual(qAtual - 1); escala(1); RI.pula = 60; } else if (RI.e < 3) escala(3); else if (m > .031 && m < .0355 && !RI.fim) { RI.fim = true; escala(1); } else RI.ruim = 0; } // preso em 30 por economia de energia: não adianta piorar a imagem
   else { RI.ruim = 0; if (m < .0175 && ++RI.bom > 12 && !RI.trava && RI.e > 0) { RI.subiu = RI.t; escala(RI.e - 1); } } }
-const pintaGraf = () => { document.querySelectorAll('#graf button').forEach(b => { const on = b.dataset.q === String(grafico); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $('bborra').textContent = `Desfoque de movimento: ${V.borrao ? 'ligado' : 'desligado'}`; $('notag').textContent = grafico === 'auto' ? `Em uso agora: ${['Baixa', 'Média', 'Alta'][qAtual]}. O jogo reduz sozinho se ficar lento.` : 'A Baixa desliga reflexo, luz volumétrica, desfoque e correção de cor.'; };
-function usaQual(q) { if (q !== qAtual) { qAtual = q; usaSombra(q); V.nivel(q); if (jogando && aqueceu) V.compila(); } pintaGraf(); }
+const pintaGraf = () => { document.querySelectorAll('#graf button').forEach(b => { const on = b.dataset.q === String(grafico); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $('bborra').textContent = `Desfoque de movimento: ${V.borrao ? 'ligado' : 'desligado'}`; $('notag').textContent = grafico === 'auto' ? `Em uso agora: ${['Baixa', 'Média', 'Alta'][qAtual]}. O jogo reduz sozinho se ficar lento.` : 'A Baixa desliga reflexo, luz volumétrica e desfoque.'; };
+function usaQual(q) { if (q !== qAtual) { qAtual = q; usaSombra(q); V.nivel(q); } pintaGraf(); }
 document.querySelectorAll('#graf button').forEach(b => b.onclick = () => { grafico = b.dataset.q === 'auto' ? 'auto' : +b.dataset.q; mem.por('grafico', grafico); RI.trava = RI.fim = false; escala(0); usaQual(grafico === 'auto' ? toqueT ? 1 : 2 : grafico); b.blur(); });
 $('bborra').onclick = () => { V.borrao = !V.borrao; mem.por('borrao', V.borrao); pintaGraf(); $('bborra').blur(); };
 
@@ -763,7 +785,7 @@ function camera(dt, ja) {
 const P4 = new T.Vector3(), P5 = new T.Vector3(); let altC = 0, incP = 0, incR = 0, camL = 0, loopV = null, mola = 0, molaV = 0, pausado = false, ant = 0, acum = 0, sF = 0;
 const PASSO = 1 / 300;
 function passoJogo(dt) {
-  const inf = modo === 'infinito'; if (J.fim) { const a = J.fimT; J.fimT += dt; const te = c.caindo ? 3.4 : J.explodiu ? 2 : 1.1; if (a < te && J.fimT >= te) mostraFim(); const real = dt; dt = c.caindo ? (J.fimT < 5 ? dt * .85 : 0) : J.fimT < 1.1 ? dt * .3 : c.noAr && J.fimT < 4 ? dt * .6 : 0; // no ar, continua até cair
+  const inf = modo === 'infinito'; if (inf && jogando && !J.fim && (J.marcaT += dt) >= 10) { J.marcaT = 0; Ranking.marca(Math.round(Math.max(0, pontosI() + J.combo)), Math.round(J.dist)); } if (J.fim) { const a = J.fimT; J.fimT += dt; const te = c.caindo ? 3.4 : J.explodiu ? 2 : 1.1; if (a < te && J.fimT >= te) mostraFim(); const real = dt; dt = c.caindo ? (J.fimT < 5 ? dt * .85 : 0) : J.fimT < 1.1 ? dt * .3 : c.noAr && J.fimT < 4 ? dt * .6 : 0; // no ar, continua até cair
      efeitos(real * (dt ? .7 : 1)); if (!dt) { fumaca(real); c.rpm = 900; c.gas = c.vel = c.escorrT = c.escorrF = 0; audio(c, false, 1 / 60); return; } }
   const ent = J.fim ? { gas: 0, freio: .4, dir: 0, mao: 0 } : jogando ? entrada() : piloto(c, pista, true); let bateu = 0, fora = false, forte = ''; acum += dt; tJogo += dt; if (inf) avancaPista(c.i);
   while (acum >= PASSO) { acum -= PASSO; const q = pista.perto(c.x, c.z, c.i); anda(q, PASSO); if (inf) pista.relevo(c, q, PASSO); { const e = Math.abs(q.lat) - (q.meia ?? H); fora = e > .1 && !c.loop && !c.noAr && !q.p?.ponte; c.piso = tema.piso * (1 - .28 * clamp((e + .2) / 1.2, 0, 1)); }
@@ -808,8 +830,8 @@ function quadro(t) {
   leControle(); const pausa = jogando && !J.fim && (!$('ajustes').hidden || !!ctl.aprende); if (pausa !== pausado) { pausado = pausa; A?.sai.gain.setTargetAtTime(pausa || mudo ? 0 : .5, A.x.currentTime, .05); } if (!pausa) passoJogo(dt); desenha(dt); if (jogando) painel(false); if (avT > 0 && (avT -= dt) <= 0) { $('aviso').style.opacity = 0; J.feito = ''; }
 }
 document.querySelectorAll('.hud').forEach(e => e.hidden = true); aplicaMapa(mapa); usaAjuste(); estadoCtl(); c.ajuste = PRESETS.facil; placar(); poe(LARGADA - 4); usaQual(grafico === 'auto' ? toqueT ? 1 : 2 : grafico); tamanho(); camera(0, true);
-V.compila(); $('go').disabled = $('goc').disabled = false; $('go').textContent = 'Infinito'; mostraEu(); pedeNome();
-if (!window.TESTE) requestAnimationFrame(quadro); else Object.assign(window, { ritmo, RI, get dprA() { return dpr; }, V, usaQual, cam, info: R.info, passoJogo, desenha, painel, c, J, pista, tq, comeca, R, tamanho, poe, setCam: m => camModo = m, leControle, ctl, pirueta, EF: () => fumega > 0, AU: () => A, ambB, aplicaMapa, trechos, ambiente, fazTrecho, X: { get pista() { return pista; }, get falta() { return falta; }, get altC() { return altC; }, trechosB, afunda, mG, get modo() { return modo; } } });
+R.debug.checkShaderErrors = !!window.TESTE; await V.compilaA(cena); $('c').classList.add('pronto'); $('go').disabled = $('goc').disabled = false; $('go').textContent = 'Infinito'; mostraEu(); pedeNome();
+if (!window.TESTE) { requestAnimationFrame(quadro); setTimeout(aquece, 500); } else Object.assign(window, { carro3d, aquece, get aqueceu() { return aqueceu; }, cena, avancaPista, ritmo, RI, get dprA() { return dpr; }, V, usaQual, cam, info: R.info, passoJogo, desenha, painel, c, J, pista, tq, comeca, R, tamanho, poe, setCam: m => camModo = m, leControle, ctl, pirueta, EF: () => fumega > 0, AU: () => A, ambB, aplicaMapa, trechos, ambiente, fazTrecho, X: { get pista() { return pista; }, get falta() { return falta; }, get altC() { return altC; }, trechosB, afunda, mG, get modo() { return modo; } } });
 </script>
 <script>
 // Se a biblioteca 3D não carregar, avisa em vez de ficar parado

@@ -60,5 +60,6 @@
     if (tipo === 'explosao') { grave(78, 27, .55, 2.2, .1); ruido(.5, 9, .4, .06, .1, .006); ruido(1.0, 26, .02, .008, .16, .1); for (let k = 0; k < 16; k++) { const t = .5 + rnd() * 1.6; chapa(t, .035 * rnd(), 1.4 + rnd()); ruido(.02, .5 * rnd(), .5, .2, t); } }
     let m = 0; for (let i = 0; i < N; i++) { o[i] = Math.tanh(o[i] * 1.1) * Math.min(1, (N - i) / (sr * .08)); m = Math.max(m, Math.abs(o[i])); } for (let i = 0; i < N; i++) o[i] /= m; return o;
   }
+  if (typeof WorkerGlobalScope !== 'undefined') G.onmessage = e => { const d = choque(44100, e.data); G.postMessage({ k: e.data, d }, [d.buffer]); }; // em segundo plano: prepara os sons de batida
   G.V8 = { choque, Motor, loop, pesos, GIROS };
 })(globalThis);

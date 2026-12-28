@@ -16,6 +16,8 @@ window.Ranking = (() => {
     get ligado() { return !!(url && chave) && !/claude/.test(location.hostname); }, get nome() { return eu?.nome || ''; },
     async registra(nome) { const r = await chama('registra_jogador', { p_nome: nome }); if (r.chave) guarda({ nome: r.nome, chave: r.chave }); return r; },
     abre(mapa) { const k = eu?.chave; corrida = this.ligado && k ? fila.then(() => chama('abre_corrida', { p_chave: k, p_mapa: mapa }, 2)) : null; corrida?.then(r => { if (r.erro === 'jogador') guarda(null); }); },
+    // A cada 10 s o servidor confere se o avanço cabe no tempo que passou
+    marca(pontos, distancia) { const c = corrida, k = eu?.chave; if (c && k) c.then(r => r.corrida && c === corrida && chama('marca_corrida', { p_chave: k, p_corrida: r.corrida, p_pontos: pontos, p_distancia: distancia })); },
     async fecha(pontos, distancia) { const c = corrida; corrida = null; if (!c || !eu) return { erro: 'sem_corrida' }; const k = eu.chave, envio = c.then(r => r.corrida ? chama('salva_corrida', { p_chave: k, p_corrida: r.corrida, p_pontos: pontos, p_distancia: distancia }, 3) : r); fila = envio; return envio; },
     async lista() { const r = await chama('ranking_geral'); return Array.isArray(r) ? { ranking: r } : r; }
   };
