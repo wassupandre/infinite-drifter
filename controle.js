@@ -3,14 +3,14 @@
 (function (G) {
   const PADRAO = {
     esq: [{ e: 0, r: 0, a: -1 }, { b: 14 }], dir: [{ e: 0, r: 0, a: 1 }, { b: 15 }],
-    gas: [{ b: 7 }], freio: [{ b: 6 }], mao: [{ b: 0 }, { b: 5 }], giro: [{ b: 2 }, { b: 4 }], flip: [{ b: 1 }], duplo: [{ b: 12 }, { b: 11 }], cam: [{ b: 3 }], repos: [{ b: 8 }], ini: [{ b: 9 }]
+    gas: [{ b: 7 }], freio: [{ b: 6 }], mao: [{ b: 0 }, { b: 5 }], giro: [{ b: 2 }, { b: 4 }], flip: [{ b: 1 }], duplo: [{ b: 12 }, { b: 11 }], back: [{ b: 13 }, { b: 10 }], cam: [{ b: 3 }], repos: [{ b: 8 }], ini: [{ b: 9 }]
   };
   // Controle sem mapeamento do navegador: ordem comum de Bluetooth (HID), com direcional no eixo 9 e gatilhos que repousam em -1
   const H = (...v) => v.map(a => ({ e: 9, r: 3.286, a }));
   const CRU = {
     esq: [{ e: 0, r: 0, a: -1 }, ...H(.714, .429, 1)], dir: [{ e: 0, r: 0, a: 1 }, ...H(-.429, -.714, -.143)],
     gas: [{ b: 9 }, { e: 4, r: -1, a: 1, g: 1 }, { e: 5, r: -1, a: 1, g: 1 }], freio: [{ b: 8 }, { e: 3, r: -1, a: 1, g: 1 }, { e: 2, r: -1, a: 1, g: 1 }],
-    mao: [{ b: 0 }, { b: 7 }], giro: [{ b: 3 }, { b: 6 }], flip: [{ b: 1 }], duplo: [{ b: 14 }, ...H(-1)], cam: [{ b: 4 }], repos: [{ b: 10 }], ini: [{ b: 11 }]
+    mao: [{ b: 0 }, { b: 7 }], giro: [{ b: 3 }, { b: 6 }], flip: [{ b: 1 }], duplo: [{ b: 14 }, ...H(-1)], back: [{ b: 13 }, ...H(.143)], cam: [{ b: 4 }], repos: [{ b: 10 }], ini: [{ b: 11 }]
   };
   const valor = (p, m) => {
     if (m.b != null) { const b = p.buttons[m.b]; return b ? Math.max(b.value, b.pressed ? (b.value > 0 ? b.value : 1) : 0) : 0; }
@@ -45,7 +45,7 @@
       if (this.aprende) { this.passoAprende(p); return { novo, gas: 0, freio: 0, d: 0, mao: 0, toque: {} }; }
       const m = this.mapa(p), v = k => Math.max(0, ...(m[k] || []).map(x => x.g && !this.gat[p.index + p.id + x.e] ? 0 : valor(p, x)));
       const d = morta(v('esq'), .1) - morta(v('dir'), .1), toque = {};
-      for (const k of ['cam', 'repos', 'ini', 'mao', 'giro', 'flip', 'duplo', 'esq', 'dir']) { const on = v(k) > .5; toque[k] = on && !this.antes[k] && !this.surgiu.has(p.index + p.id); this.antes[k] = on; }
+      for (const k of ['cam', 'repos', 'ini', 'mao', 'giro', 'flip', 'duplo', 'back', 'esq', 'dir']) { const on = v(k) > .5; toque[k] = on && !this.antes[k] && !this.surgiu.has(p.index + p.id); this.antes[k] = on; }
       return { novo, gas: morta(v('gas'), .05), freio: morta(v('freio'), .05), d: Math.sign(d) * Math.abs(d) ** 1.35, mao: v('mao') > .4 ? 1 : 0, toque };
     }
     // Assistente: pede uma ação por vez e grava o primeiro botão ou eixo que mexer
@@ -60,7 +60,7 @@
       if (!m) return;
       A.novo[A.acoes[A.i]] = [m]; A.i++; A.solto = false; A.n = 0; A.ult = null;
       if (A.i < A.acoes.length) return A.aviso(A.acoes[A.i], A.i);
-      this.mapas[p.id] = A.novo; this.aprende = null; for (const k of ['cam', 'repos', 'ini', 'mao', 'giro', 'flip', 'duplo', 'esq', 'dir']) this.antes[k] = true; A.aviso(null, A.i);
+      this.mapas[p.id] = A.novo; this.aprende = null; for (const k of ['cam', 'repos', 'ini', 'mao', 'giro', 'flip', 'duplo', 'back', 'esq', 'dir']) this.antes[k] = true; A.aviso(null, A.i);
     }
     esquece() { if (this.pad) delete this.mapas[this.pad.id]; }
     vibra(forte, fraco, ms) { try { this.pad?.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms, strongMagnitude: Math.min(1, forte), weakMagnitude: Math.min(1, fraco) })?.catch?.(() => {}); } catch {} }

@@ -19,7 +19,7 @@
   };
   // Ficha de cada veículo, em relação ao Mustang (1). forca: arrancada; arrasto: quanto maior, menor a velocidade final;
   // frente/tras: aderência de cada eixo; inercia: peso para girar; resposta: rapidez do volante; esterco: ângulo das rodas; freia: freio; asa: aderência extra com a velocidade
-  const FICHA = { forca: 1, arrasto: 1, frente: 1, tras: 1, inercia: 1, resposta: 1, esterco: 1, freia: 1, hcg: 1, asa: 0 };
+  const FICHA = { forca: 1, arrasto: 1, frente: 1, tras: 1, inercia: 1, resposta: 1, esterco: 1, freia: 1, hcg: 1, asa: 0, motor: 1 }; // motor: quanto o veículo segura ao soltar o acelerador
   // Curva do pneu: sobe até o pico e perde aderência ao escorregar
   const pneu = s => Math.sin(1.36 * Math.atan(10 * s));
   const torque = rpm => {
@@ -28,11 +28,11 @@
   };
 
   class Carro {
-    constructor() { this.ajuste = { ...PRESETS.facil }; this.ficha = { ...FICHA }; this.reset(0, 0, 0); }
+    constructor() { this.caixa = [0.96, 2.3, 2.4]; /* meia largura, frente e traseira da batida; cada veículo tem a sua */ this.ajuste = { ...PRESETS.facil }; this.ficha = { ...FICHA }; this.reset(0, 0, 0); }
     reset(x, z, h) {
       Object.assign(this, { x, z, h, vx: 0, vz: 0, r: 0, w: 0, esterco: 0, volante: 0, marcha: 1, rpm: 900, troca: 0,
         ax: 0, ay: 0, giroF: 0, giroT: 0, deslize: 0, escorrT: 0, escorrF: 0, vel: 0, u: 0, piso: 1, gas: 0, freio: 0, golpe: 0, pirueta: null, curvaR: 0, sabao: 0,
-        y: 0, vy: 0, arfa: 0, noAr: false, rampa: null, ar: 0, arDist: 0, origem: '', flip: null, flipOk: null, rol: 0, sobra: 0,
+        y: 0, vy: 0, arfa: 0, noAr: false, rampa: null, ar: 0, arDist: 0, origem: '', flip: null, flipOk: null, rol: 0, sobra: 0, back: null, backOk: null, tomba: 0, sobraT: 0,
         loop: null, capota: false, caindo: null, fundo: false, voo: null,
         alt: 0, sl: 0, cv: 0, gv: 9.81, rumoP: 0, bk: 0, adere: 1 }); // relevo: altura da pista, inclinação, curvatura vertical e peso aparente
     }
@@ -93,7 +93,7 @@
       let Tm = 0;
       if (this.troca <= 0 && !ent.mao) {
         Tm = giroRoda > C.giroMax ? 0 : gas * torque(this.rpm) * A.potencia * F.forca * rel * 0.88;
-        if (gas < 0.05 && giroRoda > 1200) Tm = -45 * rel * Math.sign(this.w) * (re ? -1 : 1);
+        if (gas < 0.05 && giroRoda > 1200) Tm = -45 * F.motor * rel * Math.sign(this.w) * (re ? -1 : 1);
         if (re) Tm = -Tm;
       }
       if (!re && this.troca <= 0) {
@@ -147,7 +147,7 @@
     entraLoop(L) {
       const f = -this.vx * Math.sin(L.h) - this.vz * Math.cos(L.h), dx = this.x - L.x, dz = this.z - L.z;
       this.loop = { L, th: 0, v: Math.max(f, 0.5), lat: clamp(-dx * Math.cos(L.h) + dz * Math.sin(L.h), -L.meia + 1.1, L.meia - 1.1), torto: Math.atan2(Math.sin(this.h - L.h), Math.cos(this.h - L.h)), perdeu: false };
-      Object.assign(this, { pirueta: null, flip: null, rol: 0, noAr: false, rampa: null, vy: 0, r: 0 });
+      Object.assign(this, { pirueta: null, flip: null, rol: 0, back: null, tomba: 0, noAr: false, rampa: null, vy: 0, r: 0 });
     }
     passoLoop(dt, ent) {
       const q = this.loop, L = q.L, g = 9.81, sh = Math.sin(L.h), ch = Math.cos(L.h);
@@ -178,34 +178,47 @@
     // Movimento especial: 360° completo sem perder o rumo. lado: +1 esquerda, -1 direita
     gira(lado) {
       if (this.pirueta || this.loop || this.capota || this.caindo || this.vel < 8 || this.u < 0.5) return false;
-      this.pirueta = this.novaPirueta(lado, 0.8); if (this.flip) this.flip.junto = this.pirueta.junto = true; return true;
+      this.pirueta = this.novaPirueta(lado, 0.8); return true;
     }
     // Flip: dá um pulo (se estiver no chão) e gira 360° no eixo do comprimento. lado: +1 kickflip, -1 heelflip
     // duplo: 720°, com pulo mais alto
     flipa(lado, duplo = false) {
       if (this.flip || this.loop || this.capota || this.caindo || this.vel < 8) return false;
-      const ar = this.noAr && this.origem === 'rampa', pulo = duplo ? 6.9 : 4.9;
-      if (!this.noAr) { const R = this.rampa; this.noAr = true; this.origem = 'pulo'; this.vy = R ? Math.max(R.canion ? 0 : pulo, Math.min(this.vel, R.canion ? R.canion.vmin * 1.15 : 99) * R.alt / R.comp) : pulo; if (R) { this.voo = R.canion || null; this.origem = 'rampa'; } this.y = Math.max(this.y, 0.01); this.rampa = null; this.ar = this.arDist = 0; }
-      else if (duplo && !this.voo) this.vy += 1.8; // no desfiladeiro o double não dá altura extra
-      { const tl = this.ateChao(), T = duplo ? clamp(tl * 0.92, 0.95, 1.5) : clamp(tl * 0.9, 0.62, 1); this.flip = { f: 0, T, v: 1 / T, lado, ar, junto: false, voltas: duplo ? 2 : 1 }; }
-      if (this.pirueta && !this.pirueta.oleo) this.flip.junto = this.pirueta.junto = true;
-      return true;
+      const ar = this.decola(duplo ? 6.9 : 4.9, duplo ? 1.35 : 0.95); if (duplo && ar && !this.voo) this.vy += 1.8; // no desfiladeiro o double não dá altura extra
+      const tl = this.ateChao(), T = duplo ? clamp(tl * 0.92, 0.95, 1.5) : clamp(tl * 0.9, 0.62, 1);
+      this.flip = { f: 0, T, v: 1 / T, lado, ar, voltas: duplo ? 2 : 1 }; return true;
+    }
+    // Backflip: volta completa para trás, com o bico subindo primeiro. Pula mais alto, porque o carro é comprido
+    mortal() {
+      if (this.back || this.loop || this.capota || this.caindo || this.vel < 8) return false;
+      const ar = this.decola(6.6, 1.2), T = clamp(this.ateChao() * 0.92, 0.75, 1.35); this.back = { f: 0, T, v: 1 / T, lado: 1, ar, voltas: 1 }; return true;
+    }
+    // Sai do chão, ou, se já está no ar por outra manobra, ganha a altura que falta para caber mais uma. Devolve se veio de uma rampa
+    decola(pulo, minimo) {
+      if (this.noAr) { if (this.origem === 'pulo' && !this.voo) { const g = Math.max(this.gv || 9.81, 4), v = (minimo * minimo * g / 2 - this.y) / minimo; this.vy = Math.max(this.vy, Math.min(v, 7)); } return this.origem === 'rampa'; }
+      const R = this.rampa; this.noAr = true; this.origem = 'pulo'; this.vy = R ? Math.max(R.canion ? 0 : pulo, Math.min(this.vel, R.canion ? R.canion.vmin * 1.15 : 99) * R.alt / R.comp) : pulo; if (R) { this.voo = R.canion || null; this.origem = 'rampa'; }
+      this.y = Math.max(this.y, 0.01); this.rampa = null; this.ar = this.arDist = 0; return false;
     }
     // Quanto falta para tocar o chão, com o peso de agora
     ateChao() { const g = Math.max(this.gv || 9.81, 4); return (this.vy + Math.sqrt(Math.max(0, this.vy * this.vy + 2 * g * Math.max(0, this.y)))) / g; }
     // O giro dura quase todo o tempo no ar: sai e chega macio, e acelera um pouco se o chão vier antes
+    avancaGiro(q, dt) {
+      const v = 1 / q.T, corre = this.noAr ? (1 - q.f) / Math.max(this.ateChao() - 0.05, 0.03) : v; q.v += (clamp(corre, v, v * 1.35) - q.v) * Math.min(1, dt * 24); q.f = Math.min(1, q.f + q.v * dt);
+      return q.lado * q.voltas * 2 * Math.PI * (q.f - 0.8 * Math.sin(2 * Math.PI * q.f) / (2 * Math.PI));
+    }
     passoFlip(dt) {
-      const q = this.flip; if (!q) return; const v = 1 / q.T, corre = this.noAr ? (1 - q.f) / Math.max(this.ateChao() - 0.05, 0.03) : v; q.v += (clamp(corre, v, v * 1.35) - q.v) * Math.min(1, dt * 24); q.f = Math.min(1, q.f + q.v * dt);
-      this.rol = q.lado * q.voltas * 2 * Math.PI * (q.f - 0.8 * Math.sin(2 * Math.PI * q.f) / (2 * Math.PI)); if (q.f >= 1) this.fechaFlip(q);
+      if (this.flip) { this.rol = this.avancaGiro(this.flip, dt); if (this.flip.f >= 1) this.fechaFlip(); }
+      if (this.back) { this.tomba = this.avancaGiro(this.back, dt); if (this.back.f >= 1) this.fechaBack(); }
     }
     // sobra: embalo do giro que o desenho amortece depois de fechar a volta
-    fechaFlip(q) { this.sobra = q.lado * q.voltas * 2 * Math.PI * 0.2 * q.v; this.flip = null; this.rol = 0; this.flipOk = { ar: q.ar, junto: q.junto, lado: q.lado, voltas: q.voltas }; }
+    fechaFlip() { const q = this.flip; this.sobra = q.lado * q.voltas * 2 * Math.PI * 0.2 * q.v; this.flip = null; this.rol = 0; this.flipOk = q; }
+    fechaBack() { const q = this.back; this.sobraT = 2 * Math.PI * 0.2 * q.v; this.back = null; this.tomba = 0; this.backOk = q; }
     // Tocou o chão no meio do giro: perto do fim ainda salva, senão cai torto
     pousaFlip() {
-      const q = this.flip; if (!q) return false; if (Math.abs(this.rol) > q.voltas * 2 * Math.PI - 0.9) { this.fechaFlip(q); return false; }
-      this.flip = null; this.rol = 0; this.vx *= 0.6; this.vz *= 0.6; this.sabao = 1; return true;
+      if (this.flip && Math.abs(this.rol) > this.flip.voltas * 2 * Math.PI - 0.9) this.fechaFlip(); if (this.back && this.tomba > 2 * Math.PI - 0.8) this.fechaBack();
+      if (!this.flip && !this.back) return false; this.flip = this.back = null; this.rol = this.tomba = 0; this.vx *= 0.6; this.vz *= 0.6; this.sabao = 1; return true;
     }
-    novaPirueta(lado, T) { return { t: 0, lado, T, ini: this.deslize, fim: this.deslize, r: this.r, giro: clamp(this.r - clamp(this.curvaR, -0.9, 0.9), -3, 3), w: this.w, est: this.esterco, vol: this.volante, curva: clamp(this.curvaR, -0.9, 0.9), ar: this.noAr && this.origem === 'rampa', junto: false }; }
+    novaPirueta(lado, T) { return { t: 0, lado, T, ini: this.deslize, fim: this.deslize, r: this.r, giro: clamp(this.r - clamp(this.curvaR, -0.9, 0.9), -3, 3), w: this.w, est: this.esterco, vol: this.volante, curva: clamp(this.curvaR, -0.9, 0.9), ar: this.noAr && this.origem === 'rampa' }; }
     // Óleo: roda sem querer, perde velocidade, quase não obedece ao volante e sai torto
     derrapa(lado, sobra) {
       if (this.vel < 6 || this.noAr || this.pirueta?.oleo) return false;
@@ -232,7 +245,7 @@
       if (v < 4) this.pirueta = null;
       else if (f >= 1) { // devolve o carro ao estado de antes: o drift continua de onde parou
         this.pirueta = null; this.r = oleo ? q.r : taxa + q.lado * 1.5; this.w = oleo ? q.w : Math.max(q.w, v / C.raio); if (oleo) this.esterco = q.est; this.curvaR = taxa;
-        if (oleo) this.sabao = 1.3; else this.piruetaOk = { ar: q.ar, junto: q.junto };
+        if (oleo) this.sabao = 1.3; else this.piruetaOk = { ar: q.ar };
       }
     }
     // Impulso contra algo fixo: ponto de contato (rx, rz) e normal que aponta para o carro
@@ -252,7 +265,7 @@
     // Distância da carroceria (retângulo) até um círculo; negativa = encostou
     folga(x, z, raio) {
       const sh = Math.sin(this.h), ch = Math.cos(this.h), dx = x - this.x, dz = z - this.z;
-      const f = clamp(-dx * sh - dz * ch, -2.35, 2.3), l = clamp(-dx * ch + dz * sh, -0.92, 0.92);
+      const f = clamp(-dx * sh - dz * ch, -this.caixa[2], this.caixa[1]), l = clamp(-dx * ch + dz * sh, -this.caixa[0], this.caixa[0]);
       const rx = -sh * f - ch * l, rz = -ch * f + sh * l;
       let nx = rx - dx, nz = rz - dz, d = Math.hypot(nx, nz);
       if (d < 1e-4) { nx = -dx; nz = -dz; const q = Math.hypot(nx, nz) || 1; nx /= q; nz /= q; d = 0; } else { nx /= d; nz /= d; }
@@ -261,7 +274,7 @@
     // Batida: impulso de corpo rígido em cada canto que passa da barreira
     colide(pista) {
       let forca = 0; if (this.loop || this.capota || this.caindo) return 0;
-      for (const [f, l] of [[2.3, 0.92], [2.3, -0.92], [-2.35, 0.92], [-2.35, -0.92]]) {
+      const [m, fr, tr] = this.caixa; for (const [f, l] of [[fr, m], [fr, -m], [-tr, m], [-tr, -m]]) {
         const sh = Math.sin(this.h), ch = Math.cos(this.h);
         const rx = -sh * f - ch * l, rz = -ch * f + sh * l;
         const k = pista.perto(this.x + rx, this.z + rz, this.i), lado = Math.sign(k.lat), pen = Math.abs(k.lat) - (k.lim ?? pista.limite);

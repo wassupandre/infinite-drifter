@@ -12,13 +12,16 @@ A D / setas             virar
 Espaco                  freio de mao
 Q, E ou Shift           360
 F ou X                  kickflip (virando a direita, heelflip)
+T                       backflip
 G                       double flip (manobra separada do flip; um uso a cada 50 mil pontos)
 C                       camera
 R                       reposicionar / recomecar
 M, B, N                 som: tudo, carro, ambiente
-Setas ou V na tela inicial   trocar o veiculo
+Tela inicial: setas para cima e para baixo escolhem, Enter confirma, setas para os lados ou V trocam o veiculo.
+Na primeira vez aparece um tutorial; depois ele fica em Como jogar.
 Controle (8BitDo etc.): ligue em modo X-input e aperte um botao.
-No controle, o double flip fica no direcional para cima ou no clique do analogico direito (R3).
+No controle, o double flip fica no direcional para cima ou no clique do analogico direito (R3);
+o backflip, no direcional para baixo ou no clique do analogico esquerdo (L3).
 
 ARQUIVOS
 index.html      tela, graficos, regras e pontuacao
@@ -32,6 +35,7 @@ controle.js     leitura de controles
 car.js          modelo 3D do Mustang, ja otimizado
 veiculos.js     ficha e montagem dos outros veiculos
 veiculos/       modelos dos outros veiculos (so o escolhido e baixado)
+abertura.webp, abertura-r.webp   imagens da tela de carregamento (deitada e em pe)
 lib/            Three.js 0.187.0 (licenca MIT) e fonte Saira (licenca OFL)
 ferramentas/    script que gera o car.js a partir do OBJ original
 
@@ -59,12 +63,14 @@ Mustang: equilibrado. Camaro: traseira solta. Formula 1: o mais rapido, mas frag
 Caminhao e escavadeira: lentos e resistentes. Bicicleta e triciclo: ageis.
 Impreza: tracao nas quatro, quase nao perde aderencia em chuva, neve e terra. RX-7: leve, feito para drift.
 Sileighty: traseira bem solta, manobras recarregam mais rapido. Camry: estavel e resistente.
-Skate: escorrega muito e recarrega as manobras mais rapido.
+Skate: leve, embala sem frear sozinho e recarrega as manobras mais rapido.
+Cada veiculo tem o seu tamanho de batida (campo caixa em veiculos.js).
 Modelos: Formula 1 de Dil Afroze Ahmad; Sileighty de LexyC16 e Myedsu; RX-7 de vecarz.com.
 
 COMBO
-O multiplicador nao tem limite: +1 a cada 2,2 s de drift, +1 por 360 ou flip,
-+2 por double flip e +1 extra no 360 flip. Bater ou ficar 1 s sem drift encerra o combo.
+O multiplicador nao tem limite: +1 a cada 2,2 s de drift, +1 por 360, flip ou backflip,
++2 por double flip e extra ao combinar manobras.
+Manobras ao mesmo tempo: duas valem +1.000 a mais; as tres (360, flip e backflip), +4.000. Bater ou ficar 1 s sem drift encerra o combo.
 
 CENARIOS E CLIMA
 A corrida comeca no deserto e, a cada 30 mil pontos mais ou menos, passa aos poucos
@@ -74,5 +80,5 @@ Rodamoinho: a pista sobe em espiral por duas voltas completas (720 graus). Vale 
 Ha carros em movimento, rampas com arco de fogo (+2.000 e +2 no multiplicador) e pontes e viadutos sem mureta.
 
 RANKING
-O nome e pedido na abertura e fica salvo no navegador. Endereco e chave publica do Supabase: ranking.js.
+O nome e pedido na primeira corrida e fica salvo no navegador. Endereco e chave publica do Supabase: ranking.js.
 O banco foi criado com ferramentas/ranking.sql.
