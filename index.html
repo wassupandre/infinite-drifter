@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Infinite Drifter</title>
-<meta name="claude:search" content="Jogo de drift 3D em português visto de cima e por trás, com doze veículos à escolha, de Mustang a skate. O jogador acelera, puxa o freio de mão e segura o carro de lado ao entardecer. No modo Infinito a pista é gerada à frente, com curvas mais fechadas, colinas, viadutos, pontes, rampas, desfiladeiros, loops, bifurcações e obstáculos, enquanto uma parede de poeira persegue. Três mapas: deserto, selva e neve. Tem ajustes de física, tempo de volta, som e controles por teclado, toque ou controle, com botões configuráveis e vibração. Estilo jogo de rali arcade.">
+<meta name="claude:search" content="Jogo de drift 3D em português visto de cima e por trás, com doze veículos à escolha, de Mustang a skate. O jogador acelera, puxa o freio de mão e segura o carro de lado ao entardecer. No modo Infinito a pista é gerada à frente, com curvas mais fechadas, colinas, viadutos, pontes, rampas, desfiladeiros, loops, rodamoinhos de 720 graus, bifurcações e obstáculos, enquanto uma parede de poeira persegue. Três mapas: deserto, selva e neve. Tem ajustes de física, tempo de volta, som e controles por teclado, toque, inclinação do celular ou controle, câmera ajustável, com botões configuráveis e vibração. Estilo jogo de rali arcade.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Infinite Drifter"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1d1512">
 <link rel="apple-touch-icon" href="icone.png">
@@ -51,6 +51,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .touch #pontos{top:66px}.touch #ang{width:130px}
 #inicio{position:fixed;inset:0;display:flex;align-items:flex-end;padding:clamp(20px,5vw,56px);background:linear-gradient(90deg,#1d1512d9,#1d151200 72%)}
 #inicio h1{margin:0;font-size:clamp(52px,9vw,104px);font-weight:900;line-height:.88;text-transform:none}
+#ecru{font-size:13px!important;white-space:pre-line;overflow-wrap:anywhere}#inicio #temctl{margin:12px 0 0;font-weight:700;max-width:none}
 #inicio p{max-width:34ch;margin:14px 0 18px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 22px;font-size:15px;max-width:380px}
 dt{font-weight:700}dd{margin:0}
@@ -70,7 +71,7 @@ dt{font-weight:700}dd{margin:0}
 #pre button{height:44px;background:#e4d6bd;font-weight:700;font-size:14px}
 #pre button.on{background:var(--red);color:#fff}
 #acoes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}#acoes button{height:46px;background:#e4d6bd;font-weight:700;font-size:15px}#acoes #bcont{grid-column:1/-1;background:var(--red);color:#fff}body:not(.jogo) :is(#bcont,#bres){display:none}#ajustes details{border-top:1px solid #1d151233}#ajustes details[open]{padding-bottom:14px}#ajustes summary{height:46px;line-height:46px;font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}#ajustes summary::-webkit-details-marker{display:none}#ajustes summary::after{content:'+';font-size:22px}#ajustes details[open] summary::after{content:'−'}.aberto #toque,.aberto #aviso,.aberto .carga{visibility:hidden}#ectl{margin:0 0 10px;font-size:15px;line-height:1.35}.bts{display:flex;flex-wrap:wrap;gap:6px}.bts button{flex:1 1 auto;height:44px;padding:0 12px;background:#e4d6bd;font-weight:700;font-size:14px}.bts button:disabled{opacity:.5;cursor:default}
-#graf{display:grid;grid-template-columns:1fr 1fr}#graf .on{background:var(--red);color:#fff}#notag{margin:8px 0;font-size:13px;line-height:1.3}#ajustes .bts .off{background:#5a4a3c;color:#fff}#ajustes input:disabled{opacity:.4}
+:is(#graf,#cams){display:grid;grid-template-columns:1fr 1fr}:is(#graf,#cams,#dirs) .on{background:var(--red);color:#fff}#notag{margin:8px 0;font-size:13px;line-height:1.3}#ajustes .bts .off{background:#5a4a3c;color:#fff}#ajustes input:disabled{opacity:.4}
 #assist{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 32px));padding:22px;background:var(--cream);color:var(--dark);text-align:center}#assist p{margin:6px 0 18px;font-size:18px}#assist b{display:block;font-size:32px;font-weight:900;line-height:1.1}#assist button{height:44px;padding:0 22px;background:#e4d6bd;font-weight:700}
 #carga{position:fixed;left:0;right:0;bottom:0;padding:10px 18px;background:var(--dark)}
 @media(max-width:720px){#tempo,.claro #tempo{left:12px;top:64px}#tempo b{font-size:22px}#pontos{top:118px!important}#pts{font-size:40px}#ptot{font-size:28px}#poe{width:104px}}
@@ -99,7 +100,9 @@ dt{font-weight:700}dd{margin:0}
 /* Direção à direita; pedais e manobras à esquerda */
 .touch #te{--w:78px;left:auto;right:calc(var(--d) + 92px);bottom:var(--b)}.touch #td{--w:78px;left:auto;right:var(--d);bottom:var(--b)}
 .touch #toque :is(#t3,#t4){--w:52px}.touch #t3{left:calc(var(--e) + 6px);bottom:calc(var(--b) + 108px)}.touch #t4{left:calc(var(--e) + 156px);bottom:calc(var(--b) + 64px)}
-.touch #toque :is(#t3,#t4).sem{opacity:.75;background:conic-gradient(#e0a45cb3 var(--c,0%),#1d151259 0)}.touch #toque #t4.duplo{background:var(--red)}
+.touch #toque :is(#t3,#t4).sem{opacity:.75;background:conic-gradient(#e0a45cb3 var(--c,0%),#1d151259 0)}.touch #toque #t5{--w:52px;left:calc(var(--e) + 156px);bottom:calc(var(--b) + 124px);background:#e2231acc;border-color:#fff;font-size:18px;font-weight:900}.touch #toque #t5[hidden]{display:none}
+/* Inclinando para virar: sem setas, e as manobras vão para a mão direita */
+.touch.inclina :is(#te,#td){display:none!important}.touch.inclina #toque :is(#t3,#t4,#t5){--w:70px;left:auto;font-size:16px}.touch.inclina #toque #t4{right:var(--d);bottom:var(--b)}.touch.inclina #toque #t3{right:calc(var(--d) + 86px);bottom:calc(var(--b) + 12px)}.touch.inclina #toque #t5{right:calc(var(--d) + 24px);bottom:calc(var(--b) + 88px)}
 .touch #tg{--w:92px;right:auto;left:var(--e);bottom:var(--b)}.touch #tf{right:auto;left:calc(var(--e) + 106px);bottom:var(--b)}.touch #tm{right:auto;left:calc(var(--e) + 82px);bottom:calc(var(--b) + 78px)}
 .touch.auto #tg{display:none!important}.touch.auto #tm{--w:92px;left:var(--e);bottom:var(--b)}
 /* com controle conectado, os botões da tela ficam quase transparentes; giro e flip um pouco mais visíveis, porque mostram a recarga */
@@ -131,7 +134,7 @@ dt{font-weight:700}dd{margin:0}
 
 <div id="toque" aria-label="Controles de toque">
 <button id="te" data-k="esq" aria-label="Virar à esquerda"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></button><button id="td" data-k="dir" aria-label="Virar à direita"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></button>
-<button id="t3">360</button><button id="t4">Flip</button><button id="tm" data-k="mao">Mão</button><button id="tf" data-k="freio">Freio</button><button id="tg" data-k="gas">Gás</button>
+<button id="t3">360</button><button id="t4">Flip</button><button id="t5" aria-label="Double flip" hidden>2×</button><button id="tm" data-k="mao">Mão</button><button id="tf" data-k="freio">Freio</button><button id="tg" data-k="gas">Gás</button>
 </div>
 
 <section id="inicio">
@@ -139,13 +142,14 @@ dt{font-weight:700}dd{margin:0}
 <h1>Infinite <br>Drifter</h1>
 <p class="dica">Entre rápido, puxe o freio de mão e segure o carro de lado com o acelerador.</p>
 <dl id="ajtec">
-<dt>W / ↑</dt><dd>Acelerar</dd><dt>S / ↓</dt><dd>Frear e dar ré</dd><dt>A D / ← →</dt><dd>Virar</dd><dt>Espaço</dt><dd>Freio de mão</dd><dt>Q ou Shift</dt><dd>360 (1.000 pontos)</dd><dt>F</dt><dd>Kickflip; virando à direita, heelflip</dd><dt>F, F ou G</dt><dd>Double flip (a cada 50 mil pontos)</dd><dt>C, R, Esc</dt><dd>Câmera, voltar à pista, menu</dd><dt>M, B, N</dt><dd>Som: tudo, carro, ambiente</dd>
+<dt>W / ↑</dt><dd>Acelerar</dd><dt>S / ↓</dt><dd>Frear e dar ré</dd><dt>A D / ← →</dt><dd>Virar</dd><dt>Espaço</dt><dd>Freio de mão</dd><dt>Q ou Shift</dt><dd>360 (1.000 pontos)</dd><dt>F</dt><dd>Kickflip; virando à direita, heelflip</dd><dt>G</dt><dd>Double flip (um a cada 50 mil pontos)</dd><dt>C, R, Esc</dt><dd>Câmera, voltar à pista, menu</dd><dt>M, B, N</dt><dd>Som: tudo, carro, ambiente</dd>
 </dl>
 <dl id="ajctl" hidden>
-<dt>Gatilho direito</dt><dd>Acelerar</dd><dt>Gatilho esquerdo</dt><dd>Frear e dar ré</dd><dt>Analógico ou direcional</dt><dd>Virar</dd><dt>Botão de baixo ou R1</dt><dd>Freio de mão</dd><dt>Botão da esquerda ou L1</dt><dd>360 (1.000 pontos)</dd><dt>Botão da direita</dt><dd>Kickflip ou heelflip</dd><dt>Duas vezes</dt><dd>Double flip (a cada 50 mil pontos)</dd><dt>Botão de cima</dt><dd>Trocar câmera; aqui, trocar veículo</dd><dt>Select e Start</dt><dd>Reposicionar e menu</dd>
+<dt>Gatilho direito</dt><dd>Acelerar</dd><dt>Gatilho esquerdo</dt><dd>Frear e dar ré</dd><dt>Analógico ou direcional</dt><dd>Virar</dd><dt>Botão de baixo ou R1</dt><dd>Freio de mão</dd><dt>Botão da esquerda ou L1</dt><dd>360 (1.000 pontos)</dd><dt>Botão da direita</dt><dd>Kickflip ou heelflip</dd><dt>Direcional para cima ou R3</dt><dd>Double flip (um a cada 50 mil pontos)</dd><dt>Botão de cima</dt><dd>Trocar câmera; aqui, trocar veículo</dd><dt>Select e Start</dt><dd>Reposicionar e menu</dd>
 </dl>
 <div class="modos"><button class="go" id="go" disabled>Carregando</button><button id="bveic"></button></div>
 <p id="expl">A pista muda a cada tentativa, passa por deserto, selva e neve e fica mais difícil. Uma batida forte encerra.</p>
+<p id="temctl" role="status" hidden></p>
 <p id="eu" hidden></p>
 <p id="telacheia" hidden>Tela cheia no iPhone: toque em Compartilhar e em Adicionar à Tela de Início.</p>
 </div>
@@ -155,13 +159,23 @@ dt{font-weight:700}dd{margin:0}
 
 <button id="baj" aria-expanded="false" aria-controls="ajustes" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 5h18v2.6H3zM3 10.7h18v2.6H3zM3 16.4h18V19H3z"/></svg></button>
 <aside id="ajustes" aria-label="Menu" hidden>
-<div id="acoes"><button id="bcont">Continuar</button><button id="bres">Recomeçar</button><button id="bini" hidden>Início</button><button id="bcam">Câmera</button><button id="bsom">Som</button><button id="btveic">Trocar veículo</button></div>
+<div id="acoes"><button id="bcont">Continuar</button><button id="bres">Recomeçar</button><button id="bini" hidden>Início</button><button id="bcam">Câmera</button><button id="bsom">Som</button><button id="btveic">Trocar veículo</button><button id="btela">Tela cheia</button></div>
+<p id="dtela" role="status" hidden></p>
 <details open><summary>Gráficos</summary>
 <div id="graf" class="bts"><button data-q="auto">Automática</button><button data-q="2">Alta</button><button data-q="1">Média</button><button data-q="0">Baixa</button></div>
 <p id="notag"></p>
 <div class="bts"><button id="bborra"></button><button id="bfps"></button></div>
 </details>
-<details class="so-toque"><summary>Toque</summary><div class="bts"><button id="bauto"></button></div></details>
+<details><summary>Câmera</summary>
+<div id="cams" class="bts"><button>Alta</button><button>Próxima</button><button>Fixa</button><button>Personalizada</button></div>
+<label for="camd">Distância<output id="ocd"></output><input type="range" id="camd" min="5" max="40" step="1"></label>
+<label for="cama">Altura<output id="oca"></output><input type="range" id="cama" min="2" max="40" step="1"><small>Os dois ajustes valem para a câmera personalizada.</small></label>
+</details>
+<details class="so-toque"><summary>Direção no celular</summary>
+<div class="bts" id="dirs"><button id="bsetas">Virar com botões</button><button id="bincl">Virar inclinando</button><button id="binv" hidden></button><button id="bauto"></button></div>
+<p id="dincl" role="status" hidden></p>
+<label for="sincl" id="lincl" hidden>Inclinação para virar tudo<output id="oincl"></output><input type="range" id="sincl" min="10" max="45" step="1"><small>Menos graus deixa a direção mais sensível.</small></label>
+</details>
 <details><summary>Som</summary>
 <div class="bts"><button id="bmc">Carro: ligado</button><button id="bma">Ambiente: ligado</button></div>
 <label for="vmotor">Volume do motor<output id="ovm"></output><input type="range" id="vmotor" min="0" max="1.4" step="0.05"></label>
@@ -171,28 +185,27 @@ dt{font-weight:700}dd{margin:0}
 <div id="pre"><button data-p="facil">Fácil</button><button data-p="equilibrado">Médio</button><button data-p="livre">Livre</button></div>
 <div id="sl"></div>
 <label for="lbat">Impacto que encerra<output id="obat"></output><input type="range" id="lbat" min="6" max="40" step="1"><small>Vale para qualquer lado do carro. Mais baixo é mais difícil; acima de 16 não conta para o recorde.</small></label>
-<div class="bts" style="margin-top:10px"><button id="blivre"></button></div>
 </details>
 <details><summary>Controle</summary>
-<p id="ectl" role="status"></p>
+<p id="ectl" role="status"></p><p id="ecru"></p>
 <div class="bts"><button id="bmap">Configurar botões</button><button id="bpad">Botões padrão</button><button id="bvib">Vibração: ligada</button></div>
 </details>
 </aside>
 <div id="assist" role="dialog" aria-label="Configurar controle" hidden><span id="conta"></span><p>No controle, acione<b id="passo"></b></p><button id="canc">Cancelar</button></div>
 <div id="carga" hidden></div>
 
-<script src="ranking.js"></script>
-<script src="fisica.js"></script>
-<script src="ambiente.js"></script>
-<script src="mapas.js"></script>
-<script src="visual.js"></script>
-<script src="infinito.js"></script>
-<script src="motor.js"></script>
-<script src="controle.js"></script>
+<script src="ranking.js?v=3"></script>
+<script src="fisica.js?v=3"></script>
+<script src="ambiente.js?v=3"></script>
+<script src="mapas.js?v=3"></script>
+<script src="visual.js?v=3"></script>
+<script src="infinito.js?v=3"></script>
+<script src="motor.js?v=3"></script>
+<script src="controle.js?v=3"></script>
 <script src="car.js"></script>
 <script src="lib/three.js"></script>
 <script src="compacto.js"></script>
-<script src="veiculos.js"></script>
+<script src="veiculos.js?v=3"></script>
 <script type="module">
 const T = window.THREE; // versão local da biblioteca Three.js 0.187.0
 const $ = i => document.getElementById(i), { Carro, Pista, PRESETS, TRACADO, piloto, clamp } = Drift;
@@ -271,6 +284,7 @@ function* plantaE(pt, i0, n, G, t, jan, filtro) { const o = new T.Object3D(), to
     for (let k = 0; k < e.dens; k++) { const p = pt.em(i0 + (Math.random() * n | 0)), lim = p.lim ?? LIM, l = (Math.random() < .5 ? 1 : -1) * ((lim > 20 ? 9 : lim) + e.min + (p.y ? Math.min(p.y, PILAR) * 1.5 : 0) + (p.tunel ? 10 : 0) + Math.random() ** 1.4 * (e.perto ? 20 : 46)), x = p.x + p.ex * l, z = p.z + p.ez * l; if (filtro && (V.bioEm(x, z) > .2 + Math.random() * .6) !== (filtro === 'B')) continue; const d2 = ((lim > 20 ? 9 : lim) + e.min - .4 + (p.y ? Math.min(p.y, PILAR) * 1.5 : 0)) ** 2; let ok = true;
       for (let j = a0; j < a1; j += 2) { const a = pt.em(j); if ((a.x - x) ** 2 + (a.z - z) ** 2 < (a.tunel ? 480 : d2)) { ok = false; break; } } if (ok && !todos) { const f = pt.outro; if (f) for (let j = Math.max(f.base, i0 - jan); j < Math.min(f.fim, i0 + n + jan); j += 2) { const a = f.em(j); if ((a.x - x) ** 2 + (a.z - z) ** 2 < d2) { ok = false; break; } }
         for (const q of pt.canions) if (q.x != null) { const dx = x - q.x, dz = z - q.z, a = -dx * Math.sin(q.h) - dz * Math.cos(q.h), v = -dx * Math.cos(q.h) + dz * Math.sin(q.h); if (a > -6 && a < q.g + 6 && Math.abs(v) < 42) ok = false; }
+        for (const M of pt.moinhos) if (M.cx != null && Math.hypot(x - M.cx, z - M.cz) < M.raio + 6 + e.min) ok = false;
         for (const L of pt.loops) if (L.x != null && Math.hypot(x - (L.x + L.sx) / 2, z - (L.z + L.sz) / 2) < (e.perto ? 17 : 30)) ok = false; }
       if (!ok) continue;
       const s = e.esc(), u = Math.random(); o.position.set(x, s * e.y, z); o.rotation.set(e.livre ? u * 3 : (u - .5) * .12, u * 37, e.livre ? u * 5 : (.5 - u) * .1); o.scale.set(s, e.livre ? s * .8 : s, s); o.updateMatrix(); L.push([o.matrix.clone(), e.cor(u).clone()]); }
@@ -367,7 +381,7 @@ function fumaca(dt) { const f = Math.exp(-dt * 1.8); let n = 0;
   envia(fG, n); }
 
 // ================= Pista infinita: malhas por trecho =================
-const { PistaInfinita, Poeira, FORTE } = Infinito, gInf = new T.Group(), TR = 20, trechos = new Map(); gInf.visible = false; cena.add(gInf);
+const { PistaInfinita, Poeira, FORTE } = Infinito, gInf = new T.Group(), TR = 20, INI = 24, trechos = new Map(); gInf.visible = false; cena.add(gInf);
 const chao = new T.Mesh(new T.PlaneGeometry(900, 900).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: MP.areia, color: tema.terra[2], roughness: 1, envMapIntensity: .3 })); chao.position.y = -.06; chao.receiveShadow = true; gInf.add(chao);
 // Buracos dos desfiladeiros: o terreno é recortado no shader com o mesmo contorno usado nas paredes
 const FOS = { value: Array.from({ length: 3 }, () => new T.Vector4(0, 0, 0, 0)) }, suave = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
@@ -377,12 +391,12 @@ chao.material.onBeforeCompile = m => { m.uniforms.FOS = FOS; m.vertexShader = m.
 let chaoFuro = chao.material, chaoLiso = new T.MeshStandardMaterial({ color: tema.terra[2], roughness: 1 }); chao.renderOrder = 10; // o recorte impede o aparelho de descartar pontos escondidos: só entra se houver desfiladeiro à vista
 let PT = null; // caminho que está sendo desenhado
 function fita(i0, i1, a, b, y, mat, rep, quem) { const P = [], U = [], N = [], I = [], v0 = (i0 * 2 / rep) % 1;
-  for (let i = i0; i <= i1; i++) { const p = PT.em(i), k = (i - i0) * 2; for (const [o, u] of [[a(p), 0], [b(p), 1]]) { P.push(p.x + p.ex * o, y + p.y, p.z + p.ez * o); N.push(0, 1, 0); U.push(u, v0 + (i - i0) * 2 / rep); } if (i < i1 && (!quem || quem(p, i))) I.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
+  for (let i = i0; i <= i1; i++) { const p = PT.em(i), k = (i - i0) * 2; const bk = p.bk || 0, gx = p.sl * p.tx + bk * p.ex, gz = p.sl * p.tz + bk * p.ez, gn = 1 / Math.hypot(gx, 1, gz); for (const [o, u] of [[a(p), 0], [b(p), 1]]) { P.push(p.x + p.ex * o, y + p.y + bk * o, p.z + p.ez * o); N.push(-gx * gn, gn, -gz * gn); U.push(u, v0 + (i - i0) * 2 / rep); } if (i < i1 && (!quem || quem(p, i))) I.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
   if (!I.length) return null; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setIndex(I); const m = new T.Mesh(g, mat); m.receiveShadow = true; m.userData.solta = true; return m; }
 const texRampa = tela(256, (g, n) => { g.fillStyle = '#e9dfcd'; g.fillRect(0, 0, n, n); grao(g, n, 900, ['#fff', '#a8937a'], .4, 5); g.fillStyle = '#cf2a1d'; for (let y = -1; y < 4; y++) { const t = n * (y * .3 + .06); g.beginPath(); g.moveTo(n * .06, t + n * .22); g.lineTo(n / 2, t); g.lineTo(n * .94, t + n * .22); g.lineTo(n * .94, t + n * .36); g.lineTo(n / 2, t + n * .14); g.lineTo(n * .06, t + n * .36); g.fill(); } g.fillStyle = '#2a211c'; g.fillRect(0, n * .96, n * .05, n * .04); });
 const OB = { mRampa: new T.MeshStandardMaterial({ map: texRampa, roughness: .7, side: T.DoubleSide }), cone: new T.LatheGeometry([[.3, 0], [.3, .05], [.17, .06], [.13, .25], [.125, .26], [.09, .45], [.03, .72], [0, .73]].map(v => new T.Vector2(...v)), 14), mCone: new T.MeshStandardMaterial({ color: 0xff5a14, roughness: .6, emissive: 0x541400 }), anel: new T.CylinderGeometry(.1, .135, .14, 14), mAnel: new T.MeshStandardMaterial({ color: 0xfff4e4, roughness: .5, emissive: 0x3a352c }),
   bar: new T.BoxGeometry(1, .95, .7), mV: new T.MeshStandardMaterial({ color: 0xd0261c, roughness: .55, emissive: 0x2c0402 }), mB: new T.MeshStandardMaterial({ color: 0xf4eadb, roughness: .55, emissive: 0x2a2620 }), luz: new T.SphereGeometry(.13, 10, 8), mLuz: new T.MeshStandardMaterial({ color: 0xffb020, emissive: 0xffa010, emissiveIntensity: 5 }),
-  aro: new T.TorusGeometry(3.2, .17, 10, 44), aroF: new T.TorusGeometry(3.2, .1, 8, 44).scale(.955, .955, 1), mFarol: new T.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff0cc, emissiveIntensity: 5 }), mRe: new T.MeshStandardMaterial({ color: 0x5a0000, emissive: 0xff1408, emissiveIntensity: 3 }), mFogo: new T.MeshStandardMaterial({ color: 0xff7a1c, emissive: 0xff5a0a, emissiveIntensity: 6 }),
+  aro: new T.TorusGeometry(5.4, .28, 12, 64), aroF: new T.TorusGeometry(5.4, .18, 8, 64).scale(.955, .955, 1), mFarol: new T.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff0cc, emissiveIntensity: 5 }), mRe: new T.MeshStandardMaterial({ color: 0x5a0000, emissive: 0xff1408, emissiveIntensity: 3 }), mFogo: new T.MeshStandardMaterial({ color: 0xff7a1c, emissive: 0xff5a0a, emissiveIntensity: 6 }),
   oleo: new T.CircleGeometry(1, 40).rotateX(-Math.PI / 2), mOleo: new T.MeshStandardMaterial({ color: 0x07070b, roughness: .05, metalness: .6, transparent: true, opacity: .9, envMapIntensity: 2.2, polygonOffset: true, polygonOffsetFactor: -3 }),
   casco: (() => { const f = new T.Shape(); [[-2.1, .3], [-2.15, .82], [-1.5, .95], [-.85, 1.4], [.65, 1.42], [1.25, .98], [2.05, .86], [2.12, .3]].forEach((p, i) => f[i ? 'lineTo' : 'moveTo'](...p)); return new T.ExtrudeGeometry(f, { depth: 1.5, bevelEnabled: true, bevelSize: .1, bevelThickness: .12, bevelSegments: 2 }).translate(0, 0, -.75).rotateY(Math.PI / 2); })(),
   vidro: new T.BoxGeometry(1.79, .34, 1.7).translate(0, 1.16, .1), roda: new T.CylinderGeometry(.34, .34, .24, 18).rotateZ(Math.PI / 2), mVid: new T.MeshStandardMaterial({ color: 0x10151b, roughness: .1, metalness: .5 }), mRod: new T.MeshStandardMaterial({ color: 0x141416, roughness: .9 }),
@@ -393,7 +407,7 @@ function desenhaObst(o, G) {
   if (o.tipo === 'barreira') { const h = PT.em(o.i).h; o.circ.forEach((q, i) => { const m = malha(OB.bar, i % 2 ? OB.mB : OB.mV, q.x, .48, q.z); m.rotation.y = h; G.add(m); }); const q = o.circ[o.circ.length - 1]; G.add(malha(OB.luz, OB.mLuz, q.x, 1.06, q.z)); }
   if (o.tipo === 'oleo') { const m = new T.Mesh(OB.oleo, OB.mOleo); m.scale.set(o.rl, 1, o.ra); m.rotation.y = o.giro; m.position.set(o.x, .02, o.z); m.receiveShadow = true; G.add(m); }
   if (o.tipo === 'arco') { const g = new T.Group(); g.position.set(o.x, 0, o.z); g.rotation.y = o.h; const a = malha(OB.aro, mAco, 0, o.cy, 0), b = malha(OB.aroF, OB.mFogo, 0, o.cy, 0); b.castShadow = false; g.add(a, b);
-    for (const l of [-1, 1]) { const m = malha(gCubo, mAco, l * (o.raio + .75), (o.cy + .6) / 2, 0), n = malha(gCubo, mAco, l * (o.raio + .4), o.cy, 0); m.scale.set(.26, o.cy + .6, .26); n.scale.set(.8, .2, .2); g.add(m, n, malha(OB.luz, OB.mLuz, l * (o.raio + .75), o.cy + .75, 0)); } G.add(g); }
+    for (const l of [-1, 1]) { const m = malha(gCubo, mAco, l * (o.raio + .75), (o.cy + .6) / 2, 0), n = malha(gCubo, mAco, l * (o.raio + .4), o.cy, 0); m.scale.set(.38, o.cy + .6, .38); n.scale.set(.9, .28, .28); g.add(m, n, malha(OB.luz, OB.mLuz, l * (o.raio + .75), o.cy + .75, 0)); } G.add(g); }
   if (o.tipo === 'tambores') for (const q of o.circ) G.add(malha(tamb, mTa, q.x, .55, q.z), malha(faixaT, mTb, q.x, .72, q.z), malha(OB.luz, OB.mLuz, q.x, 1.2, q.z));
   if (o.tipo === 'rampa') { const w = o.larg, L = o.comp, A = o.alt, g = new T.BufferGeometry(), q = [], uv = [], f = (a, b, c, d, u) => { q.push(...a, ...b, ...c, ...a, ...c, ...d); const k = u || [[.02, .02], [.03, .02], [.03, .03], [.02, .03]]; for (const i of [0, 1, 2, 0, 2, 3]) uv.push(...k[i]); };
     const a = [-w, .01, 0], b = [w, .01, 0], c1 = [w, A, -L], d = [-w, A, -L], e = [w, 0, -L], h = [-w, 0, -L]; f(a, b, c1, d, [[0, 0], [1, 0], [1, 1], [0, 1]]); f(b, e, c1, b); f(h, a, d, h); f(e, h, d, c1);
@@ -405,10 +419,12 @@ function desenhaObst(o, G) {
 const tamb = new T.CylinderGeometry(.42, .42, 1.1, 16), mTa = new T.MeshStandardMaterial({ color: 0xf2b21c, roughness: .5, emissive: 0x3a2600 }), mTb = new T.MeshStandardMaterial({ color: 0x17130f, roughness: .6 }), faixaT = new T.CylinderGeometry(.435, .435, .26, 16);
 const texPl = {}, texPlaca = (tipo, kmh) => texPl[tipo + kmh] ??= tela(256, (g, n) => { g.fillStyle = '#c8261c'; g.fillRect(0, 0, n, n); g.fillStyle = '#f7eedd'; g.fillRect(14, 14, n - 28, n - 28); g.strokeStyle = g.fillStyle = '#1d1512'; g.lineWidth = 15; g.lineJoin = g.lineCap = 'round'; g.beginPath();
   if (tipo === 'garfo') { g.moveTo(128, 214); g.lineTo(128, 150); g.lineTo(68, 76); g.moveTo(128, 150); g.lineTo(188, 76); g.moveTo(62, 116); g.lineTo(64, 70); g.lineTo(108, 66); g.moveTo(194, 116); g.lineTo(192, 70); g.lineTo(148, 66); g.stroke(); return; }
+  if (tipo === 'moinho') { for (let a = 0; a < 12.6; a += .2) { const r = 14 + a * 4.6; g.lineTo(128 + Math.cos(a) * r, 92 + Math.sin(a) * r * .86); } g.stroke(); g.font = '900 72px "Saira Semi Condensed","Arial Narrow",sans-serif'; g.textAlign = 'center'; g.fillText('720°', 136, 232); return; }
   if (tipo === 'salto') { g.moveTo(44, 92); g.lineTo(100, 92); g.lineTo(100, 58); g.lineTo(44, 92); g.fill(); g.beginPath(); g.moveTo(116, 48); g.quadraticCurveTo(150, 22, 186, 66); g.stroke(); g.fillRect(172, 84, 44, 14); } else { g.arc(128, 66, 32, 0, 7); g.moveTo(52, 98); g.lineTo(204, 98); g.stroke(); }
   g.font = '900 104px "Saira Semi Condensed","Arial Narrow",sans-serif'; g.textAlign = 'center'; g.fillText(kmh, 128, 196); g.font = '700 32px "Saira Semi Condensed",sans-serif'; g.fillText('km/h', 128, 230); });
 const texChao = {}, texPiso = (tipo, kmh) => texChao[tipo + kmh] ??= tela(256, (g, n) => { g.clearRect(0, 0, n, n); g.fillStyle = g.strokeStyle = '#fff3dc';
   if (tipo === 'garfo') { g.lineWidth = 26; g.lineJoin = 'round'; g.beginPath(); g.moveTo(128, 250); g.lineTo(128, 150); g.lineTo(50, 50); g.moveTo(128, 150); g.lineTo(206, 50); g.moveTo(44, 110); g.lineTo(44, 40); g.lineTo(108, 40); g.moveTo(212, 110); g.lineTo(212, 40); g.lineTo(148, 40); g.stroke(); return; }
+  if (tipo === 'moinho') { g.lineWidth = 20; g.lineCap = 'round'; g.beginPath(); for (let a = 0; a < 12.6; a += .2) { const r = 10 + a * 7.6; g.lineTo(128 + Math.cos(a) * r, 128 + Math.sin(a) * r); } g.stroke(); return; }
   g.font = '900 190px "Saira Semi Condensed","Arial Narrow",sans-serif'; g.textAlign = 'center'; g.fillText(kmh, 128, 176); g.font = '700 58px "Saira Semi Condensed",sans-serif'; g.fillText('km/h', 128, 240); });
 const gPla = new T.PlaneGeometry(3, 3), gDec = new T.PlaneGeometry(5, 7).rotateX(-Math.PI / 2), mPl = {}, mDe = {};
 function desenhaPlaca(p, G0) { const e = PT.em(p.i), G = new T.Group(); G.position.y = e.y; G0.add(G); const k = p.tipo + (p.kmh || ''), tx = texPlaca(p.tipo, p.kmh || ''), m = mPl[k] ??= new T.MeshStandardMaterial({ map: tx, roughness: .6, side: T.DoubleSide, emissive: 0xffffff, emissiveMap: tx, emissiveIntensity: .18 });
@@ -434,6 +450,19 @@ function desenhaLoop(L, G) { const N = 72, w = L.meia + .35, o = new T.Group(), 
   const H1 = L.raio * 2 + 1.1, xa = L.lado * (L.meia + 1.9), xb = -L.lado * (L.desvio + L.meia + 1.9), barra = (x, y, zz, a, b, cc) => { const m = malha(gCubo, mAco, x, y, zz); m.scale.set(a, b, cc); o.add(m); };
   for (const zz of [-1.1, 1.1]) { barra(xa, H1 / 2, zz, .35, H1, .35); barra(xb, H1 / 2, zz, .35, H1, .35); barra((xa + xb) / 2, H1, zz, Math.abs(xb - xa) + .35, .4, .35); } for (let k = 0; k < 6; k++) { const y = H1 * (k + .5) / 6; barra(xa, y, 0, .2, .2, 2.2); barra(xb, y, 0, .2, .2, 2.2); }
   o.position.set(L.x, 0, L.z); o.rotation.y = L.h; G.add(o); }
+// Rodamoinho: funil de poeira girando no miolo da espiral
+const mFunil = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: { ru: V.G.ruT, t: V.G.tempo, po: fM.uniforms.po, l: fM.uniforms.l, Lc: fM.uniforms.Lc, nv: { value: new T.Vector2(70, 260) } },
+  vertexShader: 'varying vec2 u;varying vec3 n,w;varying float d;uniform float t;void main(){u=uv;vec3 p=position;p.xz+=vec2(sin(t*1.1+uv.y*4.),cos(t*.9+uv.y*3.3))*uv.y*.8;vec4 q=modelViewMatrix*vec4(p,1.);n=normalMatrix*normal;w=-q.xyz;d=-q.z;gl_Position=projectionMatrix*q;}',
+  fragmentShader: 'uniform sampler2D ru;uniform float t,l;uniform vec3 po,Lc;uniform vec2 nv;varying vec2 u;varying vec3 n,w;varying float d;void main(){float a=texture2D(ru,vec2(u.x*2.+t*.32+u.y*.8,u.y*.5-t*.22)).r,b=texture2D(ru,vec2(u.x*5.+t*.62+u.y*1.7,u.y*1.3-t*.5)).r;float k=smoothstep(.36,.78,a*.62+b*.5),e=abs(dot(normalize(n),normalize(w)));float o=k*smoothstep(.02,.6,e)*smoothstep(0.,.05,u.y)*smoothstep(1.,.6,u.y)*.85*(1.-smoothstep(nv.x,nv.y,d));vec3 c=po*(l*.7+Lc*.55)*(.75+.5*b);gl_FragColor=vec4(c,o);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
+const gFunil = new T.LatheGeometry(Array.from({ length: 15 }, (_, i) => { const y = i / 14; return new T.Vector2(2 + 6 * y ** 1.2 + 5 * Math.max(0, y - .66) ** 1.3 + 1.4 * Math.max(0, 1 - y * 9), y * 31); }), 40);
+function desenhaMoinho(M, G) { for (const [e, r] of [[1, 0], [.6, 2]]) { const m = new T.Mesh(gFunil, mFunil); m.position.set(M.cx, -.1, M.cz); m.scale.set(e, 1, e); m.rotation.y = r; m.renderOrder = 3; m.userData.vivo = true; G.add(m); } }
+let moK = 0, sMo = 0; // moK: 0 a 1 conforme o carro está na espiral
+function passoMoinho(dt) { const i = c.i; let q = 0; mFunil.uniforms.nv.value.set(...V.Q.nevoa);
+  for (const M of pista.moinhos) { if (i > M.a - 6 && i < M.b + 6) q = 1; if (M.cx == null || i < M.a - 70 || i > M.b + 20) continue;
+    sMo += dt * 26; while (sMo > 1) { sMo--; const a = Math.random() * 6.28, r = 3 + Math.random() * 4, p = solta(M.cx + Math.cos(a) * r, M.cz + Math.sin(a) * r, -Math.sin(a) * 9 * M.lado, Math.cos(a) * 9 * M.lado, .3, 1); p.y = Math.random() * 14; p.vy = 5 + Math.random() * 4; p.d = 1.4 + Math.random(); p.e = 1.1; }
+    if (!jogando || J.fim) continue; if (i >= M.a && !M.dentro) { M.dentro = true; avisa('Rodamoinho! Duas voltas até o topo', 2); } if (!M.meio && i > (M.a + M.b) / 2 - 8) { M.meio = true; avisa('Mais uma volta!', 1.4); }
+    if (!M.feito && i >= M.b - 2) { M.feito = true; renova(); J.total += 5000; J.moinhos++; somaMult(3); avisa(`Rodamoinho completo! +5.000  ×${J.mult}`, 2.2); if (vibrar && pc) ctl.vibra(.6, .8, 300); } }
+  moK += (q - moK) * (1 - Math.exp(-dt * 2.2)); }
 // Terra dos aterros, concreto dos viadutos e tábuas das pontes
 MP.talude = new T.MeshStandardMaterial({ map: MP.areia, color: tema.terra[2], roughness: 1, envMapIntensity: .3, side: T.DoubleSide });
 MP.conc = new T.MeshStandardMaterial({ map: tela(256, (g, n) => { g.fillStyle = '#c3bbad'; g.fillRect(0, 0, n, n); grao(g, n, 2600, ['#e5ddd0', '#8f877a', '#a79f92'], .4, 7); g.fillStyle = '#0003'; for (let y = 0; y < n; y += 64) g.fillRect(0, y, n, 3); }), roughness: .9, side: T.DoubleSide });
@@ -444,7 +473,7 @@ V.reveste(MP.conc, 'concreto', 1, 1, .8); V.reveste(MP.tabua, 'madeira', 2, 1, .
 const CHAO = new Set([MP.asf, MP.brita, MP.zebra, MP.talude, chao.material]), PELE = { deserto: ['terra', 'brita'], selva: ['mato', 'brita'], gelo: ['neve', 'neve'] };
 const PILAR = 3.2; // acima disto a pista sai do aterro e vai para pilares
 function pele(L, mat, uv) { if (!L.length) return null; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(L.flat(), 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); const m = new T.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.userData.solta = true; return m; }
-function elevado(i0, i1, br, G) { const te = [], tu = [], co = [], cu = [], ma = [], mu = [], quad = (P, U, a, b, c, d, w, t) => { P.push(a, b, c, b, d, c); for (const q of [a, b, c, b, d, c]) w ? U.push(q[0] / 900, q[2] / 900) : U.push(q === a || q === c ? 0 : 1, (q === a || q === b ? t : t + 1) * .5); }, pt = (p, l, y) => [p.x + p.ex * l, y, p.z + p.ez * l], ma4 = new T.Object3D();
+function elevado(i0, i1, br, G) { const te = [], tu = [], co = [], cu = [], ma = [], mu = [], quad = (P, U, a, b, c, d, w, t) => { P.push(a, b, c, b, d, c); for (const q of [a, b, c, b, d, c]) w ? U.push(q[0] / 900, q[2] / 900) : U.push(q === a || q === c ? 0 : 1, (q === a || q === b ? t : t + 1) * .5); }, pt = (p, l, y) => [p.x + p.ex * l, y, p.z + p.ez * l], yl = (p, l) => p.y + (p.bk || 0) * l, livre = p => !br.moinhos.some(M => { for (let j = M.a; j < M.b - 12; j += 2) { const o = PT.em(j); if (o.y < p.y - 3 && (o.x - p.x) ** 2 + (o.z - p.z) ** 2 < 125) return true; } return false; });
   for (let i = i0; i < i1; i++) { const p = PT.em(i), q = PT.em(i + 1), W = p.lim + .75, V = q.lim + .75;
     if (p.ponte) { // tabuleiro de madeira com vigas, guias e pilares até o fundo
       const w = p.meia + .35, v = q.meia + .35, y = p.y, z = q.y; quad(ma, mu, pt(p, -w, y), pt(p, w, y), pt(q, -v, z), pt(q, v, z), 0, i); for (const l of [-1, 1]) quad(ma, mu, pt(p, l * w, y), pt(p, l * w, y - .55), pt(q, l * v, z), pt(q, l * v, z - .55), 0, i); quad(ma, mu, pt(p, w, y - .55), pt(p, -w, y - .55), pt(q, v, z - .55), pt(q, -v, z - .55), 0, i);
@@ -453,11 +482,11 @@ function elevado(i0, i1, br, G) { const te = [], tu = [], co = [], cu = [], ma =
       continue; }
     if (p.y < .02 && q.y < .02) continue;
     const alto = p.y > PILAR && q.y > PILAR;
-    if (!alto) for (const l of [-1, 1]) quad(te, tu, pt(p, l * W, p.y - .02), pt(p, l * (W + p.y * 1.5), -.1), pt(q, l * V, q.y - .02), pt(q, l * (V + q.y * 1.5), -.1), 1, 0);
-    else { const e = 1.15; for (const l of [-1, 1]) quad(co, cu, pt(p, l * W, p.y + .02), pt(p, l * (W - .1), p.y - e), pt(q, l * V, q.y + .02), pt(q, l * (V - .1), q.y - e), 0, i); quad(co, cu, pt(p, W - .1, p.y - e), pt(p, -W + .1, p.y - e), pt(q, V - .1, q.y - e), pt(q, -V + .1, q.y - e), 0, i);
+    if (!alto) for (const l of [-1, 1]) quad(te, tu, pt(p, l * W, yl(p, l * W) - .02), pt(p, l * (W + yl(p, l * W) * 1.5), -.1), pt(q, l * V, yl(q, l * V) - .02), pt(q, l * (V + yl(q, l * V) * 1.5), -.1), 1, 0);
+    else { const e = 1.15; for (const l of [-1, 1]) quad(co, cu, pt(p, l * W, yl(p, l * W) + .02), pt(p, l * (W - .1), yl(p, l * W) - e), pt(q, l * V, yl(q, l * V) + .02), pt(q, l * (V - .1), yl(q, l * V) - e), 0, i); quad(co, cu, pt(p, W - .1, yl(p, W) - e), pt(p, -W + .1, yl(p, -W) - e), pt(q, V - .1, yl(q, V) - e), pt(q, -V + .1, yl(q, -V) - e), 0, i);
       const o = PT.em(i - 1), dentro = b => br.canions.some(c => { if (c.x == null || !c.sob) return false; const dx = b.x - c.x, dz = b.z - c.z, a = -dx * Math.sin(c.h) - dz * Math.cos(c.h), v = -dx * Math.cos(c.h) + dz * Math.sin(c.h); return Math.abs(a - c.g / 2) < contorno(c.g, v) + 1.5; });
-      if (o.y <= PILAR || PT.em(i + 2).y <= PILAR) { const b = o.y <= PILAR ? p : q; quad(co, cu, pt(b, W, b.y - .1), pt(b, -W, b.y - .1), pt(b, W, -.2), pt(b, -W, -.2), 0, 0); for (const l of [-1, 1]) quad(te, tu, pt(b, l * W, b.y - .02), pt(b, l * (W + b.y * 1.5), -.1), pt(b, l * W, -.1), pt(b, l * W, -.1), 1, 0); }
-      if (i % 9 === 0) { const f = dentro(p) ? -21 : -.2, h = p.y - e - f, m = malha(gCubo, MP.conc, p.x, f + h / 2, p.z), t = malha(gCubo, MP.conc, p.x, p.y - e - .45, p.z); m.scale.set(2.4, h, 1.5); t.scale.set(W * 1.75, .95, 1.9); m.rotation.y = t.rotation.y = p.h; G.add(m, t); } } }
+      if (o.y <= PILAR || PT.em(i + 2).y <= PILAR) { const b = o.y <= PILAR ? p : q; quad(co, cu, pt(b, W, yl(b, W) - .1), pt(b, -W, yl(b, -W) - .1), pt(b, W, -.2), pt(b, -W, -.2), 0, 0); for (const l of [-1, 1]) quad(te, tu, pt(b, l * W, yl(b, l * W) - .02), pt(b, l * (W + yl(b, l * W) * 1.5), -.1), pt(b, l * W, -.1), pt(b, l * W, -.1), 1, 0); }
+      if (i % 9 === 0 && (!br.moinhos.length || livre(p))) { const f = dentro(p) ? -21 : -.2, h = p.y - e - f, m = malha(gCubo, MP.conc, p.x, f + h / 2, p.z), t = malha(gCubo, MP.conc, p.x, p.y - e - .45, p.z); m.scale.set(2.4, h, 1.5); t.scale.set(W * 1.75, .95, 1.9); m.rotation.y = t.rotation.y = p.h; t.rotation.z = Math.atan(-(p.bk || 0)); G.add(m, t); } } }
   for (const m of [pele(te, MP.talude, tu), pele(co, MP.conc, cu), pele(ma, MP.tabua, mu)]) if (m) G.add(m); }
 // Túnel: abóbada de concreto com lâmpadas, coberta por um morro da cor do terreno
 const TUNEL = [[1, 0], [1, 2.7], [.93, 4.5], [.74, 6], [.42, 7.1], [0, 7.5]], MORRO = [[10, -.1], [7.6, 3.4], [4.6, 6.6], [1.8, 8.7], [-2.5, 9.9], [-99, 10.3]];
@@ -472,20 +501,22 @@ function desenhaTunel(i0, i1, G) { const te = [], tu = [], co = [], cu = [], N =
   for (const m of [pele(te, MP.talude, tu), pele(co, MP.conc, cu)]) if (m) G.add(m); }
 // Montar um trecho leva vários milissegundos: em corrida, é feito em etapas, uma por quadro
 let obra = null; const fazTrecho = (...a) => { for (const _ of trechoE(...a)); };
-function* trechoE(k, br = pista, mapaT = trechos) { PT = br; const gi = (br.garfo || br.outro?.garfo)?.i ?? -99, solo = p => !p.buraco && !p.quebra, cruzaL = (i, lado) => br.loops.some(L => i > L.i && i < L.i + 6 && lado === -L.lado || i >= L.i - 6 && i < L.i && lado === L.lado), i0 = k * TR, i1 = i0 + TR, G = new T.Group(), o = new T.Object3D(), bl = [], ps = [], rp = []; o.rotation.order = 'YXZ'; const add = m => m && G.add(m);
+function* trechoE(k, br = pista, mapaT = trechos) { PT = br; const gi = (br.garfo || br.outro?.garfo)?.i ?? -99, solo = p => !p.buraco && !p.quebra, cruzaL = (i, lado) => br.loops.some(L => i > L.i && i < L.i + 6 && lado === -L.lado || i >= L.i - 6 && i < L.i && lado === L.lado), i0 = k * TR, i1 = i0 + TR, G = new T.Group(), o = new T.Object3D(), bl = [], ps = [], rp = [], lz = []; o.rotation.order = 'YXZ'; const add = m => m && G.add(m);
   add(fita(i0, i1, p => -p.meia, p => p.meia, br.ramo ? .006 : 0, MP.asf, 13, p => solo(p) && !p.ponte)); add(fita(i0, i1, p => p.meia - .3, p => p.lim + .8, -.02, MP.brita, 4.5, (p, i) => solo(p) && !p.ponte && !cruzaL(i, 1))); add(fita(i0, i1, p => -p.lim - .8, p => -p.meia + .3, -.02, MP.brita, 4.5, (p, i) => solo(p) && !p.ponte && !cruzaL(i, -1)));
   add(fita(i0, i1, p => p.meia - .15, p => p.meia + .85, .02, MP.zebra, 3, (p, i) => p.c > 1 / 62 && (i < gi || i > gi + 24))); add(fita(i0, i1, p => -p.meia - .85, p => -p.meia + .15, .02, MP.zebra, 3, (p, i) => p.c < -1 / 62 && (i < gi || i > gi + 24)));
   for (const lado of [1, -1]) for (let i = i0; i < i1; i++) { const p = PT.em(i), q = PT.em(i + 1), a = (p.lim + .25) * lado, b = (q.lim + .25) * lado, x = p.x + p.ex * a, z = p.z + p.ez * a, x2 = q.x + q.ex * b, z2 = q.z + q.ez * b, L = Math.hypot(x2 - x, z2 - z); let c = 0; for (let d = -7; d <= 7; d++) c = Math.max(c, -PT.em(i + d).c * lado);
     if (p.ponte || !solo(p) || cruzaL(i, lado) || br.outro && i >= gi && lado === (br.ramo ? 1 : -1) * br.garfoS() && br.noOutro(x, z, i, .5)) continue;
-    const ym = (p.y + q.y) / 2, alto = p.folga < 2 || p.y > 3.2; o.position.set((x + x2) / 2, .4 + ym, (z + z2) / 2); o.rotation.set(-Math.atan2(q.y - p.y, L), Math.atan2(x2 - x, z2 - z), 0); o.scale.set(1, 1, L);
+    const pa = p.y + (p.bk || 0) * a, qa = q.y + (q.bk || 0) * b, ym = (pa + qa) / 2, alto = p.folga < 2 || p.y > 3.2; if (p.moinho && i % 3 === 0) lz.push([x + p.ex * lado * .1, pa + .98, z + p.ez * lado * .1]); o.position.set((x + x2) / 2, .4 + ym, (z + z2) / 2); o.rotation.set(-Math.atan2(qa - pa, L), Math.atan2(x2 - x, z2 - z), 0); o.scale.set(1, 1, L);
     if (p.viaduto && q.viaduto) { o.position.set((x + x2) / 2 + p.ex * lado * .3, ym + .1, (z + z2) / 2 + p.ez * lado * .3); o.scale.set(.75, .24, L); o.updateMatrix(); bl.push([o.matrix.clone(), i % 2 ? MP.vm : MP.br]); continue; } // só uma guia baixa: dá para cair
-    if (c > 1 / 75 || alto) { for (const f of [-.25, .25]) { o.position.set(x + (x2 - x) * (.5 + f), .4 + p.y + (q.y - p.y) * (.5 + f), z + (z2 - z) * (.5 + f)); o.scale.z = L / 2; o.updateMatrix(); bl.push([o.matrix.clone(), c > 1 / 75 ? i % 2 ? MP.vm : MP.br : i % 6 ? MP.cz : MP.vm]); } }
-    else { for (const y of [.5, .95]) { o.position.y = y + ym; o.updateMatrix(); rp.push([o.matrix.clone()]); } o.position.set(x, .6 + p.y, z); o.rotation.x = 0; o.scale.set(1, 1, 1); o.updateMatrix(); ps.push([o.matrix.clone()]); } }
+    if (c > 1 / 75 || alto) { for (const f of [-.25, .25]) { o.position.set(x + (x2 - x) * (.5 + f), .4 + pa + (qa - pa) * (.5 + f), z + (z2 - z) * (.5 + f)); o.scale.z = L / 2; o.updateMatrix(); bl.push([o.matrix.clone(), c > 1 / 75 ? i % 2 ? MP.vm : MP.br : i % 6 ? MP.cz : MP.vm]); } }
+    else { for (const y of [.5, .95]) { o.position.y = y + ym; o.updateMatrix(); rp.push([o.matrix.clone()]); } o.position.set(x, .6 + pa, z); o.rotation.x = 0; o.scale.set(1, 1, 1); o.updateMatrix(); ps.push([o.matrix.clone()]); } }
   yield; PT = br; elevado(i0, i1, br, G); desenhaTunel(i0, i1, G); yield;
   { const [a, b] = [i0, i1].map(i => kLin(PT.em(i).z)), A = MAPAS[bio.A], B = bio.B && MAPAS[bio.B]; // na faixa de mudança crescem as duas vegetações
     if (!B || Math.min(a, b) < 1.3) for (const _ of plantaE(br, i0, TR, G, A, 70, B && 'A')) yield; if (B && Math.max(a, b) > -.3) for (const _ of plantaE(br, i0, TR, G, B, 70, 'B')) yield; }
   PT = br;
   for (const [g, m, L] of [[MP.gB, MP.bloco, bl], [MP.gP, MP.mad, ps], [MP.gR, MP.mad, rp]]) if (L.length) { const I = new T.InstancedMesh(g, m, L.length); L.forEach((e, i) => { I.setMatrixAt(i, e[0]); if (e[1]) I.setColorAt(i, e[1]); }); I.userData.poste = g === MP.gP; I.castShadow = I.receiveShadow = true; I.computeBoundingSphere(); G.add(I); }
+  if (lz.length) { const I = new T.InstancedMesh(OB.luz, OB.mLuz, lz.length); o.rotation.set(0, 0, 0); o.scale.setScalar(.9); lz.forEach((v, n) => { o.position.set(...v); o.updateMatrix(); I.setMatrixAt(n, o.matrix); }); I.computeBoundingSphere(); G.add(I); }
+  for (const M of br.moinhos) if (M.a >= i0 && M.a < i1) desenhaMoinho(M, G);
   for (const b of PT.obs) if (b.i >= i0 && b.i < i1) { const g = new T.Group(); g.position.y = PT.em(b.i).y; desenhaObst(b, g); G.add(g); }
   for (const q of br.placas) if (q.i >= i0 && q.i < i1) desenhaPlaca(q, G); for (const q of br.canions) if (q.x != null && q.i >= i0 && q.i < i1) desenhaFosso(q, G); for (const L of br.loops) if (L.x != null && L.i >= i0 && L.i < i1) desenhaLoop(L, G);
   yield; PT = br; funde(G); G.traverse(m => { if (m.isMesh && !CHAO.has(m.material) && !m.material.transparent) m.layers.enable(1); }); gInf.add(G); mapaT.set(k, G); }
@@ -508,8 +539,11 @@ const trechosB = new Map(), afunda = []; // segundo caminho da bifurcação e o 
 const troca = new Map(), LONGE = () => { if (!troca.size) for (const m of [MP.brita, MP.zebra, MP.talude, MP.flora, MP.mad, MP.bloco, MP.conc]) troca.set(m, V.longe(m)); return troca; };
 function detalhe(G, d) { const q = V.Q, n = d > q.material ? 2 : d > q.malha ? 1 : 0, some = d > q.malha * 1.5, ch = n + (some ? 8 : 0) + (d < q.malha * 2.4 ? 16 : 0); if (G.userData.n === ch) return; G.userData.n = ch; const L = LONGE();
   G.traverse(m => { if (!m.isMesh) return; const u = m.userData; if (u.leve) m.geometry = n ? u.leve : u.cheia; if (u.miudo) m.visible = !some; if (u.poste) m.visible = d < q.malha * 2.4; const s = u.mat || m.material; if (L.has(s)) { u.mat = s; m.material = n > 1 ? L.get(s) : s; m.receiveShadow = n < 2; } }); }
-function detalha(i) { for (const M of [trechos, trechosB]) for (const [k, G] of M) detalhe(G, Math.max(0, Math.abs(k * TR + TR / 2 - i) - TR / 2) * 2); }
-function avancaPista(i, tudo) { pista.gera(i + 260); const longeAtras = c.loop || camL > .01 || camModo === 2 ? 30 : 14, a = Math.max(0, Math.floor((i - longeAtras) / TR)), b = Math.floor((i + V.Q.vista) / TR), guarda = Math.max(0, Math.floor((i - 30) / TR)); for (const k of [...trechos.keys()]) if (k < a) tiraTrecho(k);
+function detalha(i) { for (const M of [trechos, trechosB]) for (const [k, G] of M) { let d = Math.max(0, Math.abs(k * TR + TR / 2 - i) - TR / 2) * 2; if (d > 30 && pista.moinhos.length && pista.moinhos.some(m => k * TR + TR > m.a && k * TR < m.b)) { const p = pista.em(k * TR + TR / 2); d = Math.min(d, Math.max(0, Math.hypot(p.x - c.x, p.z - c.z) - TR)); } detalhe(G, d); } }
+function avancaPista(i, tudo) { const mo = pista.moinhos.find(m => i + V.Q.vista >= m.a && i < m.b + 45); pista.gera(Math.max(i + 260, mo ? mo.b + 100 : 0)); const longeAtras = c.loop || camL > .01 || camModo > 1 ? 30 : 14; let a = Math.max(0, Math.floor((i - longeAtras) / TR)), b = Math.floor((i + V.Q.vista) / TR), guarda = Math.max(0, Math.floor((i - 30) / TR));
+  // O rodamoinho aparece inteiro desde a chegada e só some depois da saída; a ponte de saída entra em cena quando o carro já passou por baixo dela
+  if (mo) { const ka = Math.floor(mo.a / TR); if (i > mo.a - 40) { a = Math.min(a, ka); guarda = Math.min(guarda, ka); } if (i < mo.mostra) b = mo.b / TR - 1; }
+  let tira = tudo ? 99 : 2; for (const k of [...trechos.keys()]) if (k < a && tira-- > 0) tiraTrecho(k);
   if (tudo) { obra = null; for (let k = a; k <= b; k++) if (!trechos.has(k)) fazTrecho(k); }
   else { if (!obra) { for (let k = a; k <= b && !obra; k++) if (!trechos.has(k)) obra = trechoE(k); if (!obra && pista.outro && pista.garfo) for (let k = pista.garfo.i / TR; k <= Math.floor((i + Math.min(118, V.Q.vista)) / TR) && !obra; k++) if (!trechosB.has(k)) obra = trechoE(k, pista.outro, trechosB); }
     if (obra && obra.next().done) obra = null; }
@@ -608,7 +642,7 @@ const cY = () => c.y + c.alt, pisoY = () => c.caindo?.viaduto ? c.alt + c.caindo
 function faiscas(p, n) { for (let k = 0; k < n; k++) chama(p.x, cY() + .4 + Math.random() * .5, p.z, c.vx * .5 + aleat(6), 1.5 + Math.random() * 4.5, c.vz * .5 + aleat(6), .13 + Math.random() * .12, .25 + Math.random() * .45, true); }
 function destroco(p, n) { for (let k = 0; k < n; k++) { const m = new T.Mesh(gPeca, k % 3 ? M.matte : M.paint); m.scale.set(.1 + Math.random() * .4, .04 + Math.random() * .06, .1 + Math.random() * .3); m.castShadow = true; m.position.set(p.x + aleat(.6), cY() + .5 + Math.random() * .6, p.z + aleat(.6)); gDest.add(m); pecas.push({ m, vx: c.vx * .4 + aleat(6), vy: 3 + Math.random() * 6, vz: c.vz * .4 + aleat(6), a: aleat(12), b: aleat(12), t: 0 }); } }
 // Queda na água: espirro alto e som abafado, sem explosão
-let sArco = 0; function fogoArcos(dt) { for (const o of pista.obs) { if (o.i > c.i + 70) break; if (o.tipo !== 'arco' || o.i < c.i - 9) continue; sArco += dt * 300; while (sArco > 1) { sArco--; const a = Math.random() * 6.2832, ca = Math.cos(a) * o.raio, y = (pista.em(o.i).y || 0) + o.cy + Math.sin(a) * o.raio; chama(o.x - Math.cos(o.h) * ca + aleat(.12), y, o.z + Math.sin(o.h) * ca + aleat(.12), aleat(.5), 1.4 + Math.random() * 2.2, aleat(.5), .7 + Math.random() * 1.1, .32 + Math.random() * .42); } } }
+let sArco = 0; function fogoArcos(dt) { for (const o of pista.obs) { if (o.i > c.i + 70) break; if (o.tipo !== 'arco' || o.i < c.i - 9) continue; sArco += dt * 460; while (sArco > 1) { sArco--; const a = Math.random() * 6.2832, ca = Math.cos(a) * o.raio, y = (pista.em(o.i).y || 0) + o.cy + Math.sin(a) * o.raio; chama(o.x - Math.cos(o.h) * ca + aleat(.12), y, o.z + Math.sin(o.h) * ca + aleat(.12), aleat(.5), 1.4 + Math.random() * 2.2, aleat(.5), .95 + Math.random() * 1.5, .34 + Math.random() * .46); } } }
 function splash() { for (let k = 0; k < 46; k++) { const a = Math.random() * 6.3, v = 1 + Math.random() * 4.5, p = solta(c.x + Math.cos(a) * 1.4, c.z + Math.sin(a) * 1.8, Math.cos(a) * v, Math.sin(a) * v, .55, 0); p.y = c.alt - .7; p.vy = 2 + Math.random() * 6; p.d = .8 + Math.random() * .9; } tremor = .5; if (A) { const t = A.x.currentTime, g = A.agua.g.gain; g.cancelScheduledValues(t); g.setValueAtTime(2.6, t); g.exponentialRampToValueAtTime(.001, t + 1.5); A.agua.b.frequency.setValueAtTime(1700, t); A.agua.b.frequency.exponentialRampToValueAtTime(260, t + 1.2); } }
 const capo = d => ({ x: c.x - Math.sin(c.h) * d, z: c.z - Math.cos(c.h) * d });
 function explode() { const p = capo(1.2); queima = .01; poeClarao(true); clarao.intensity = 900;
@@ -647,7 +681,7 @@ addEventListener('keydown', e => {
   ({ KeyC: trocaCam, KeyR: volta, KeyM: som, KeyB: () => mudaBus('C'), KeyN: () => mudaBus('A') })[e.code]?.(); if (e.code === 'Escape' || e.code === 'KeyP') abreAj($('ajustes').hidden);
 });
 addEventListener('keyup', e => { tec[e.code] = 0; }); addEventListener('blur', () => { for (const k in tec) tec[k] = 0; for (const k in tq) tq[k] = 0; });
-$('t3').addEventListener('pointerdown', e => { e.preventDefault(); pirueta(); }); $('t4').addEventListener('pointerdown', e => { e.preventDefault(); flip(); });
+$('t3').addEventListener('pointerdown', e => { e.preventDefault(); pirueta(); }); $('t4').addEventListener('pointerdown', e => { e.preventDefault(); flip(); }); $('t5').addEventListener('pointerdown', e => { e.preventDefault(); duploFlip(); });
 // Segurar e arrastar: o dedo desliza entre as setas, e do gás para o freio de mão sem soltar o gás
 const dedos = new Map(), segura = [...document.querySelectorAll('#toque button[data-k]')], toqueT = matchMedia('(pointer:coarse)').matches; let autoGas = mem.ler('autoGas', false);
 function somaDedos() { const on = new Set(); for (const d of dedos.values()) { on.add(d.k); if (d.gas && d.k === 'mao') on.add('gas'); } for (const b of segura) { const v = on.has(b.dataset.k); tq[b.dataset.k] = v ? 1 : 0; b.classList.toggle('on', v); } }
@@ -666,23 +700,47 @@ canvasToque();
 function canvasToque() { for (const k of ['c', 'toque']) $(k).addEventListener('pointerdown', e => { if (e.pointerType === 'touch') corpoC.remove('pad'); }); } // tocar na tela traz os botões de volta
 // Controle (8BitDo, Xbox, PlayStation e outros)
 const ctl = new Controle(mem.ler('mapas', {})); let pc = null, vibrar = mem.ler('vibrar', true), vibT = 0;
-const NOMES = { esq: 'virar à esquerda', dir: 'virar à direita', gas: 'acelerar', freio: 'frear', mao: 'freio de mão', giro: 'fazer o 360', flip: 'fazer o flip', cam: 'trocar a câmera', repos: 'reposicionar o carro' };
+const NOMES = { esq: 'virar à esquerda', dir: 'virar à direita', gas: 'acelerar', freio: 'frear', mao: 'freio de mão', giro: 'fazer o 360', flip: 'fazer o flip', duplo: 'fazer o double flip', cam: 'trocar a câmera', repos: 'reposicionar o carro' };
 function estadoCtl() { const p = ctl.pad, nome = p && p.id.replace(/\s*\(.*$/, '').trim();
-  $('ectl').textContent = ctl.bloqueado ? 'O navegador bloqueou o controle nesta janela. Abra o jogo em uma aba própria.' : p ? `Conectado: ${nome || 'controle'}.` + (p.mapping === 'standard' || ctl.mapas[p.id] ? '' : ' Modo não reconhecido: toque em "Configurar botões".') : 'Nenhum controle. Conecte e aperte qualquer botão dele.';
-  $('bmap').disabled = $('bpad').disabled = !p; $('bvib').textContent = 'Vibração: ' + (vibrar ? 'ligada' : 'desligada'); $('ajtec').hidden = !!p || document.body.classList.contains('touch'); $('ajctl').hidden = !p; corpoC.toggle('pad', !!p); }
+  $('ectl').textContent = ctl.bloqueado ? 'O navegador bloqueou o controle nesta janela. Abra o jogo em uma aba própria.' : p ? `Conectado: ${nome || 'controle'}.` + (p.mapping === 'standard' || ctl.mapas[p.id] ? '' : ' Se algum botão vier trocado, toque em "Configurar botões".') : 'Nenhum controle. Conecte e aperte qualquer botão dele.';
+  $('bmap').disabled = $('bpad').disabled = !p; $('bvib').textContent = 'Vibração: ' + (vibrar ? 'ligada' : 'desligada'); $('ajtec').hidden = !!p || document.body.classList.contains('touch'); $('ajctl').hidden = !p; corpoC.toggle('pad', !!p); $('temctl').hidden = !p; $('temctl').textContent = p ? 'Controle conectado. Botão de baixo ou Start para correr.' : ''; }
 function leControle() {
   const b0 = ctl.bloqueado; pc = ctl.le(); if (b0 !== ctl.bloqueado) estadoCtl(); if (!pc) return;
   if (pc.saiu) { pc = null; $('assist').hidden = true; avisa('Controle desconectado', 2.5); return estadoCtl(); }
   if (pc.novo) { avisa('Controle conectado', 2); estadoCtl(); } else if (toqueT && !dedos.size && (pc.gas > .2 || pc.freio > .2 || Math.abs(pc.d) > .2 || Object.values(pc.toque).some(Boolean))) corpoC.add('pad');
+  if (!$('quem').hidden && Object.values(pc.toque).some(Boolean)) $('qerro').textContent = 'Controle conectado. Digite seu nome no teclado e entre para jogar.';
   if (garagem) { if (pc.toque.esq) mudaVeiculo(-1); if (pc.toque.dir) mudaVeiculo(1); if ((pc.toque.ini || pc.toque.mao || pc.toque.cam) && !$('gpronto').disabled) abreGaragem(false); return; }
   if (!jogando) { if (pc.toque.cam) return abreGaragem(true); if (pc.toque.esq) mudaVeiculo(-1); if (pc.toque.dir) mudaVeiculo(1); if (pc.toque.ini || pc.toque.mao) comeca(); return; }
-  if (J.fim) { if (J.fimT > .7) { if (pc.toque.mao || pc.toque.ini || pc.toque.repos) denovo(); else if (pc.toque.cam) inicio(); } return; } if (pc.toque.giro) pirueta(); if (pc.toque.flip) flip(); if (pc.toque.cam) trocaCam(); if (pc.toque.repos) volta(); if (pc.toque.ini) abreAj($('ajustes').hidden);
+  if (J.fim) { if (J.fimT > .7) { if (pc.toque.mao || pc.toque.ini || pc.toque.repos) denovo(); else if (pc.toque.cam) inicio(); } return; } if (pc.toque.giro) pirueta(); if (pc.toque.flip) flip(); if (pc.toque.duplo) duploFlip(); if (pc.toque.cam) trocaCam(); if (pc.toque.repos) volta(); if (pc.toque.ini) abreAj($('ajustes').hidden);
 }
 function configura() { abreAj(false); $('assist').hidden = false; const L = Object.keys(NOMES); ctl.comecaAprender(L, (k, i) => { if (k) { $('passo').textContent = NOMES[k]; $('conta').textContent = `${i + 1} de ${L.length}`; } else { $('assist').hidden = true; mem.por('mapas', ctl.mapas); estadoCtl(); avisa('Controle configurado', 2); } }); }
+// Direção inclinando o celular: usa a gravidade no eixo horizontal da tela, então funciona deitado, em pé e com o aparelho reclinado
+let inclina = toqueT && mem.ler('inclina', false), grausI = clamp(+mem.ler('grausI', 24) || 24, 10, 45), testaI = 0, inverteI = mem.ler('inverteI', false); const giroC = { v: 0, a: 0, t: -1e9, liga: false }, RAD = Math.PI / 180;
+function leGiro(e) { if (e.beta == null || e.gamma == null) return; const b = e.beta * RAD, g = e.gamma * RAD, o = (screen.orientation?.angle ?? window.orientation ?? 0) * RAD, s = Math.cos(b) * Math.sin(g) * Math.cos(o) + Math.sin(b) * Math.sin(o); // s: quanto o lado direito da tela está mais baixo
+  giroC.a = Math.asin(clamp(s, -1, 1)) / RAD * (inverteI ? -1 : 1); giroC.t = performance.now(); const x = clamp((Math.abs(giroC.a) - 1.5) / (grausI - 1.5), 0, 1) ** 1.15 * Math.sign(giroC.a); giroC.v += (x - giroC.v) * .5; }
+function pintaIncl() { corpoC.toggle('inclina', inclina); $('bsetas').classList.toggle('on', !inclina); $('bincl').classList.toggle('on', inclina); $('bsetas').setAttribute('aria-pressed', !inclina); $('bincl').setAttribute('aria-pressed', inclina); $('lincl').hidden = $('binv').hidden = !inclina; $('binv').textContent = `Lados invertidos: ${inverteI ? 'sim' : 'não'}`; $('sincl').value = grausI; $('oincl').textContent = grausI + '°'; if (!inclina) $('dincl').hidden = true; }
+function semGiro(t) { inclina = false; pintaIncl(); $('dincl').textContent = t; $('dincl').hidden = false; if (jogando) avisa(t, 3); }
+// No iPhone a permissão só pode ser pedida num toque: por isso é repetida ao começar a corrida
+async function ligaGiro() { if (!inclina) return; const D = window.DeviceOrientationEvent; if (!D) return semGiro('Este navegador não lê a inclinação. Voltei para os botões.');
+  if (!giroC.liga) { try { if (D.requestPermission && await D.requestPermission() !== 'granted') return semGiro('Sem permissão para ler a inclinação. Voltei para os botões.'); } catch { return semGiro('O navegador bloqueou a leitura da inclinação. Voltei para os botões.'); } if (giroC.liga) return; giroC.liga = true; addEventListener('deviceorientation', leGiro); }
+  clearTimeout(testaI); testaI = setTimeout(() => { if (inclina && performance.now() - giroC.t > 1500) semGiro('O celular não está enviando a inclinação. Voltei para os botões.'); }, 1800); }
+$('bsetas').onclick = e => { inclina = false; mem.por('inclina', false); pintaIncl(); e.currentTarget.blur(); }; $('bincl').onclick = e => { inclina = true; mem.por('inclina', true); pintaIncl(); ligaGiro(); e.currentTarget.blur(); };
+$('binv').onclick = e => { inverteI = !inverteI; mem.por('inverteI', inverteI); pintaIncl(); e.currentTarget.blur(); };
+$('sincl').addEventListener('input', e => { grausI = +e.target.value; mem.por('grausI', grausI); pintaIncl(); }); pintaIncl();
+// Tela cheia, com a posição da tela travada para não girar ao inclinar. Só apertando aqui: o navegador exige um toque
+const raizT = document.documentElement, abreT = raizT.requestFullscreen || raizT.webkitRequestFullscreen, emT = () => document.fullscreenElement || document.webkitFullscreenElement, pintaTela = () => { $('btela').textContent = emT() ? 'Sair da tela cheia' : 'Tela cheia'; };
+$('btela').hidden = !!navigator.standalone || matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches;
+$('btela').onclick = async e => { e.currentTarget.blur(); const D = $('dtela'); D.hidden = true;
+  if (emT()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  if (!abreT) { D.textContent = 'O Safari do iPhone não abre sites em tela cheia. Toque em Compartilhar e depois em Adicionar à Tela de Início: aberto por lá, o jogo ocupa a tela toda.'; D.hidden = false; return; }
+  try { await abreT.call(raizT, { navigationUI: 'hide' }); if (toqueT) await screen.orientation?.lock?.(innerWidth > innerHeight ? 'landscape' : 'portrait').catch(() => {}); } catch { D.textContent = 'O navegador não permitiu a tela cheia nesta janela. Abra o jogo em uma aba própria.'; D.hidden = false; } };
+for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, pintaTela);
+// Sem toques na tela o celular apagaria no meio da corrida
+let vigia = null; const acordado = async () => { try { if (toqueT && jogando && !document.hidden && (!vigia || vigia.released)) vigia = await navigator.wakeLock?.request('screen'); } catch {} }; document.addEventListener('visibilitychange', acordado);
 function entrada() {
   const e = { gas: 0, freio: 0, esq: 0, dir: 0, mao: 0 }; for (const k in tec) if (tec[k]) e[MAPA[k]] = 1; for (const k in tq) if (tq[k]) e[k] = 1;
   if (toqueT && autoGas && !pc && !e.freio) e.gas = 1;
-  let d = e.esq - e.dir;
+  let d = e.esq - e.dir; if (inclina && !d && performance.now() - giroC.t < 1000) d = -giroC.v;
   if (pc) { if (Math.abs(pc.d) > Math.abs(d)) d = pc.d; e.gas = Math.max(e.gas, pc.gas); e.freio = Math.max(e.freio, pc.freio); if (pc.mao) e.mao = 1; }
   return { gas: e.gas, freio: e.freio, dir: clamp(d, -1, 1), mao: e.mao };
 }
@@ -731,7 +789,7 @@ function som() { mudo = !mudo; mem.por('mudo', mudo); if (A) A.sai.gain.setTarge
 $('bsom').textContent = mudo ? 'Som: desligado' : 'Som: ligado';
 
 // ================= Estado do jogo =================
-const c = new Carro(); let jogando = false, camModo = mem.ler('cam', 0) % 3, camRumo = 0, tremor = 0, corpoR = 0, corpoP = 0;
+const c = new Carro(); let jogando = false, camModo = mem.ler('cam', 0) % 4, camD = clamp(+mem.ler('camD', 14) || 14, 5, 40), camA = clamp(+mem.ler('camA', 9) || 9, 1.5, 40), camRumo = 0, tremor = 0, corpoR = 0, corpoP = 0;
 const J = { total: 0, combo: 0, mult: 1, bonus: 0, tempo: 0, folga: 0, volta: 0, prog: 0, melhor: mem.ler('volta', null), rec: mem.ler('rec', 0), valendo: false };
 const fmt = s => `${s / 60 | 0}:${(s % 60).toFixed(2).padStart(5, '0').replace('.', ',')}`, num = n => Math.round(n).toLocaleString('pt-BR');
 let avT = 0; function avisa(t, s = 1.6) { $('aviso').textContent = t; $('aviso').style.opacity = 1; avT = s; }
@@ -751,7 +809,7 @@ async function aquece() { if (aqueceu) return; aqueceu = 1; mPistaL ??= V.revest
   const colhe = R0 => R0.traverse(m => { if (!m.isMesh) return; const s = m.userData.mat || m.material, a = [!!m.isInstancedMesh, !!m.instanceColor, m.castShadow]; amostra(m, s, ...a, true); const l = LONGE().get(s); if (l) amostra(m, l, ...a, false); });
   for (const m of [MP.talude, MP.conc, MP.tabua, mPistaL, mCasca, mAco, mTa, mTb, OB.mRampa, OB.mOleo, OB.mLuz, OB.mFogo, OB.mFarol, OB.mRe, OB.mCone, OB.mAnel, OB.mV, OB.mB, OB.mVid, OB.mRod, ...OB.cores, M.matte, M.paint, chaoFuro, chaoLiso, ...ORDEM.map(mAgua)]) { amostra(null, m, false, false, true, true); if (m.map) R.initTexture(m.map); } amostra(null, mLa, true, false, false, false);
   for (let v = 0; v < 2; v++) { const t = new PistaInfinita(4242 + v * 977), tmp = new Map(), tipos = new Set(); for (let i = 200; i <= 1300; i += 100) { t.gera(i); if (i % 200 === 0) await respiro(); }
-    for (let k = 1; k < 60; k++) { const i0 = k * TR, dentro = q => q.i >= i0 && q.i < i0 + TR, n = []; for (const o of t.obs) if (dentro(o)) n.push('o' + o.tipo + !!o.salta); if (t.loops.some(dentro)) n.push('loop'); if (t.canions.some(q => q.lago && dentro(q))) n.push('lago'); if (t.em(i0).tunel || t.em(i0 + TR - 1).tunel) n.push('tunel'); if (t.canions.some(q => q.x != null && dentro(q))) n.push('canion'); if (t.placas.some(dentro)) n.push('placa'); for (let i = i0; i < i0 + TR; i += 4) { const p = t.em(i); if (p.ponte) n.push('ponte'); if (p.y > 1) n.push('alto'); if (p.y > 3.4) n.push('viaduto'); if (Math.abs(p.c) > 1 / 60) n.push('curva'); }
+    for (let k = 1; k < 60; k++) { const i0 = k * TR, dentro = q => q.i >= i0 && q.i < i0 + TR, n = []; for (const o of t.obs) if (dentro(o)) n.push('o' + o.tipo + !!o.salta); if (t.loops.some(dentro)) n.push('loop'); if (t.canions.some(q => q.lago && dentro(q))) n.push('lago'); if (t.em(i0).tunel || t.em(i0 + TR - 1).tunel) n.push('tunel'); if (t.canions.some(q => q.x != null && dentro(q))) n.push('canion'); if (t.placas.some(dentro)) n.push('placa'); if (t.moinhos.some(m => m.a >= i0 && m.a < i0 + TR)) n.push('moinho'); for (let i = i0; i < i0 + TR; i += 4) { const p = t.em(i); if (p.ponte) n.push('ponte'); if (p.y > 1) n.push('alto'); if (p.y > 3.4) n.push('viaduto'); if (Math.abs(p.c) > 1 / 60) n.push('curva'); }
       if (!n.some(x => !tipos.has(x)) && k > 2) continue; n.forEach(x => tipos.add(x)); fazTrecho(k, t, tmp); const Q = tmp.get(k); gInf.remove(Q); colhe(Q); soltaG(Q); await respiro(); } }
   gInf.updateMatrixWorld(); cena.add(G); const vis = [mBat, mPo, folhas, iLa, corda].map(m => [m, m.visible]); mBat.visible = mPo.visible = folhas.visible = corda.visible = true; const espera = V.compilaA(G); for (const [m, v] of vis) m.visible = v; await espera;
   V.aqueceSombra(G, sol); cena.remove(G); G.traverse(m => m.isInstancedMesh && m.dispose());
@@ -775,19 +833,23 @@ async function mostraRank(envio, vale) { if (!Ranking.ligado) return; const v = 
   $('flista').replaceChildren(...r.ranking.map((x, i) => { const li = document.createElement('li'), a = document.createElement('b'), b = document.createElement('span'), d = document.createElement('b'); a.textContent = i + 1; b.textContent = x.nome; if (nomeV(x.veiculo)) { const s = document.createElement('small'); s.textContent = nomeV(x.veiculo); b.append(' ', s); } b.title = NMAPA[x.mapa] || ''; d.textContent = num(x.pontos); li.append(a, b, d); if (x.nome === Ranking.nome) li.className = 'eu'; return li; }));
   pos.textContent = r.posicao ? `Você está em ${r.posicao}º, com ${num(r.melhor)} pontos` : !vale ? 'Esta corrida não conta para o ranking.' : falha ? 'Esta pontuação não foi para o ranking.' : !r.ranking.length ? 'Ninguém pontuou ainda.' : ''; }
 function comeca(m = 'infinito') { if (garagem || $('go').disabled || !$('quem').hidden || pedeNome()) return; m = 'infinito'; // o circuito ficou só como fundo da tela inicial
-  if (modo === 'infinito' && jogando && !J.fim && J.guarda) salvaRec(); J.guarda = false; ligaSom(); A?.x.resume?.(); jogando = true; document.body.classList.add('jogo'); $('inicio').hidden = $('fim').hidden = true; abreAj(false); $('bini').hidden = false; document.querySelectorAll('.hud').forEach(e => e.hidden = false); pintaFps();
-  Object.assign(J, { total: 0, combo: 0, mult: 1, bonus: 0, tempo: 0, folga: 0, volta: 0, prog: 0, valendo: true, saiu: false, fim: null, explodiu: false, fimT: 0, areia: 0, areiaT: 0, loops: 0, carga: 1, cargaF: 1, giros: 0, flips: 0, tres: 0, tre: 0, treD: false, duplo: false, testou: false, duplos: 0, marcoD: 0, pontos: 0, toqueF: -9, rep: {}, melhorSalto: -99, limMax: 0, rumo: 1, feito: '', saltos: 0, maiorS: 0, dist: 0, marco: 0, quase: 0, maior: 0 }); trocaModo(m); vezRk++; J.envio = null; J.marcaT = 0; if (m === 'infinito') Ranking.abre(mapa, veic.id); usaAjuste(); poe(m === 'infinito' ? 8 : LARGADA - 4); if (m === 'infinito') { avancaPista(8, true); if (!aqueceu) aquece(); } camera(0, true); acum = 0; $('aviso').style.opacity = 0; document.activeElement?.blur?.();
+  if (modo === 'infinito' && jogando && !J.fim && J.guarda) salvaRec(); J.guarda = false; ligaSom(); A?.x.resume?.(); jogando = true; ligaGiro(); acordado(); document.body.classList.add('jogo'); $('inicio').hidden = $('fim').hidden = true; abreAj(false); $('bini').hidden = false; document.querySelectorAll('.hud').forEach(e => e.hidden = false); pintaFps();
+  Object.assign(J, { total: 0, combo: 0, mult: 1, bonus: 0, tempo: 0, folga: 0, volta: 0, prog: 0, valendo: true, saiu: false, fim: null, explodiu: false, fimT: 0, areia: 0, areiaT: 0, loops: 0, carga: 1, cargaF: 1, giros: 0, flips: 0, tres: 0, tre: 0, treD: false, duplo: false, moinhos: 0, duplos: 0, marcoD: 0, pontos: 0, rep: {}, melhorSalto: -99, limMax: 0, rumo: 1, feito: '', saltos: 0, maiorS: 0, dist: 0, marco: 0, quase: 0, maior: 0 }); trocaModo(m); vezRk++; J.envio = null; J.marcaT = 0; if (m === 'infinito') Ranking.abre(mapa, veic.id); usaAjuste(); poe(m === 'infinito' ? INI : LARGADA - 4); if (m === 'infinito') { avancaPista(INI, true); if (!aqueceu) aquece(); } camera(0, true); acum = 0; $('aviso').style.opacity = 0; document.activeElement?.blur?.();
   setTimeout(() => { if (A && A.x.state === 'suspended') avisa('Clique na tela para ligar o som', 4); }, 700); }
 function inicio() { corpoC.remove('acabou'); if (modo === 'infinito' && jogando && !J.fim && J.guarda) salvaRec(); J.guarda = false; jogando = false; J.fim = null; trocaModo('circuito'); document.body.classList.remove('jogo'); $('fim').hidden = true; $('inicio').hidden = false; $('bini').hidden = true; abreAj(false); document.querySelectorAll('.hud').forEach(e => e.hidden = true); c.ajuste = PRESETS.facil; poe(LARGADA - 4); camera(0, true); }
 let limBat = mem.ler('limBat', FORTE); const causa = (onde, f) => `Bateu ${onde} com ${Math.round(f * 3.6)} km/h de impacto`;
 const pontosI = () => J.dist * 10 + J.total;
 function denovo() { if ($('fim').hidden) mostraFim(); comeca('infinito'); }
 function acaba(causa) { if (J.fim) return; J.fim = causa; if (causa.startsWith('Caiu')) J.explodiu = true; else if (causa.startsWith('Bateu') || causa.startsWith('Faltou')) { J.explodiu = true; explode(); somBatida('explosao', 1); } J.fimT = 0; zeraCombo(); if (vibrar && pc) ctl.vibra(1, .8, 500); }
-function salvaRec() { const p = Math.round(pontosI()), vale = J.limMax <= FORTE && !J.testou, novo = vale && p > recI.pts; if (novo) { recI.pts = p; recI.veic = veic.id; } if (vale && J.dist > recI.dist) recI.dist = Math.round(J.dist); if (vale) mem.por(chave('inf'), recI); if (vale && p > 0 && !J.envio && Ranking.nome) J.envio = Ranking.fecha(p, Math.round(J.dist)); return { p, novo, vale }; }
+function salvaRec() { const p = Math.round(pontosI()), vale = J.limMax <= FORTE, novo = vale && p > recI.pts; if (novo) { recI.pts = p; recI.veic = veic.id; } if (vale && J.dist > recI.dist) recI.dist = Math.round(J.dist); if (vale) mem.por(chave('inf'), recI); if (vale && p > 0 && !J.envio && Ranking.nome) J.envio = Ranking.fecha(p, Math.round(J.dist)); return { p, novo, vale }; }
 const nomeV = id => FROTA.find(f => f.id === id)?.nome || '';
-function mostraFim() { const { p, novo, vale } = salvaRec(); $('fcausa').textContent = J.fim; $('fpts').textContent = num(p); $('fdet').textContent = `${num(J.dist)} m de ${veic.nome}, saldo de manobras: ${num(J.total)}${J.giros ? `, com ${J.giros} ${J.giros > 1 ? 'giros' : 'giro'} de 360` : ''}${J.flips ? `, ${J.flips} ${J.flips > 1 ? 'flips' : 'flip'}` : ''}${J.duplos ? ` (${J.duplos} double)` : ''}${J.tres ? `, ${J.tres} em 360 flip` : ''}${J.loops ? `, ${J.loops} ${J.loops > 1 ? 'loops' : 'loop'}` : ''}`; $('frec').textContent = novo ? `Novo recorde, de ${veic.nome}!` : vale ? `Recorde: ${num(recI.pts)} pontos${nomeV(recI.veic) && ` (${nomeV(recI.veic)})`}, ${num(recI.dist)} m` : J.testou ? 'Double flip livre: não conta para o recorde' : `Impacto acima de ${FORTE} km/h: não conta para o recorde`; placar(); mostraRank(J.envio, vale); $('fim').hidden = false; $('fgo').focus({ preventScroll: true }); }
-const pintaCam = () => { $('bcam').textContent = 'Câmera: ' + ['alta', 'próxima', 'fixa'][camModo]; }; pintaCam();
-function trocaCam() { camModo = (camModo + 1) % 3; mem.por('cam', camModo); pintaCam(); avisa(['Câmera alta', 'Câmera próxima', 'Câmera fixa'][camModo], 1); }
+function mostraFim() { const { p, novo, vale } = salvaRec(); $('fcausa').textContent = J.fim; $('fpts').textContent = num(p); $('fdet').textContent = `${num(J.dist)} m de ${veic.nome}, saldo de manobras: ${num(J.total)}${J.giros ? `, com ${J.giros} ${J.giros > 1 ? 'giros' : 'giro'} de 360` : ''}${J.flips ? `, ${J.flips} ${J.flips > 1 ? 'flips' : 'flip'}` : ''}${J.duplos ? `, ${J.duplos} ${J.duplos > 1 ? 'double flips' : 'double flip'}` : ''}${J.tres ? `, ${J.tres} em 360 flip` : ''}${J.loops ? `, ${J.loops} ${J.loops > 1 ? 'loops' : 'loop'}` : ''}${J.moinhos ? `, ${J.moinhos} ${J.moinhos > 1 ? 'rodamoinhos' : 'rodamoinho'}` : ''}`; $('frec').textContent = novo ? `Novo recorde, de ${veic.nome}!` : vale ? `Recorde: ${num(recI.pts)} pontos${nomeV(recI.veic) && ` (${nomeV(recI.veic)})`}, ${num(recI.dist)} m` : `Impacto acima de ${FORTE} km/h: não conta para o recorde`; placar(); mostraRank(J.envio, vale); $('fim').hidden = false; $('fgo').focus({ preventScroll: true }); }
+const CAMS = ['alta', 'próxima', 'fixa', 'personalizada'], pintaCam = () => { $('bcam').textContent = 'Câmera: ' + CAMS[camModo]; document.querySelectorAll('#cams button').forEach((b, i) => { b.classList.toggle('on', i === camModo); b.setAttribute('aria-pressed', i === camModo); }); $('camd').value = camD; $('cama').value = camA; $('ocd').textContent = `${num(camD)} m`; $('oca').textContent = `${num(camA)} m`; }; pintaCam();
+function usaCam(m) { camModo = m; mem.por('cam', m); pintaCam(); }
+function trocaCam() { usaCam((camModo + 1) % 4); avisa('Câmera ' + CAMS[camModo], 1); }
+document.querySelectorAll('#cams button').forEach((b, i) => b.onclick = () => { usaCam(i); b.blur(); });
+// Mexer nos ajustes já troca para a câmera personalizada; o jogo pausado atrás do menu mostra o resultado na hora
+$('camd').addEventListener('input', e => { camD = +e.target.value; mem.por('camD', camD); usaCam(3); }); $('cama').addEventListener('input', e => { camA = +e.target.value; mem.por('camA', camA); usaCam(3); });
 
 // Qualidade gráfica: automática começa no nível do aparelho e desce se o jogo ficar lento
 let grafico = mem.ler('grafico', 'auto'), qAtual = -1; V.borrao = mem.ler('borrao', !reduz);
@@ -829,25 +891,22 @@ $('baj').onclick = e => { abreAj($('ajustes').hidden); e.currentTarget.blur(); }
 const RECARGA = 7;
 function pirueta() { if (!jogando || J.fim || !$('ajustes').hidden) return; if (J.carga < 1) return avisa('360 recarregando', .7); const d = entrada().dir, lado = Math.abs(d) > .2 ? Math.sign(d) : Math.abs(c.deslize) > .15 ? Math.sign(c.deslize) : 1;
   if (c.gira(lado)) { J.carga = 0; c.piruetaOk = false; } else avisa('Muito devagar para o 360', .9); }
-// Double flip: libera a cada 50 mil pontos, um uso por vez. Dois toques rápidos no flip, ou a tecla G
-const META = 50000, impulsoFlip = () => { molaV = 1.4; for (let k = 0; k < 8; k++) solta(c.x + aleat(1), c.z + aleat(1.8), c.vx * .3 + aleat(3), c.vz * .3 + aleat(3), .25, .6); batida(2); if (vibrar && pc) ctl.vibra(.5, .5, 160); };
-// Modo de teste: double sempre liberado. A corrida em que ele é usado não conta para o recorde
-let livreD = mem.ler('duploLivre', false); const pintaLivre = () => $('blivre').textContent = `Double flip livre (teste): ${livreD ? 'ligado' : 'desligado'}`; pintaLivre();
-$('blivre').onclick = () => { livreD = !livreD; mem.por('duploLivre', livreD); if (!livreD) J.duplo = false; pintaLivre(); $('blivre').blur(); };
-function duploFlip() { if (!jogando || J.fim || !$('ajustes').hidden) return; if (!J.duplo) return avisa(`Double flip em ${num(J.marcoD * META + META - J.pontos)} pontos`, 1.2); const d = entrada().dir;
-  if (c.flip ? c.dobraFlip() : c.flipa(d < -.2 ? -1 : 1, true)) { J.duplo = false; if (livreD) J.testou = true; J.cargaF = 0; c.flipOk = null; J.toqueF = -9; impulsoFlip(); } else if (c.vel < 8) avisa('Muito devagar para o flip', .9); }
-function libera() { if (livreD) J.duplo = true; J.pontos = modo === 'infinito' ? pontosI() : J.total; const m = Math.floor(J.pontos / META); if (m > J.marcoD) { J.marcoD = m; if (!J.duplo) { J.duplo = true; avisa('Double flip liberado! Flip duas vezes', 3); if (vibrar && pc) ctl.vibra(.3, .9, 350); } } }
-function flip() { if (!jogando || J.fim || !$('ajustes').hidden) return; const dois = tJogo - J.toqueF < .4; J.toqueF = tJogo; if (J.duplo && dois) return duploFlip(); if (c.flip) return; if (J.cargaF < 1) return avisa('Flip recarregando', .7); const d = entrada().dir;
-  if (c.flipa(d < -.2 ? -1 : 1)) { J.cargaF = 0; c.flipOk = null; molaV = 1.4; for (let k = 0; k < 8; k++) solta(c.x + aleat(1), c.z + aleat(1.8), c.vx * .3 + aleat(3), c.vz * .3 + aleat(3), .25, .6); batida(2); if (vibrar && pc) ctl.vibra(.4, .4, 120); } else avisa('Muito devagar para o flip', .9); }
+// Flip e double flip são manobras separadas: cada uma tem seu botão e sua carga. O double só existe com pontos: um uso a cada 50 mil
+const META = 50000, impulsoFlip = f => { molaV = 1.4; for (let k = 0; k < 8; k++) solta(c.x + aleat(1), c.z + aleat(1.8), c.vx * .3 + aleat(3), c.vz * .3 + aleat(3), .25, .6); batida(2); if (vibrar && pc) ctl.vibra(f, f, 140); };
+function duploFlip() { if (!jogando || J.fim || !$('ajustes').hidden || c.flip) return; if (!J.duplo) return avisa(`Double flip em ${num(J.marcoD * META + META - J.pontos)} pontos`, 1.2);
+  if (c.flipa(entrada().dir < -.2 ? -1 : 1, true)) { J.duplo = false; c.flipOk = null; impulsoFlip(.6); } else avisa('Muito devagar para o double flip', .9); }
+function libera() { J.pontos = modo === 'infinito' ? pontosI() : J.total; const m = Math.floor(J.pontos / META); if (m > J.marcoD) { J.marcoD = m; if (!J.duplo) { J.duplo = true; const t = `Double flip liberado! ${pc ? 'Direcional para cima ou R3' : toqueT ? 'Botão 2×' : 'Tecla G'}`; if (avT > .5) setTimeout(() => J.duplo && !J.fim && avisa(t, 3), avT * 1000); else avisa(t, 3); if (vibrar && pc) ctl.vibra(.3, .9, 350); } } }
+function flip() { if (!jogando || J.fim || !$('ajustes').hidden || c.flip) return; if (J.cargaF < 1) return avisa('Flip recarregando', .7);
+  if (c.flipa(entrada().dir < -.2 ? -1 : 1)) { J.cargaF = 0; c.flipOk = null; impulsoFlip(.4); } else avisa('Muito devagar para o flip', .9); }
 // Repetir a mesma manobra vale cada vez menos (100, 75, 50, 25%); drift, salto, loop, ponte ou desfiladeiro renovam o valor
 const repete = n => { const v = Math.max(.25, 1 - .25 * (J.rep[n] || 0)); J.rep[n] = (J.rep[n] || 0) + 1; return v; }, renova = () => { J.rep = {}; };
 // Pontos das manobras: 1.000 cada, dobro se começou no ar depois de uma rampa; juntas viram 360 flip, com +1.000
 function manobra(nome, m) { const duplo = m.voltas === 2, g = duplo ? (m.ar ? 10000 : 5000) : Math.round((m.ar ? 2000 : 1000) * repete(nome === '360' ? '360' : 'flip')); if (duplo) J.duplos++; if (duplo || J.treD) J.treD = m.junto; J.total += g; let t = nome + (m.ar ? ' no ar' : ''), n = g, x = duplo ? 2 : 1;
   if (m.junto) { if (J.tre) { const b = Math.round(1000 * repete('tre')); n = J.tre + g + b; J.total += b; J.tre = 0; J.tres++; x++; t = J.treD ? '360 double flip' : '360 flip'; J.treD = false; } else J.tre = g; } somaMult(x); J.feito = `${t}! +${num(n)}  ×${J.mult}`; avisa(J.feito, 1.5); if (vibrar && pc) ctl.vibra(.6, .6, 180); }
 function carga(dt, bateu) {
-  const v = dt / (RECARGA * veic.recarga) * (J.tempo > 0 ? 2 : 1); if (!c.pirueta) J.carga = Math.min(1, J.carga + v); if (!c.flip) J.cargaF = Math.min(1, J.cargaF + v);
+  const v = dt / (RECARGA * veic.recarga) * (J.tempo > 0 ? 2 : 1); if (!c.pirueta) J.carga = Math.min(1, J.carga + v); if (!c.flip || c.flip.voltas > 1) J.cargaF = Math.min(1, J.cargaF + v);
   if (c.pirueta && bateu > 1.5) { if (!c.pirueta.oleo) avisa('360 interrompido', 1); c.pirueta = null; J.tre = 0; }
-  if (c.flipOk) { const m = c.flipOk; c.flipOk = null; J.flips++; manobra((m.voltas === 2 ? 'Double ' : '') + (m.lado > 0 ? 'kickflip' : 'heelflip').replace(/^./, x => m.voltas === 2 ? x : x.toUpperCase()), m); }
+  if (c.flipOk) { const m = c.flipOk; c.flipOk = null; if (m.voltas === 1) J.flips++; manobra((m.voltas === 2 ? 'Double ' : '') + (m.lado > 0 ? 'kickflip' : 'heelflip').replace(/^./, x => m.voltas === 2 ? x : x.toUpperCase()), m); }
   if (c.piruetaOk) { const m = c.piruetaOk; c.piruetaOk = false; J.giros++; manobra('360', m); }
   if (!c.pirueta && !c.flip) { J.tre = 0; J.treD = false; } libera(); }
 function zeraCombo() { J.combo = J.bonus = J.tempo = 0; J.mult = 1; }
@@ -864,14 +923,14 @@ function pontua(dt, bateu, fora) {
   if (em) { J.tempo += dt; J.folga = Math.max(J.folga - dt, 1.1); multiplica(); J.combo += ang * 57.3 * c.vel * .28 * dt * J.mult; }
   else if ((J.combo > 0 || J.bonus) && (J.folga -= dt) <= 0) { if (J.combo > 50) avisa(`+${num(J.combo)}`); J.total += J.combo; if (J.combo > 800) renova(); if (modo === 'circuito' && J.combo > J.rec) { J.rec = Math.round(J.combo); mem.por(chave('rec'), J.rec); placar(); } zeraCombo(); }
 }
-function anda(q, dt) { if (modo === 'infinito') { c.i = q.i; J.dist = Math.max(J.dist, (q.i - 8) * 2); return; } let d = q.i - c.i; if (d > pista.n / 2) d -= pista.n; if (d < -pista.n / 2) d += pista.n; c.i = q.i; if (!jogando) return; J.prog += d; if (J.prog >= 4 && !J.saiu) { J.saiu = true; J.volta = 0; }
+function anda(q, dt) { if (modo === 'infinito') { c.i = q.i; J.dist = Math.max(J.dist, (q.i - INI) * 2); return; } let d = q.i - c.i; if (d > pista.n / 2) d -= pista.n; if (d < -pista.n / 2) d += pista.n; c.i = q.i; if (!jogando) return; J.prog += d; if (J.prog >= 4 && !J.saiu) { J.saiu = true; J.volta = 0; }
   if (J.prog >= pista.n + 4) { J.prog -= pista.n; if (J.valendo) { const t = J.volta, novo = !J.melhor || t < J.melhor; if (novo) { J.melhor = t; mem.por(chave('volta'), t); placar(); } avisa((novo ? 'Melhor volta: ' : 'Volta: ') + fmt(t), 2.6); } J.valendo = true; J.volta = 0; } }
 
 // ================= Painel =================
 const txt = (id, v) => { const e = $(id); if (e._t !== v) e.textContent = e._t = v; }; let vezP = 0; const t0 = $('pontos');
 function painel(ja) { if (!ja && ++vezP % 2) return; const at = J.combo > 0; const inf = modo === 'infinito'; txt('ptot', num(inf ? pontosI() : J.total)); txt('tos', !at && J.bonus ? `Total ×${J.mult}` : 'Total'); if (at) { txt('pts', num(J.combo)); txt('sub', `${Math.round(Math.abs(c.deslize) * 57.3)}°   ×${J.mult}`); } txt('volta', inf ? num(J.dist) + ' m' : fmt(J.volta));
   if (inf) { $('poe').firstElementChild.style.width = clamp(falta / 110, 0, 1) * 100 + '%'; $('poe').className = falta < 30 ? 'perto' : ''; txt('rec', `${tema.perigo[1]} a ${Math.max(0, Math.round(falta))} m`); $('nuvem').style.opacity = clamp(1 - (falta - 4) / 34, 0, 1); }
-  const w = clamp(c.deslize / 1.05, -1, 1) * 50, b = $('ang').firstElementChild.style; b.width = Math.abs(w) + '%'; b.left = (w > 0 ? 50 - w : 50) + '%'; { const g = $('g360'), t = $('t3'); g.style.setProperty('--c', J.carga * 100 + '%'); g.classList.toggle('ok', J.carga >= 1); t.classList.toggle('sem', J.carga < 1); const h = $('gflip'); h.style.setProperty('--c', J.cargaF * 100 + '%'); h.classList.toggle('ok', J.cargaF >= 1); const o = $('gduplo'); o.style.setProperty('--c', (J.pontos % META) / META * 100 + '%'); o.classList.toggle('ok', J.duplo); const f4 = $('t4'); f4.classList.toggle('sem', J.cargaF < 1 && !J.duplo); f4.classList.toggle('duplo', J.duplo); txt('t4', J.duplo ? 'Flip ×2' : 'Flip'); } t0.classList.toggle('drift', at); corpoC.toggle('acabou', !!J.fim); if (toqueT) { $('t3').style.setProperty('--c', J.carga * 100 + '%'); $('t4').style.setProperty('--c', J.cargaF * 100 + '%'); } txt('vkm', Math.round(c.vel * 3.6)); txt('vma', c.marcha < 0 ? 'R' : c.marcha + 'ª'); }
+  const w = clamp(c.deslize / 1.05, -1, 1) * 50, b = $('ang').firstElementChild.style; b.width = Math.abs(w) + '%'; b.left = (w > 0 ? 50 - w : 50) + '%'; { const g = $('g360'), t = $('t3'); g.style.setProperty('--c', J.carga * 100 + '%'); g.classList.toggle('ok', J.carga >= 1); t.classList.toggle('sem', J.carga < 1); const h = $('gflip'); h.style.setProperty('--c', J.cargaF * 100 + '%'); h.classList.toggle('ok', J.cargaF >= 1); const o = $('gduplo'); o.style.setProperty('--c', (J.pontos % META) / META * 100 + '%'); o.classList.toggle('ok', J.duplo); $('t4').classList.toggle('sem', J.cargaF < 1); $('t5').hidden = !J.duplo; } t0.classList.toggle('drift', at); corpoC.toggle('acabou', !!J.fim); if (toqueT) { $('t3').style.setProperty('--c', J.carga * 100 + '%'); $('t4').style.setProperty('--c', J.cargaF * 100 + '%'); } txt('vkm', Math.round(c.vel * 3.6)); txt('vma', c.marcha < 0 ? 'R' : c.marcha + 'ª'); }
 
 // ================= Laço =================
 const P3 = new T.Vector3(), olho = new T.Vector3(), mira = new T.Vector3(); let W = 0, Hh = 0;
@@ -882,17 +941,20 @@ function camera(dt, ja) {
     const f = $('garagem').getBoundingClientRect(), lado = f.height > Hh * .8; cam.setViewOffset(W, Hh, lado ? (W - f.left) / 2 : 0, lado ? 0 : (Hh - f.top) / 2, W, Hh); cam.updateMatrixWorld(); return; }
   if (cam.view?.enabled) cam.clearViewOffset();
   const dv = c.vel > 2.5 && (c.u > -1 || c.pirueta) ? Math.atan2(-c.vx, -c.vz) : c.h; let e = dv - camRumo; e = Math.atan2(Math.sin(e), Math.cos(e)); let e2 = c.h - dv; e2 = Math.atan2(Math.sin(e2), Math.cos(e2)); camRumo += (e + (c.pirueta ? 0 : clamp(e2, -.9, .9)) * .22) * (ja ? 1 : 1 - Math.exp(-dt * 3.2));
+  { let q = 0; const i = c.ic ?? c.i; if (modo === 'infinito') for (const M of pista.moinhos) q = Math.max(q, Math.min(suave(M.a - 60, M.a - 12, i), 1 - suave(M.b, M.b + 45, i))); camMo += (q - camMo) * (ja ? 1 : 1 - Math.exp(-dt * 3)); } // na espiral a câmera alta recua e abre a vista
   { const k = ja ? 1 : 1 - Math.exp(-dt * 7); clima.meio += (clima.alvo - clima.meio) * k; clima.cam += (clima.meio - clima.cam) * k; camSl += ((c.noAr ? camSl : c.sl) - camSl) * (ja ? 1 : 1 - Math.exp(-dt * 4)); } // tudo o que move a câmera passa por um filtro: sem degraus
-  const el = suave(1.2, 6.5, altC) * .85, ve = clamp(c.vel / 45, 0, 1), [d, a, f] = [[13.5 + ve * 4, 12 + ve * 3, 4.5 + ve * 3], [8 + ve * 2, 5 + ve, 4.5], [17, 24, 0]][camModo].map((v, i) => i < 2 ? v * (W < Hh ? 1.3 : 1) * (veic.longe || 1) : v).map((v, i) => camModo ? v : v * (1 - el) + [15.5, 7.2, 11][i] * (W < Hh && i < 2 ? 1.25 : 1) * el).map((v, i) => v + ([10.5, 4.3, 7][i] - v) * clima.cam), r = camModo === 2 ? .6 + Math.atan2(Math.sin(camRumo - .6), Math.cos(camRumo - .6)) * clima.cam : camRumo, sx = -Math.sin(r), sz = -Math.cos(r);
-  tremor *= Math.exp(-dt * 7); const t = () => (Math.random() - .5) * tremor;
-  const cy = c.y < 0 ? c.y * .25 : c.y * .5; olho.set(c.x - sx * d + t(), altC + a + cy + t(), c.z - sz * d + t()); mira.set(c.x + sx * f, altC + .4 + clima.cam * .7 + camSl * f * .8 + c.y * (c.y < 0 ? .8 : .6), c.z + sz * f);
+  const el = suave(1.2, 6.5, altC) * .85, ve = clamp(c.vel / 45, 0, 1), [d, a, f] = [[13.5 + ve * 4, 12 + ve * 3, 4.5 + ve * 3], [8 + ve * 2, 5 + ve, 4.5], [17, 24, 0], [camD, camA, 2 + camD * .3]][camModo].map((v, i) => i < 2 ? v * (W < Hh && camModo < 3 ? 1.3 : 1) * (veic.longe || 1) : v).map((v, i) => camModo ? v : v * (1 - el) + [15.5, 7.2, 11][i] * (W < Hh && i < 2 ? 1.25 : 1) * el).map((v, i) => camModo ? v : v + ([17.5, 10.5, 11][i] * (W < Hh && i < 2 ? 1.25 : 1) - v) * camMo).map((v, i) => v + ([10.5, 4.3, 7][i] - v) * clima.cam), r = camModo === 2 ? .6 + Math.atan2(Math.sin(camRumo - .6), Math.cos(camRumo - .6)) * Math.max(clima.cam, camMo) : camRumo, sx = -Math.sin(r), sz = -Math.cos(r);
+  tremor *= Math.exp(-dt * 7); const t = k => (Math.sin(tJogo * 44 + k * 2.1) + .6 * Math.sin(tJogo * 71 + k * 4.7)) * tremor * .3; // balança em ondas curtas, sem saltos de um quadro para o outro
+  camY += (c.y - camY) * (ja || Math.abs(c.y - camY) > 8 ? 1 : 1 - Math.exp(-dt * (c.loop || c.caindo ? 40 : 11)));
+  const cy = camY < 0 ? camY * .25 : camY * .5; olho.set(c.x - sx * d + t(0), altC + a + cy + t(1), c.z - sz * d + t(2)); if (camModo === 3) olho.y = Math.max(olho.y, altC - camSl * d + 1.3); mira.set(c.x + sx * f, altC + .4 + clima.cam * .7 + camSl * f * .8 + camY * (camY < 0 ? .8 : .6), c.z + sz * f);
+  if (moK > .01 && !camModo) { const p = pista.em(c.i), l = (p.moinho?.lado || 0) * 3.2 * moK; mira.x += p.ex * l; mira.z += p.ez * l; } // olha para dentro da curva
   { const s = suave(.45, 1, clima.cam); let x = 0, z = 0; if (s && modo === 'infinito') { const q = pista.perto(olho.x, olho.z, Math.max(pista.base + 9, c.i - 4)), m = (q.p?.lim ?? 9) - .5, e = (clamp(q.lat, -m, m) - q.lat) * s; x = q.ex * e; z = q.ez * e; olho.y += (Math.min(olho.y, 5.6) - olho.y) * s; } const k = ja ? 1 : 1 - Math.exp(-dt * 9); camLx += (x - camLx) * k; camLz += (z - camLz) * k; olho.x += camLx; olho.z += camLz; } // dentro do túnel não atravessa a parede
   // No loop a câmera abre para trás e para o lado, de frente para o aro aberto: o carro aparece a volta toda
   if (c.loop) loopV = c.loop.L; const quer = c.loop || c.capota ? 1 : 0; camL += (quer - camL) * (ja ? 1 : 1 - Math.exp(-dt * (quer ? 4.5 : 3))); if (ja) camL = 0;
-  if (camL > .004 && loopV) { const L = loopV, fx = -Math.sin(L.h), fz = -Math.cos(L.h), ex = -Math.cos(L.h) * L.lado, ez = Math.sin(L.h) * L.lado, k = camL * camL * (3 - 2 * camL), D = W < Hh ? 40 : 27; { const m = L.desvio * .5, lado = W < Hh ? 38 : 27; P4.set(L.x + ex * m - fx * D * .42 - ex * lado + t(), 8.5, L.z + ez * m - fz * D * .42 - ez * lado + t()); } olho.lerp(P4, k); P4.set(L.x + ex * L.desvio * .5, L.raio * .82, L.z + ez * L.desvio * .5).lerp(P5.set(c.x, c.y + .5, c.z), .38); mira.lerp(P4, k); }
+  if (camL > .004 && loopV) { const L = loopV, fx = -Math.sin(L.h), fz = -Math.cos(L.h), ex = -Math.cos(L.h) * L.lado, ez = Math.sin(L.h) * L.lado, k = camL * camL * (3 - 2 * camL), D = W < Hh ? 40 : 27; { const m = L.desvio * .5, lado = W < Hh ? 38 : 27; P4.set(L.x + ex * m - fx * D * .42 - ex * lado + t(0), 8.5, L.z + ez * m - fz * D * .42 - ez * lado + t(2)); } olho.lerp(P4, k); P4.set(L.x + ex * L.desvio * .5, L.raio * .82, L.z + ez * L.desvio * .5).lerp(P5.set(c.x, c.y + .5, c.z), .38); mira.lerp(P4, k); }
   cam.position.copy(olho); cam.lookAt(mira);
 }
-const P4 = new T.Vector3(), P5 = new T.Vector3(); let camSl = 0, camLx = 0, camLz = 0, altC = 0, incP = 0, incR = 0, camL = 0, loopV = null, mola = 0, molaV = 0, pausado = false, ant = 0, acum = 0, sF = 0;
+const P4 = new T.Vector3(), P5 = new T.Vector3(); let velH = 0, velR = 0, giraA = 0, giraV = 0, popA = 0, camY = 0, camMo = 0, camSl = 0, camLx = 0, camLz = 0, altC = 0, incP = 0, incR = 0, camL = 0, loopV = null, mola = 0, molaV = 0, pausado = false, ant = 0, acum = 0, sF = 0;
 const PASSO = 1 / 300;
 function passoJogo(dt) {
   const inf = modo === 'infinito'; if (inf && jogando && !J.fim && (J.marcaT += dt) >= 10) { J.marcaT = 0; Ranking.marca(Math.round(Math.max(0, pontosI() + J.combo)), Math.round(J.dist)); } if (J.fim) { const a = J.fimT; J.fimT += dt; const te = c.caindo ? 3.4 : J.explodiu ? 2 : 1.1; if (a < te && J.fimT >= te) mostraFim(); const real = dt; dt = c.caindo ? (J.fimT < 5 ? dt * .85 : 0) : J.fimT < 1.1 ? dt * .3 : c.noAr && J.fimT < 4 ? dt * .6 : 0; // no ar, continua até cair
@@ -907,22 +969,22 @@ function passoJogo(dt) {
         if (k.arco === 'passou') { renova(); J.total += 2000; somaMult(2); avisa(`Arco de fogo! +2.000  ×${J.mult}`, 1.8); } else { zeraCombo(); fumega = 2.5; avisa('Queimou no arco! Combo perdido', 1.7); } }
       if (k.voou && !J.fim) { J.total += 500 * k.voou; J.voou = true; avisa(`Por cima! +${num(500 * k.voou)}`, 1.4); }
       for (const o of k.raspou) if (!J.fim) { const g = 250 * J.mult; J.total += g; J.quase++; avisa(`Raspando! +${num(g)}`, 1.2); } }
-    const ev = c.passo(PASSO, ent);
+    const h0 = c.h, r0 = c.rol, ev = c.passo(PASSO, ent); if (c.pirueta) velH = Math.atan2(Math.sin(c.h - h0), Math.cos(c.h - h0)) / PASSO;
     if (ev && !J.fim) { if (ev === 'passou') { renova(); J.total += 3000; J.loops++; avisa('Loop! +3.000', 1.8); if (vibrar && pc) ctl.vibra(.6, .8, 260); } if (ev === 'voltou') avisa('Faltou embalo! Volte e tente de novo', 2); if (ev === 'caiu') avisa('Sem velocidade!', 1.2); }
-    { const v = pista.salto(c, PASSO); if (v.caiu) forte ||= c.caindo.lago ? 'Caiu no lago' : c.caindo.viaduto ? 'Caiu do viaduto' : c.caindo.ponte ? 'Caiu da ponte' : 'Caiu no desfiladeiro'; if (v.agua) splash(); if (v.capotou) forte ||= 'Faltou velocidade no loop'; if (v.fundo && !c.caindo?.lago) { explode(); somBatida('explosao', .9); } if (v.forca) { bateu = Math.max(bateu, v.forca); if (v.forca * 3.6 > limBat * veic.duro) forte ||= causa('na lateral da rampa', v.forca); }
+    { const v = pista.salto(c, PASSO); if (c.flip) velR = (c.rol - r0) / PASSO; if (v.caiu) forte ||= c.caindo.lago ? 'Caiu no lago' : c.caindo.viaduto ? 'Caiu do viaduto' : c.caindo.ponte ? 'Caiu da ponte' : 'Caiu no desfiladeiro'; if (v.agua) splash(); if (v.capotou) forte ||= 'Faltou velocidade no loop'; if (v.fundo && !c.caindo?.lago) { explode(); somBatida('explosao', .9); } if (v.forca) { bateu = Math.max(bateu, v.forca); if (v.forca * 3.6 > limBat * veic.duro) forte ||= causa('na lateral da rampa', v.forca); }
       if (v.pousou) { const q = v.pousou; molaV = -Math.min(2.2, q.vy * .38); tremor = Math.max(tremor, Math.min(.6, q.vy * .09)); batida(Math.min(4, q.vy * .6)); if (vibrar && pc) ctl.vibra(.7, .3, 180); const po = Math.min(16, 4 + q.vy * 2); for (let n = 0; n < po; n++) solta(c.x + (Math.random() - .5) * 2.4, c.z + (Math.random() - .5) * 4, c.vx * .3 + (Math.random() - .5) * 5, c.vz * .3 + (Math.random() - .5) * 5, .3, .7);
         if (q.torto && !J.fim) { zeraCombo(); bateu = Math.max(bateu, 2.8); avisa('Caiu no meio do flip! Combo perdido', 1.6); }
         else if (v.canion && !J.fim) { renova(); const lg = v.canion.lago, g = (lg ? 2500 : 1500) + Math.round(q.d * 3) * 10; J.total += g; J.saltos++; J.maiorS = Math.max(J.maiorS, q.d); const sa = `${lg ? 'Lago' : 'Desfiladeiro'} de ${v.canion.g} m! +${num(g)}`; avisa(J.feito && avT > .3 ? `${J.feito}  ${sa}` : sa, 2); }
         else if (q.rampa && q.d > 4 && !J.fim && (!inf || c.i > J.melhorSalto + 4)) { J.melhorSalto = c.i; renova(); const g = Math.round(q.d * 3) * 10; J.total += g; J.saltos++; J.maiorS = Math.max(J.maiorS, q.d); const sa = `Salto de ${Math.round(q.d)} m! +${num(g)}`; avisa(J.feito && avT > .3 ? `${J.feito}  ${sa}` : sa, 1.6); } } }
-    const mu = c.colide(pista); if (inf && mu * 3.6 > limBat * veic.duro) forte ||= causa('no muro', mu); bateu = Math.max(bateu, mu); }
-  if (!isFinite(c.x + c.z + c.h + c.vx + c.vz + c.y + c.w + c.r + c.rpm)) { const i = isFinite(c.i) ? c.i : 8; poe(i); } // proteção: nunca deixa um valor inválido travar o jogo
-  if (inf) { const gi = pista.garfo?.i, qual = pista.decide(c); if (qual) escolhe(qual, gi); passoAfunda(dt); anima(dt); for (const q of pista.canions) if (q.ponte && !q.ok && c.i > q.i + q.g / 2 && !J.fim) { q.ok = true; renova(); J.total += 500; avisa('Ponte! +500', 1.4); } if (!J.fim) { falta = poeira.passo(dt * (c.loop && c.loop.v > 6 ? .25 : 1), c.i * 2); if (falta < 2.5) forte = tema.perigo[0] + ' te alcançou'; if (J.dist >= J.marco + 500) { J.marco += 500; avisa(num(J.marco) + ' m', 1.6); } passoCena(dt); ambiente(horaDe(J.dist)); } paredePoeira(poeira.s, falta, tJogo); chao.position.x = Math.round(c.x / 12) * 12; chao.position.z = Math.round(c.z / 12) * 12; if (forte) acaba(forte); }
+    const mu = c.colide(pista); if (inf && mu * 3.6 > limBat * veic.duro * (q.p?.moinho ? 2.2 : 1)) forte ||= causa('no muro', mu); bateu = Math.max(bateu, mu); }
+  if (!isFinite(c.x + c.z + c.h + c.vx + c.vz + c.y + c.w + c.r + c.rpm)) { const i = isFinite(c.i) ? c.i : INI; poe(i); } // proteção: nunca deixa um valor inválido travar o jogo
+  if (inf) { const gi = pista.garfo?.i, qual = pista.decide(c); if (qual) escolhe(qual, gi); passoAfunda(dt); anima(dt); for (const q of pista.canions) if (q.ponte && !q.ok && c.i > q.i + q.g / 2 && !J.fim) { q.ok = true; renova(); J.total += 500; avisa('Ponte! +500', 1.4); } passoMoinho(dt); if (!J.fim) { falta = poeira.passo(dt * (c.loop && c.loop.v > 6 ? .25 : moK > .5 ? .5 : 1), c.i * 2); if (falta < 2.5) forte = tema.perigo[0] + ' te alcançou'; if (J.dist >= J.marco + 500) { J.marco += 500; avisa(num(J.marco) + ' m', 1.6); } passoCena(dt); ambiente(horaDe(J.dist)); } paredePoeira(poeira.s, falta, tJogo); chao.position.x = Math.round(c.x / 12) * 12; chao.position.z = Math.round(c.z / 12) * 12; if (forte) acaba(forte); }
   if (bateu > 1) { tremor = Math.max(tremor, Math.min(.9, bateu * .08)); if (jogando) impacto(bateu); if (jogando && vibrar && pc) { ctl.vibra(bateu * .12, bateu * .08, 220); vibT = .25; } }
   if (jogando && vibrar && pc && (vibT -= dt) <= 0) { const k = clamp((c.escorrT - 3) / 14, 0, 1); if (k > .05 || fora && c.vel > 5) ctl.vibra(fora ? .25 : k * .12, k * .35, 120); vibT = .1; }
   if (jogando && !J.fim) { J.guarda = true; J.limMax = Math.max(J.limMax, limBat); J.volta += dt; carga(dt, bateu); pontua(dt, bateu, fora); areia(dt, fora); }
   // Rodas: marcas e fumaça
   const sh = Math.sin(c.h), ch = Math.cos(c.h);
-  for (const k in casco.chao) { const w = casco.chao[k], tr = k[0] === 'B', x = c.x + ch * w[0] + sh * w[2], z = c.z - sh * w[0] + ch * w[2], s = tr ? c.escorrT : c.escorrF; w[3] = x; w[4] = z; marca(k, x, z, c.noAr || c.rampa || c.loop ? 0 : clamp((s - 1.2) / 9, 0, tr ? .6 : .32) * (fora ? .5 : 1), c.alt - c.sl * (Math.sin(c.rumoP) * (x - c.x) + Math.cos(c.rumoP) * (z - c.z))); }
+  for (const k in casco.chao) { const w = casco.chao[k], tr = k[0] === 'B', x = c.x + ch * w[0] + sh * w[2], z = c.z - sh * w[0] + ch * w[2], s = tr ? c.escorrT : c.escorrF; w[3] = x; w[4] = z; marca(k, x, z, c.noAr || c.rampa || c.loop ? 0 : clamp((s - 1.2) / 9, 0, tr ? .6 : .32) * (fora ? .5 : 1), c.alt - c.sl * (Math.sin(c.rumoP) * (x - c.x) + Math.cos(c.rumoP) * (z - c.z)) - c.bk * (Math.cos(c.rumoP) * (x - c.x) - Math.sin(c.rumoP) * (z - c.z))); }
   const se = veic.sente || 1, f = clamp((c.escorrT - 1.5 * se) / (9 * se), 0, 1), po = fora ? 1 : .1; const terra = fora && c.vel > 5 && !c.noAr, umido = clima.v * (1 - clima.tu), leveF = V.Q.carroLeve ? .55 : 1; // sai ao longo do caminho da roda, sem buracos entre um quadro e outro
   sF += dt * (c.noAr || c.loop ? 0 : (f * 150 * (1 - .55 * umido) + (terra ? 45 : 0)) * leveF); while (sF > 1) { sF--; const w = casco.chao[tras[Math.random() * tras.length | 0]], u = Math.random(), x = w[3] + ((w[5] ?? w[3]) - w[3]) * u + aleat(.18), z = w[4] + ((w[6] ?? w[4]) - w[4]) * u, p = solta(x, z, c.vx * .16 + sh * f * 1.8, c.vz * .16 + ch * f * 1.8, (.07 + f * .13) / Math.sqrt(leveF), po); p.pneu = true; p.y = c.alt + .12; p.vx += aleat(.9 + f); p.vz += aleat(.9 + f); p.vy = .2 + Math.random() * .9; p.d = (1.2 + Math.random() * 1.6) * (.75 + .5 * f); p.e = (.62 + .5 * f) * (.6 + Math.random() * .8) * (veic.fumaca || 1); } for (const k of tras) { const w = casco.chao[k]; w[5] = w[3]; w[6] = w[4]; }
   { const v = fora && c.vel > 5 ? 1 : c.escorrT > 5 ? .3 : 0; sLa += c.noAr || c.loop ? 0 : dt * 55 * v; while (sLa > 1) { sLa--; const w = casco.chao[tras[Math.random() * tras.length | 0]]; lasca(w[3], w[4], c.vx * .35 + sh * 3, c.vz * .35 + ch * 3); } passoLascas(dt); }
@@ -930,23 +992,23 @@ function passoJogo(dt) {
 }
 function desenha(dt) {
   // A física anda em passos fixos; a sobra de tempo é completada só no desenho, senão o carro treme de um quadro para o outro
-  const so = c.loop ? 0 : acum, g = [c.x, c.z, c.y, c.alt, c.h]; if (so) { c.x += c.vx * so; c.z += c.vz * so; if (c.noAr) c.y += c.vy * so; c.alt -= c.sl * (c.vx * Math.sin(c.rumoP) + c.vz * Math.cos(c.rumoP)) * so; c.h += c.r * so; }
-  desenhaTransito(); desenhaCena(dt); [c.x, c.z, c.y, c.alt, c.h] = g;
+  const so = c.loop ? 0 : acum, g = [c.x, c.z, c.y, c.alt, c.h, c.rol]; if (so) { c.x += c.vx * so; c.z += c.vz * so; if (c.noAr) c.y += c.vy * so; c.alt -= (c.sl * (c.vx * Math.sin(c.rumoP) + c.vz * Math.cos(c.rumoP)) + c.bk * (c.vx * Math.cos(c.rumoP) - c.vz * Math.sin(c.rumoP))) * so; c.h += (c.pirueta ? velH : c.r) * so; if (c.flip) c.rol += velR * so; }
+  desenhaTransito(); desenhaCena(dt); [c.x, c.z, c.y, c.alt, c.h, c.rol] = g;
 }
 function desenhaCena(dt) {
-  const dh = c.h - c.rumoP, inc = Math.atan(c.sl); if (!c.noAr) { incP += (inc * Math.cos(dh) - incP) * (1 - Math.exp(-dt * 14)); incR += (-inc * Math.sin(dh) - incR) * (1 - Math.exp(-dt * 14)); } else incR *= Math.exp(-dt * 2);
-  altC += (c.alt - altC) * (1 - Math.exp(-dt * 7)); if (Math.abs(c.alt - altC) > 6) altC = c.alt; carro3d.position.set(c.x, cY(), c.z); carro3d.rotation.set(c.arfa + incP, c.h, c.rol + incR, 'YXZ'); if (c.rol) { P3.set(0, veic.meio, 0).applyEuler(carro3d.rotation); carro3d.position.x -= P3.x; carro3d.position.y += veic.meio - P3.y; carro3d.position.z -= P3.z; } // gira em torno do meio do carro
-  molaV += (-mola * 190 - molaV * 13) * dt; mola = clamp(mola + molaV * dt, -.13, .1); corpo.position.y = veic.rola < 0 ? 0 : mola; const k = 1 - Math.exp(-dt * 9), LR = veic.maxR ?? (veic.rola < 0 ? .5 : .075 * veic.rola);
+  const dh = c.h - c.rumoP, sd = Math.sin(dh), cd = Math.cos(dh); if (!c.noAr) { incP += (Math.atan(c.sl * cd + c.bk * sd) - incP) * (1 - Math.exp(-dt * 14)); incR += (Math.atan(c.sl * sd - c.bk * cd) - incR) * (1 - Math.exp(-dt * 14)); } else incR *= Math.exp(-dt * 2);
+  altC += (c.alt - altC) * (1 - Math.exp(-dt * 7)); if (Math.abs(c.alt - altC) > 6) altC = c.alt; carro3d.position.set(c.x, cY(), c.z); { if (c.sobra) { giraV += c.sobra; c.sobra = 0; } giraV += (-giraA * 130 - giraV * 13) * dt; giraA += giraV * dt; const pop = c.flip ? Math.sin(c.flip.f * 6.2832) * .1 : 0; popA += (pop - popA) * (1 - Math.exp(-dt * 22)); } carro3d.rotation.set(c.arfa + incP + popA, c.h, c.rol + incR + giraA, 'YXZ'); if (c.rol) { P3.set(0, veic.meio, 0).applyEuler(carro3d.rotation); carro3d.position.x -= P3.x; carro3d.position.y += veic.meio - P3.y; carro3d.position.z -= P3.z; } // gira em torno do meio do carro
+  molaV += (-(mola - (c.noAr && !c.caindo ? .055 : 0)) * 190 - molaV * 13) * dt; mola = clamp(mola + molaV * dt, -.13, .1); corpo.position.y = veic.rola < 0 ? 0 : mola; const k = 1 - Math.exp(-dt * 9), LR = veic.maxR ?? (veic.rola < 0 ? .5 : .075 * veic.rola);
   corpoR += (clamp(-c.ay * .0065 * veic.rola, -LR, LR) - corpoR) * k; corpoP += (clamp(c.ax * .0045, -.045, .04) - corpoP) * k; corpo.rotation.set(corpoP, 0, corpoR);
   for (const w in rodas) { const { e, s } = rodas[w], F = w[0] === 'F'; if (F) e.rotation.y += (c.esterco * (veic.vira ?? 1) - e.rotation.y) * (1 - Math.exp(-dt * 16)); s.rotation.x = -((F ? c.giroF : c.giroT) % 6.28318); }
   for (const l of casco.lant) l.emissiveIntensity = c.freio > .1 && c.marcha > 0 ? 7 : 1.4;
   camera(dt); P3.set(c.x, altC, c.z); sol.target.position.copy(P3); sol.position.copy(P3).add(SOL); { const U = mCh.uniforms; mCo.uniforms.dir.value.set(-.13 - c.vx * .012, 1, -c.vz * .012).normalize(); U.c.value.copy(P3); U.t.value += dt; U.h.value = R.domElement.height * .5; } if (folhas.visible) mFo.uniforms.L.value = sol.intensity * .42; const U = fM.uniforms; U.piso.value = altC; U.Lv.value.copy(SOL).normalize().transformDirection(cam.matrixWorldInverse.copy(cam.matrixWorld).invert());
-  V.render(dt, { x: c.x, y: c.alt, z: c.z, sl: c.sl, rumo: c.rumoP, reflexo: !c.loop && !c.caindo && camL < .05 && c.y > -.5, carro: carro3d });
+  V.render(dt, { x: c.x, y: c.alt, z: c.z, sl: c.sl, rumo: c.rumoP, reflexo: !c.loop && !c.caindo && Math.abs(c.bk) < .03 && camL < .05 && c.y > -.5, carro: carro3d });
 }
 function quadro(t) {
   requestAnimationFrame(quadro); const bruto = (t - ant) / 1000; ant = t; const dt = clamp(bruto, 0, .05); if (!dt) return; tamanho();
   ritmo(bruto);
-  leControle(); const pausa = garagem || jogando && !J.fim && (!$('ajustes').hidden || !!ctl.aprende); if (pausa !== pausado) { pausado = pausa; A?.sai.gain.setTargetAtTime(pausa || mudo ? 0 : .5, A.x.currentTime, .05); } if (!pausa) passoJogo(dt); desenha(dt); if (jogando) painel(false); if (avT > 0 && (avT -= dt) <= 0) { $('aviso').style.opacity = 0; J.feito = ''; }
+  leControle(); if (!$('ajustes').hidden) { txt('ecru', ctl.cru?.() || ''); if (inclina && performance.now() - giroC.t < 1000) { $('dincl').hidden = false; txt('dincl', `Agora: ${Math.round(Math.abs(giroC.a))}° ${Math.abs(giroC.a) < 1.5 ? 'nivelado' : giroC.a > 0 ? 'para a direita' : 'para a esquerda'}`); } } const pausa = garagem || jogando && !J.fim && (!$('ajustes').hidden || !!ctl.aprende); if (pausa !== pausado) { pausado = pausa; A?.sai.gain.setTargetAtTime(pausa || mudo ? 0 : .5, A.x.currentTime, .05); } if (!pausa) passoJogo(dt); desenha(dt); if (jogando) painel(false); if (avT > 0 && (avT -= dt) <= 0) { $('aviso').style.opacity = 0; J.feito = ''; }
 }
 document.querySelectorAll('.hud').forEach(e => e.hidden = true); aplicaMapa(mapa); usaAjuste(); estadoCtl(); c.ajuste = PRESETS.facil; placar(); poe(LARGADA - 4); usaQual(grafico === 'auto' ? toqueT ? 1 : 2 : grafico); tamanho(); camera(0, true);
 R.debug.checkShaderErrors = !!window.TESTE; await Promise.all([V.compilaA(cena), trocaVeiculo(mem.ler('veiculo', 'mustang'))]); $('c').classList.add('pronto'); aberto1 = true; pronto(true); mostraEu(); pedeNome();

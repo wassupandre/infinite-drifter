@@ -32,9 +32,9 @@
     reset(x, z, h) {
       Object.assign(this, { x, z, h, vx: 0, vz: 0, r: 0, w: 0, esterco: 0, volante: 0, marcha: 1, rpm: 900, troca: 0,
         ax: 0, ay: 0, giroF: 0, giroT: 0, deslize: 0, escorrT: 0, escorrF: 0, vel: 0, u: 0, piso: 1, gas: 0, freio: 0, golpe: 0, pirueta: null, curvaR: 0, sabao: 0,
-        y: 0, vy: 0, arfa: 0, noAr: false, rampa: null, ar: 0, arDist: 0, origem: '', flip: null, flipOk: null, rol: 0,
+        y: 0, vy: 0, arfa: 0, noAr: false, rampa: null, ar: 0, arDist: 0, origem: '', flip: null, flipOk: null, rol: 0, sobra: 0,
         loop: null, capota: false, caindo: null, fundo: false, voo: null,
-        alt: 0, sl: 0, cv: 0, gv: 9.81, rumoP: 0 }); // relevo: altura da pista, inclinação, curvatura vertical e peso aparente
+        alt: 0, sl: 0, cv: 0, gv: 9.81, rumoP: 0, bk: 0, adere: 1 }); // relevo: altura da pista, inclinação, curvatura vertical e peso aparente
     }
     // ent: { gas 0..1, freio 0..1, dir -1..1 (esquerda +), mao 0/1 }
     passo(dt, ent) {
@@ -43,7 +43,7 @@
       if (this.pirueta) return this.passoPirueta(dt, ent);
       if (this.noAr) return this.passoAr(dt, ent);
       if (this.sabao > 0) this.sabao -= dt;                       // pneus ainda sujos de óleo
-      const piso = this.piso * (this.sabao > 0 ? 0.6 : 1);
+      const piso = this.piso * (this.sabao > 0 ? 0.6 : 1) * this.adere; // adere: a curva inclinada aperta o carro contra o chão
       const A = this.ajuste, sh = Math.sin(this.h), ch = Math.cos(this.h);
       const u = -this.vx * sh - this.vz * ch;   // velocidade para a frente
       const v = -this.vx * ch + this.vz * sh;   // velocidade para a esquerda
@@ -178,42 +178,41 @@
     // Movimento especial: 360° completo sem perder o rumo. lado: +1 esquerda, -1 direita
     gira(lado) {
       if (this.pirueta || this.loop || this.capota || this.caindo || this.vel < 8 || this.u < 0.5) return false;
-      this.pirueta = this.novaPirueta(lado, 0.82); if (this.flip) this.flip.junto = this.pirueta.junto = true; return true;
+      this.pirueta = this.novaPirueta(lado, 0.8); if (this.flip) this.flip.junto = this.pirueta.junto = true; return true;
     }
     // Flip: dá um pulo (se estiver no chão) e gira 360° no eixo do comprimento. lado: +1 kickflip, -1 heelflip
     // duplo: 720°, com pulo mais alto
     flipa(lado, duplo = false) {
       if (this.flip || this.loop || this.capota || this.caindo || this.vel < 8) return false;
-      const ar = this.noAr && this.origem === 'rampa', pulo = duplo ? 6.7 : 4.9;
+      const ar = this.noAr && this.origem === 'rampa', pulo = duplo ? 6.9 : 4.9;
       if (!this.noAr) { const R = this.rampa; this.noAr = true; this.origem = 'pulo'; this.vy = R ? Math.max(R.canion ? 0 : pulo, Math.min(this.vel, R.canion ? R.canion.vmin * 1.15 : 99) * R.alt / R.comp) : pulo; if (R) { this.voo = R.canion || null; this.origem = 'rampa'; } this.y = Math.max(this.y, 0.01); this.rampa = null; this.ar = this.arDist = 0; }
       else if (duplo && !this.voo) this.vy += 1.8; // no desfiladeiro o double não dá altura extra
-      this.flip = { t: 0, T: duplo ? (ar ? 1.05 : 1.2) : ar ? 0.7 : 0.82, lado, ar, junto: false, voltas: duplo ? 2 : 1 };
+      { const tl = this.ateChao(), T = duplo ? clamp(tl * 0.92, 0.95, 1.5) : clamp(tl * 0.9, 0.62, 1); this.flip = { f: 0, T, v: 1 / T, lado, ar, junto: false, voltas: duplo ? 2 : 1 }; }
       if (this.pirueta && !this.pirueta.oleo) this.flip.junto = this.pirueta.junto = true;
       return true;
     }
-    // Segundo toque no meio do flip: emenda mais uma volta, continuando do ângulo em que está
-    dobraFlip() {
-      const q = this.flip; if (!q || q.voltas > 1) return false; const f = Math.min(1, q.t / q.T), r = f * f * (3 - 2 * f) / 2; let a = 0, b = 1; for (let k = 0; k < 20; k++) { const m = (a + b) / 2; if (m * m * (3 - 2 * m) < r) a = m; else b = m; }
-      q.voltas = 2; q.T = q.ar ? 1.05 : 1.2; q.t = a * q.T; if (!this.voo) this.vy += 1.8; return true;
-    }
+    // Quanto falta para tocar o chão, com o peso de agora
+    ateChao() { const g = Math.max(this.gv || 9.81, 4); return (this.vy + Math.sqrt(Math.max(0, this.vy * this.vy + 2 * g * Math.max(0, this.y)))) / g; }
+    // O giro dura quase todo o tempo no ar: sai e chega macio, e acelera um pouco se o chão vier antes
     passoFlip(dt) {
-      const q = this.flip; if (!q) return; q.t += dt; const f = Math.min(1, q.t / q.T); this.rol = q.lado * q.voltas * 2 * Math.PI * f * f * (3 - 2 * f);
-      if (f >= 1) this.fechaFlip(q);
+      const q = this.flip; if (!q) return; const v = 1 / q.T, corre = this.noAr ? (1 - q.f) / Math.max(this.ateChao() - 0.05, 0.03) : v; q.v += (clamp(corre, v, v * 1.35) - q.v) * Math.min(1, dt * 24); q.f = Math.min(1, q.f + q.v * dt);
+      this.rol = q.lado * q.voltas * 2 * Math.PI * (q.f - 0.8 * Math.sin(2 * Math.PI * q.f) / (2 * Math.PI)); if (q.f >= 1) this.fechaFlip(q);
     }
-    fechaFlip(q) { this.flip = null; this.rol = 0; this.flipOk = { ar: q.ar, junto: q.junto, lado: q.lado, voltas: q.voltas }; }
+    // sobra: embalo do giro que o desenho amortece depois de fechar a volta
+    fechaFlip(q) { this.sobra = q.lado * q.voltas * 2 * Math.PI * 0.2 * q.v; this.flip = null; this.rol = 0; this.flipOk = { ar: q.ar, junto: q.junto, lado: q.lado, voltas: q.voltas }; }
     // Tocou o chão no meio do giro: perto do fim ainda salva, senão cai torto
     pousaFlip() {
       const q = this.flip; if (!q) return false; if (Math.abs(this.rol) > q.voltas * 2 * Math.PI - 0.9) { this.fechaFlip(q); return false; }
       this.flip = null; this.rol = 0; this.vx *= 0.6; this.vz *= 0.6; this.sabao = 1; return true;
     }
-    novaPirueta(lado, T) { return { t: 0, lado, T, ini: this.deslize, fim: this.deslize, r: this.r, w: this.w, est: this.esterco, vol: this.volante, curva: clamp(this.curvaR, -0.9, 0.9), ar: this.noAr && this.origem === 'rampa', junto: false }; }
+    novaPirueta(lado, T) { return { t: 0, lado, T, ini: this.deslize, fim: this.deslize, r: this.r, giro: clamp(this.r - clamp(this.curvaR, -0.9, 0.9), -3, 3), w: this.w, est: this.esterco, vol: this.volante, curva: clamp(this.curvaR, -0.9, 0.9), ar: this.noAr && this.origem === 'rampa', junto: false }; }
     // Óleo: roda sem querer, perde velocidade, quase não obedece ao volante e sai torto
     derrapa(lado, sobra) {
       if (this.vel < 6 || this.noAr || this.pirueta?.oleo) return false;
       const q = this.novaPirueta(lado, 1.25); this.pirueta = Object.assign(q, { oleo: true, fim: sobra, r: 0, w: this.vel / C.raio, est: 0, curva: q.curva * 0.3 }); return true;
     }
     passoPirueta(dt, ent) {
-      const q = this.pirueta; q.t += dt; const oleo = q.oleo, f = Math.min(1, q.t / q.T), e = oleo ? f * f * (3 - 2 * f) : f * f * (2.55 - 1.55 * f); // chega ao fim ainda girando, sem arrastar
+      const q = this.pirueta; q.t += dt; const oleo = q.oleo, f = Math.min(1, q.t / q.T), e = f * f * (3 - 2 * f), cheio = Math.sin(Math.PI * f);
       let v = Math.hypot(this.vx, this.vz); v *= Math.exp(-dt * (oleo ? 0.32 : ent.gas > 0.2 ? 0.05 : 0.25) - dt * ent.freio * (oleo ? 0.15 : 0.6));
       this.volante += clamp(ent.dir - this.volante, -dt * 5.5, dt * 5.5);
       // A trajetória mantém a curva que já fazia; mexer no volante abre ou fecha
@@ -222,16 +221,17 @@
       this.vx = -Math.sin(rumo) * v; this.vz = -Math.cos(rumo) * v; this.x += this.vx * dt; this.z += this.vz * dt;
       if (!oleo) { // já vai saindo na posição que o jogador pede agora, e não na de antes da manobra
         const mudou = clamp(Math.abs(this.volante - q.vol) * 1.6, 0, 1), pede = Math.abs(q.ini) > 0.14 || ent.mao ? this.volante * (ent.gas > 0.2 || ent.mao ? 0.6 : 0.25) : q.ini + (this.volante - q.vol) * 0.14; q.fim = q.ini + (pede - q.ini) * mudou; }
-      const rel = q.ini + (q.lado * 2 * Math.PI + q.fim - q.ini) * e; this.h = rumo + rel;   // termina no ângulo pedido
+      // Começa na rotação que o carro já tinha e termina na que ele vai ter: nenhum tranco na entrada nem na saída
+      const rel = q.ini + (q.lado * 2 * Math.PI + q.fim - q.ini) * e + (oleo ? 0 : q.T * (q.giro * f * (1 - f) * (1 - f) - q.lado * 1.5 * f * f * (1 - f))); this.h = rumo + rel;
       this.r = 0; this.vel = v; this.u = v * Math.cos(rel); this.deslize = Math.atan2(Math.sin(rel), Math.cos(rel));
-      this.gas = ent.gas; this.freio = 0; this.ax = 0; this.ay = 0;
+      this.gas = ent.gas; this.freio = 0; this.ax = -7 * Math.cos(rel) * cheio; this.ay = 7 * Math.sin(rel) * cheio; // a carroceria balança com a freada dos pneus
       const max = this.ajuste.esterco * Math.PI / 180, livre = clamp(this.volante * max * (1 - 0.52 * clamp((v - 8) / 32, 0, 1)) - q.fim * (0.35 + 0.55 * this.ajuste.ajuda), -max, max); // rodas prontas para o comando atual
       this.esterco += ((f < 0.55 ? -q.lado * 0.5 : oleo ? q.est : livre) - this.esterco) * Math.min(1, dt * 16);
-      this.escorrT = this.noAr ? 0 : 9 * Math.sin(Math.PI * f); this.escorrF = this.escorrT * 0.6; this.giroT += v / C.raio * 1.4 * dt; this.giroF += this.u / C.raio * dt;
+      this.escorrT = this.noAr ? 0 : 9 * cheio; this.escorrF = this.escorrT * 0.6; this.giroT += v / C.raio * 1.4 * dt; this.giroF += this.u / C.raio * dt;
       this.rpm += (6200 - this.rpm) * Math.min(1, dt * 8);
       if (v < 4) this.pirueta = null;
       else if (f >= 1) { // devolve o carro ao estado de antes: o drift continua de onde parou
-        this.pirueta = null; this.r = oleo ? q.r : taxa + q.lado * 0.5; this.w = oleo ? q.w : Math.max(q.w, v / C.raio); if (oleo) this.esterco = q.est; this.curvaR = taxa;
+        this.pirueta = null; this.r = oleo ? q.r : taxa + q.lado * 1.5; this.w = oleo ? q.w : Math.max(q.w, v / C.raio); if (oleo) this.esterco = q.est; this.curvaR = taxa;
         if (oleo) this.sabao = 1.3; else this.piruetaOk = { ar: q.ar, junto: q.junto };
       }
     }
