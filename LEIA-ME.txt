@@ -32,6 +32,7 @@ visual.js       relevo, ceu, sombras, reflexo, luz volumetrica, desfoque e cor
 motor.js        som do motor, batidas e explosao
 ambiente.js     sons ambientes de cada mapa
 controle.js     leitura de controles
+conquistas.js   conquistas: lista, progresso, aviso e pagina
 car.js          modelo 3D do Mustang, ja otimizado
 veiculos.js     ficha e montagem dos outros veiculos
 veiculos/       modelos dos outros veiculos (so o escolhido e baixado)
@@ -77,6 +78,13 @@ Muro: de lado e a menos de 1 m, os pontos acumulam (300, 750 ou 1.400 por segund
 Marcador de curva (poste na zebra de dentro): 500, 1.000 ou 2.500 pontos conforme a distancia. Derrubar acaba com o combo.
 Tandem: passar de lado coladinho em um carro em movimento, +750.
 Nesses tres, o multiplicador conta no maximo ate x10.
+
+CONQUISTAS
+Sao 50, em quatro niveis (bronze, prata, ouro e lendarias), somando 1.000 XP. Ficam em Conquistas, na tela inicial.
+Quando uma e liberada, aparece um aviso na tela. Corridas com o limite de impacto acima de 16 nao contam.
+Com nome no ranking, o progresso fica no Supabase e vale em outro aparelho com a mesma conta. Sem nome, fica so no navegador.
+Para editar nome, texto, meta ou XP: tabela "conquistas" no Supabase. O jogo le de la.
+A lista de reserva, usada sem internet, esta em conquistas.js. O banco foi criado com ferramentas/conquistas.sql (ja aplicado).
 
 CENARIOS E CLIMA
 A corrida comeca no deserto e, a cada 30 mil pontos mais ou menos, passa aos poucos

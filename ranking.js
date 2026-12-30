@@ -3,7 +3,7 @@
 window.Ranking = (() => {
   const URL_SUPABASE = 'https://mhlqqcfwgxjlqaxnhkdn.supabase.co', CHAVE_PUBLICA = 'sb_publishable_gUGiLitu1_S6okpYZZPjrA_Jy2at9xN';
   const url = window.RANKING_TESTE?.url ?? URL_SUPABASE, chave = window.RANKING_TESTE?.chave ?? CHAVE_PUBLICA, GUARDA = 'mdrift.jogador', IDA = 'mdrift.login', VISITA = 'mdrift.visitante';
-  let eu = null, corrida = null, semVeiculo = false, fila = Promise.resolve(); // fila: a corrida nova só abre depois que a anterior foi gravada
+  let eu = null, corrida = null, semVeiculo = false, semConquistas = false, fila = Promise.resolve(); // fila: a corrida nova só abre depois que a anterior foi gravada
   try { eu = JSON.parse(localStorage.getItem(GUARDA)); } catch {}
   const guarda = v => { eu = v; try { v ? localStorage.setItem(GUARDA, JSON.stringify(v)) : localStorage.removeItem(GUARDA); } catch {} };
   // ---- Conta Google (opcional). O login serve só para receber a chave deste aparelho: o acesso é encerrado em seguida e nada dele fica guardado
@@ -37,7 +37,9 @@ window.Ranking = (() => {
     abre(mapa, veiculo) { const k = eu?.chave, simples = () => chama('abre_corrida', { p_chave: k, p_mapa: mapa }, 2); corrida = this.ligado && k ? fila.then(async () => { if (semVeiculo) return simples(); const r = await chama('abre_corrida', { p_chave: k, p_mapa: mapa, p_veiculo: veiculo }, 2); return r.erro === 'antiga' ? (semVeiculo = true, simples()) : r; }) : null; corrida?.then(r => { if (r.erro === 'jogador') guarda(null); }); },
     // A cada 10 s o servidor confere se o avanço cabe no tempo que passou
     marca(pontos, distancia) { const c = corrida, k = eu?.chave; if (c && k) c.then(r => r.corrida && c === corrida && chama('marca_corrida', { p_chave: k, p_corrida: r.corrida, p_pontos: pontos, p_distancia: distancia })); },
-    async fecha(pontos, distancia) { const c = corrida; corrida = null; if (!c || !eu) return { erro: 'sem_corrida' }; const k = eu.chave, envio = c.then(r => r.corrida ? chama('salva_corrida', { p_chave: k, p_corrida: r.corrida, p_pontos: pontos, p_distancia: distancia }, 3) : r); fila = envio; return envio; },
+    // resumo: os números da corrida para as conquistas. Vai depois da pontuação e não atrasa o placar
+    async fecha(pontos, distancia, resumo) { const c = corrida; corrida = null; if (!c || !eu) return { erro: 'sem_corrida' }; const k = eu.chave, envio = c.then(async r => { if (!r.corrida) return r; const v = await chama('salva_corrida', { p_chave: k, p_corrida: r.corrida, p_pontos: pontos, p_distancia: distancia }, 3); if (v.posicao && resumo && !semConquistas) chama('salva_resumo', { p_chave: k, p_corrida: r.corrida, p_resumo: resumo }, 2).then(d => { if (d.erro === 'antiga') semConquistas = true; else if (k === eu?.chave) this.aoResumo?.(d); }); return v; }); fila = envio; return envio; },
+    async conquistas() { if (semConquistas) return null; const k = eu?.chave, d = await chama('ver_conquistas', { p_chave: k ?? null }); if (d.erro === 'antiga') semConquistas = true; return d.erro || k !== eu?.chave ? null : d; },
     async lista() { const r = await chama('ranking_geral'); return Array.isArray(r) ? { ranking: r } : r; }
   };
 })();
