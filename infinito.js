@@ -184,6 +184,14 @@
       if (this.outro && !this.ramo) this.outro.gera(Math.min(ate, this.garfo.i + 260));
       while (this.rampas.length && this.rampas[0].i < this.fim - 12) { const q = this.rampas.shift(); this.poeRampa(q); }
       while (this.proxObs < this.fim - 40) this.obstaculo();
+      for (const n of this.notas) if (!n.visto && n.f < this.fim - 40) { n.visto = true; this.marcador(n); }
+    }
+    // Marcador de curva (clipping point): poste flexível na zebra de dentro. Passar perto dele de lado vale pontos
+    marcador(n) {
+      if (n.raio > 95 || n.ang < .42 || this.rnd() > .95 || this.garfo || this.garfoEm || this.outro || this.ramo) return;
+      const i = Math.round(n.i + (n.f - n.i) * this.entre(.45, .62)), p = this.em(i); if (i < 130 || p.tunel || p.viaduto || p.moinho || p.ponte || p.buraco || Math.abs(p.sl) > .02) return;
+      if (this.zonas.some(z => i > z.a - 4 && i < z.b + 4) || this.obs.some(o => Math.abs(o.i - i) < 9 || o.tipo === 'rampa' && i > o.i - 22 && i < o.i + 50)) return;
+      const l = n.lado * (p.meia + .75), x = p.x + p.ex * l, z = p.z + p.ez * l; this.guarda({ tipo: 'clip', i, l: n.lado, x, z, h: p.h, circ: [{ x, z, r: .1, mole: true }], min: 9, livre: null, topo: 1.4 });
     }
     poda(i) { const n = i - this.base; if (n > 0) { this.p.splice(0, n); this.base = i; this.notas = this.notas.filter(o => o.f > i); this.obs = this.obs.filter(o => o.i > i); this.zonas = this.zonas.filter(o => o.b > i); this.larguras = this.larguras.filter(o => o.b > i); this.margens = this.margens.filter(o => o.b > i); { let j = 0; while (j < this.nos.length && this.nos[j][0] < i) j++; if (j > 1) this.nos.splice(0, j - 1); } this.moinhos = this.moinhos.filter(o => o.b + 50 > i); this.loops = this.loops.filter(o => o.i > i + 1); this.canions = this.canions.filter(o => o.i + o.g > i); this.tuneis = this.tuneis.filter(o => o.b > i); this.placas = this.placas.filter(o => o.i > i); } }
     // ---- Obstáculos: só em trecho visível e sempre com passagem livre ----
@@ -237,7 +245,7 @@
     // Toques nos obstáculos perto do carro. Devolve { forca, oleo, cones: [...], raspou: [...] }
     toca(c) {
       if (this.outro && !this.ramo && this.garfo) { const q = this.perto(c.x, c.z, c.i); this.garfo.naOutra = !!q.outro; }
-      const R = { forca: 0, oleo: false, cones: [], multa: 0, raspou: [], voou: 0 };
+      const R = { forca: 0, oleo: false, cones: [], multa: 0, raspou: [], voou: 0, clip: null, errou: false };
       if (c.loop || c.capota || c.caindo) return R;
       for (const q of this.transito) { if (!q.vivo || q.passou || Math.abs(q.s - c.i) > 16) continue;
         for (const m of [-1.45, 0, 1.45]) { const k = c.folga(q.x - Math.sin(q.h) * m, q.z - Math.cos(q.h) * m, .92); q.min = Math.min(q.min, k.d); if (k.d >= 0) continue; if (c.y > 1.3) { q.voou = true; continue; }
@@ -248,9 +256,11 @@
         if (o.tipo === 'arco') { const dx = c.x - o.x, dz = c.z - o.z, a = -dx * Math.sin(o.h) - dz * Math.cos(o.h), l = -dx * Math.cos(o.h) + dz * Math.sin(o.h); if (o.a0 < 0 && a >= 0) { const m = Math.hypot(l, c.y + .6 - o.cy); if (c.noAr && m < o.raio - .5) R.arco = 'passou'; else if (m < o.raio + 1.1 && c.y > .5) R.arco = 'raspou'; } o.a0 = a; }
         if (o.tipo === 'rampa') { if (o.i < c.i - 12) o.passou = true; continue; }
         if (o.oleo) { const dx = c.x - o.x, dz = c.z - o.z, a = -dx * Math.sin(o.giro) - dz * Math.cos(o.giro), l = -dx * Math.cos(o.giro) + dz * Math.sin(o.giro); if ((a / (o.ra + c.caixa[1] * .52)) ** 2 + (l / (o.rl + c.caixa[0] * .62)) ** 2 < 1 && !c.noAr) { R.oleo = !o.usado; o.usado = true; } if (o.i < c.i - 8) o.passou = true; continue; }
-        for (const q of o.circ) { if (q.solto) continue; const k = c.folga(q.x, q.z, q.r); o.min = Math.min(o.min, k.d); if (k.d >= 0) continue; if (c.y > o.topo) { o.voou = true; continue; } o.bateu = true;
+        for (const q of o.circ) { if (q.solto) continue; const k = c.folga(q.x, q.z, q.r); if (k.d < o.min) { o.min = k.d; o.ang = Math.abs(c.deslize); } if (k.d >= 0) continue; if (c.y > o.topo) { o.voou = true; continue; } o.bateu = true;
+          if (o.tipo === 'clip') { q.solto = true; R.errou = true; R.cones.push(q); continue; }
           if (q.mole) { q.solto = true; if (!o.multa) { o.multa = true; R.multa++; } c.vx *= .985; c.vz *= .985; R.cones.push(q); continue; }
           c.x -= k.nx * k.d; c.z -= k.nz * k.d; R.forca = Math.max(R.forca, c.impulso(k.rx, k.rz, k.nx, k.nz)); }
+        if (o.tipo === 'clip') { if (o.i < c.i - 2) { o.passou = true; if (!o.bateu && !o.voou && o.min < 1.8 && c.vel > 9) R.clip = o; } continue; }
         if (o.i < c.i - 5) { o.passou = true; if (o.voou && !o.bateu) R.voou++; else if (!o.bateu && o.tipo !== 'arco' && o.min < 1.1 && c.vel > 9) R.raspou.push(o); }
       }
       return R;

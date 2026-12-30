@@ -72,12 +72,26 @@ O multiplicador nao tem limite: +1 a cada 2,2 s de drift, +1 por 360, flip ou ba
 +2 por double flip e extra ao combinar manobras.
 Manobras ao mesmo tempo: duas valem +1.000 a mais; as tres (360, flip e backflip), +4.000. Bater ou ficar 1 s sem drift encerra o combo.
 
+RISCO E RECOMPENSA
+Muro: de lado e a menos de 1 m, os pontos acumulam (300, 750 ou 1.400 por segundo, vezes o multiplicador). Encostou, perde o que juntou.
+Marcador de curva (poste na zebra de dentro): 500, 1.000 ou 2.500 pontos conforme a distancia. Derrubar acaba com o combo.
+Tandem: passar de lado coladinho em um carro em movimento, +750.
+Nesses tres, o multiplicador conta no maximo ate x10.
+
 CENARIOS E CLIMA
 A corrida comeca no deserto e, a cada 30 mil pontos mais ou menos, passa aos poucos
 para a selva, a neve e de volta ao deserto. A chuva aparece e some sozinha.
 Tuneis, lagos, desfiladeiros e loops marcam as mudancas. Neve e chuva deixam a pista mais escorregadia.
 Rodamoinho: a pista sobe em espiral por duas voltas completas (720 graus). Vale +5.000 e +3 no multiplicador; a muralha perde velocidade ali.
 Ha carros em movimento, rampas com arco de fogo (+2.000 e +2 no multiplicador) e pontes e viadutos sem mureta.
+
+CONTA GOOGLE (OPCIONAL)
+O botao Entrar com Google so aparece quando o Google esta ligado no Supabase e o jogo e aberto pelo site.
+1. Rode ferramentas/conta_google.sql no banco (uma vez).
+2. No Google Cloud, crie um ID de cliente OAuth do tipo Aplicativo da Web, com esta URI de redirecionamento:
+   https://mhlqqcfwgxjlqaxnhkdn.supabase.co/auth/v1/callback
+3. No Supabase: Authentication > Sign In / Providers > Google. Ligue e cole o ID e a chave secreta. A chave secreta fica so la, nunca nos arquivos.
+4. No Supabase: Authentication > URL Configuration > Redirect URLs. Adicione o endereco do jogo.
 
 RANKING
 O nome e pedido na primeira corrida e fica salvo no navegador. Endereco e chave publica do Supabase: ranking.js.
