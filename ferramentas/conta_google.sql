@@ -7,7 +7,7 @@ alter table public.acessos enable row level security;
 revoke all on public.acessos from anon, authenticated;
 
 -- Interna: de quem é esta chave de aparelho?
-create function public.quem(p_chave text) returns bigint
+create or replace function public.quem(p_chave text) returns bigint
 language sql stable security definer set search_path = '' as $$
   select id from public.jogadores where chave = sha256(convert_to(p_chave, 'UTF8'))
   union all select jogador from public.acessos where chave = sha256(convert_to(p_chave, 'UTF8')) limit 1
