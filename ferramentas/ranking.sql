@@ -49,7 +49,7 @@ end $$;
 create function public.ranking_geral() returns json
 language sql stable security definer set search_path = '' as $$
   select coalesce(json_agg(json_build_object('nome', t.nome, 'pontos', t.pontos, 'mapa', t.mapa) order by t.pontos desc, t.criado), '[]'::json)
-  from (select * from (select distinct on (p.jogador) j.nome, p.pontos, p.mapa, p.criado from public.pontuacoes p join public.jogadores j on j.id = p.jogador order by p.jogador, p.pontos desc, p.criado) m order by m.pontos desc, m.criado limit 5) t
+  from (select * from (select distinct on (p.jogador) j.nome, p.pontos, p.mapa, p.criado from public.pontuacoes p join public.jogadores j on j.id = p.jogador order by p.jogador, p.pontos desc, p.criado) m order by m.pontos desc, m.criado limit 10) t
 $$;
 
 -- Grava a corrida aberta, se os números couberem no tempo que ela durou
@@ -162,7 +162,7 @@ end $$;
 create or replace function public.ranking_geral() returns json
 language sql stable security definer set search_path = '' as $$
   select coalesce(json_agg(json_build_object('nome', t.nome, 'pontos', t.pontos, 'mapa', t.mapa, 'veiculo', t.veiculo) order by t.pontos desc, t.criado), '[]'::json)
-  from (select * from (select distinct on (p.jogador) j.nome, p.pontos, p.mapa, p.veiculo, p.criado from public.pontuacoes p join public.jogadores j on j.id = p.jogador order by p.jogador, p.pontos desc, p.criado) m order by m.pontos desc, m.criado limit 5) t
+  from (select * from (select distinct on (p.jogador) j.nome, p.pontos, p.mapa, p.veiculo, p.criado from public.pontuacoes p join public.jogadores j on j.id = p.jogador order by p.jogador, p.pontos desc, p.criado) m order by m.pontos desc, m.criado limit 10) t
 $$;
 
 revoke execute on function public.abre_corrida(text, text, text) from public, authenticated;
