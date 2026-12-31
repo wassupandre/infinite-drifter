@@ -69,9 +69,6 @@ dt{font-weight:700}dd{margin:0}
 #ajustes label{display:grid;grid-template-columns:1fr auto;margin-top:10px;font-weight:700;font-size:15px}
 #ajustes small{grid-column:1/-1;font-weight:500;font-size:13px;line-height:1.3}
 #ajustes input{grid-column:1/-1;width:100%;height:30px;accent-color:var(--red);margin:0}
-#pre{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-#pre button{height:44px;background:#e4d6bd;font-weight:700;font-size:14px}
-#pre button.on{background:var(--red);color:#fff}
 #acoes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}#acoes button{height:46px;background:#e4d6bd;font-weight:700;font-size:15px}#acoes #bcont{grid-column:1/-1;background:var(--red);color:#fff}body:not(.jogo) :is(#bcont,#bres){display:none}#ajustes details{border-top:1px solid #1d151233}#ajustes details[open]{padding-bottom:14px}#ajustes summary{height:46px;line-height:46px;font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}#ajustes summary::-webkit-details-marker{display:none}#ajustes summary::after{content:'+';font-size:22px}#ajustes details[open] summary::after{content:'−'}.aberto #toque,.aberto #aviso,.aberto .carga{visibility:hidden}#ectl{margin:0 0 10px;font-size:15px;line-height:1.35}.bts{display:flex;flex-wrap:wrap;gap:6px}.bts button{flex:1 1 auto;height:44px;padding:0 12px;background:#e4d6bd;font-weight:700;font-size:14px}.bts button:disabled{opacity:.5;cursor:default}
 :is(#graf,#cams){display:grid;grid-template-columns:1fr 1fr}:is(#graf,#cams,#dirs) .on{background:var(--red);color:#fff}#notag{margin:8px 0;font-size:13px;line-height:1.3}#ajustes .bts .off{background:#5a4a3c;color:#fff}#ajustes input:disabled{opacity:.4}
 #assist{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 32px));padding:22px;background:var(--cream);color:var(--dark);text-align:center}#assist p{margin:6px 0 18px;font-size:18px}#assist b{display:block;font-size:32px;font-weight:900;line-height:1.1}#assist button{height:44px;padding:0 22px;background:#e4d6bd;font-weight:700}
@@ -223,11 +220,6 @@ window.etapa = (v, prox, t) => { const b = document.querySelector('#barra i'); i
 <label for="vmotor">Volume do motor<output id="ovm"></output><input type="range" id="vmotor" min="0" max="1.4" step="0.05"></label>
 <label for="vamb">Volume do ambiente<output id="oamb"></output><input type="range" id="vamb" min="0" max="2" step="0.1"></label>
 </details>
-<details><summary>Física e dificuldade</summary>
-<div id="pre"><button data-p="facil">Fácil</button><button data-p="equilibrado">Médio</button><button data-p="livre">Livre</button></div>
-<div id="sl"></div>
-<label for="lbat">Impacto que encerra<output id="obat"></output><input type="range" id="lbat" min="6" max="40" step="1"><small>Vale para qualquer lado do carro. Mais baixo é mais difícil; acima de 16 não conta para o recorde.</small></label>
-</details>
 <details><summary>Controle</summary>
 <p id="ectl" role="status"></p><p id="ecru"></p>
 <div class="bts"><button id="bmap">Configurar botões</button><button id="bpad">Botões padrão</button><button id="bvib">Vibração: ligada</button></div>
@@ -236,24 +228,24 @@ window.etapa = (v, prox, t) => { const b = document.querySelector('#barra i'); i
 <div id="assist" role="dialog" aria-label="Configurar controle" hidden><span id="conta"></span><p>No controle, acione<b id="passo"></b></p><button id="canc">Cancelar</button></div>
 <div id="carga" hidden></div>
 
-<script src="ranking.js?v=7"></script>
-<script src="conquistas.js?v=7"></script>
-<script src="fisica.js?v=7"></script>
-<script src="ambiente.js?v=7"></script>
-<script src="mapas.js?v=7"></script>
-<script src="visual.js?v=7"></script>
-<script src="infinito.js?v=7"></script>
-<script src="motor.js?v=7"></script>
-<script src="controle.js?v=7"></script>
+<script src="ranking.js?v=8"></script>
+<script src="conquistas.js?v=8"></script>
+<script src="fisica.js?v=8"></script>
+<script src="ambiente.js?v=8"></script>
+<script src="mapas.js?v=8"></script>
+<script src="visual.js?v=8"></script>
+<script src="infinito.js?v=8"></script>
+<script src="motor.js?v=8"></script>
+<script src="controle.js?v=8"></script>
 <script>etapa(.2, .45)</script>
 <script src="car.js"></script>
 <script src="lib/three.js"></script>
 <script>etapa(.45, .6)</script>
 <script src="compacto.js"></script>
-<script src="veiculos.js?v=7"></script>
+<script src="veiculos.js?v=8"></script>
 <script type="module">
 const T = window.THREE; // versão local da biblioteca Three.js 0.187.0
-const $ = i => document.getElementById(i), { Carro, Pista, PRESETS, TRACADO, piloto, clamp } = Drift;
+const $ = i => document.getElementById(i), { Carro, Pista, TRACADO, piloto, clamp } = Drift;
 const mem = { ler: (k, p) => { try { return JSON.parse(localStorage.getItem('mdrift.' + k)) ?? p; } catch { return p; } }, por: (k, v) => { try { localStorage.setItem('mdrift.' + k, JSON.stringify(v)); } catch {} } };
 let semente = 7; const rnd = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
 
@@ -898,23 +890,23 @@ let vezRk = 0;
 const linhaRk = (x, i) => { const li = document.createElement('li'), a = document.createElement('b'), b = document.createElement('span'), d = document.createElement('b'); a.textContent = i + 1; b.textContent = x.nome; if (nomeV(x.veiculo)) { const s = document.createElement('small'); s.textContent = nomeV(x.veiculo); b.append(' ', s); } b.title = NMAPA[x.mapa] || ''; d.textContent = num(x.pontos); li.append(a, b, d); if (x.nome === Ranking.nome) li.className = 'eu'; return li; };
 async function abrePlacar() { fechaTelas(); $('inicio').hidden = true; $('placar').hidden = false; $('plista').textContent = ''; $('pfecha').focus({ preventScroll: true }); if (!Ranking.ligado) { $('ppos').textContent = 'O ranking está desligado nesta versão.'; return; } $('ppos').textContent = 'Carregando'; const r = await Ranking.lista(); if (!r.ranking) { $('ppos').textContent = 'Sem conexão com o ranking.'; return; }
   $('plista').replaceChildren(...r.ranking.map(linhaRk)); $('ppos').textContent = r.ranking.length ? recI.pts ? `Seu recorde: ${num(recI.pts)} pontos` : 'Jogue para entrar na lista.' : 'Ninguém pontuou ainda.'; }
-async function mostraRank(envio, vale) { if (!Ranking.ligado) return; const v = ++vezRk, pos = $('fpos'); $('fim').classList.add('online'); $('frank').hidden = false; $('flista').textContent = ''; pos.textContent = envio ? 'Enviando sua pontuação' : 'Carregando';
+async function mostraRank(envio) { if (!Ranking.ligado) return; const v = ++vezRk, pos = $('fpos'); $('fim').classList.add('online'); $('frank').hidden = false; $('flista').textContent = ''; pos.textContent = envio ? 'Enviando sua pontuação' : 'Carregando';
   let r = envio ? await envio : null; const falha = r?.erro; if (!r?.ranking) r = await Ranking.lista(); if (v !== vezRk) return;
   if (!r.ranking) { pos.textContent = 'Sem conexão. Esta pontuação não foi para o ranking.'; return; }
   $('flista').replaceChildren(...r.ranking.map(linhaRk));
-  pos.textContent = r.posicao ? `Você está em ${r.posicao}º, com ${num(r.melhor)} pontos` : !vale ? 'Esta corrida não conta para o ranking.' : falha ? 'Esta pontuação não foi para o ranking.' : !r.ranking.length ? 'Ninguém pontuou ainda.' : ''; }
+  pos.textContent = r.posicao ? `Você está em ${r.posicao}º, com ${num(r.melhor)} pontos` : falha ? 'Esta pontuação não foi para o ranking.' : !r.ranking.length ? 'Ninguém pontuou ainda.' : ''; }
 function comeca(m = 'infinito') { if (garagem || $('go').disabled || !$('quem').hidden) return; fechaTelas(); if (pedeNome()) { querJogar = true; return; } querJogar = false; corpoC.remove('menuab'); m = 'infinito'; // o circuito ficou só como fundo da tela inicial
   if (modo === 'infinito' && jogando && J.guarda) salvaRec(); J.guarda = false; ligaSom(); A?.x.resume?.(); jogando = true; ligaGiro(); acordado(); document.body.classList.add('jogo'); $('inicio').hidden = $('fim').hidden = true; abreAj(false); $('bini').hidden = false; document.querySelectorAll('.hud').forEach(e => e.hidden = false); pintaFps();
-  Object.assign(J, { total: 0, combo: 0, mult: 1, bonus: 0, tempo: 0, folga: 0, volta: 0, prog: 0, valendo: true, saiu: false, fim: null, explodiu: false, fimT: 0, areia: 0, areiaT: 0, loops: 0, carga: 1, cargaF: 1, giros: 0, flips: 0, backs: 0, cargaB: 1, tres: 0, triplos: 0, grupo: { k: [], n: 0 }, duplo: false, moinhos: 0, duplos: 0, marcoD: 0, pontos: 0, rep: {}, melhorSalto: -99, limMax: 0, rumo: 1, feito: '', saltos: 0, maiorS: 0, dist: 0, marco: 0, quase: 0, maior: 0, clips: 0, muros: 0, rz: 0, rzT: 0, rzD: 9, rzMin: 9, rzEsp: 0, driftS: 0, arcos: 0, tandens: 0, perfeitos: 0, abismos: 0, pontes: 0, multM: 1, velM: 0, limpo: 0, limpoI: 0, biomas: new Set(), conqT: 0, conq: false }); Conquistas.comeca(); trocaModo(m); vezRk++; J.envio = null; J.marcaT = 0; if (m === 'infinito') Ranking.abre(mapa, veic.id); usaAjuste(); poe(m === 'infinito' ? INI : LARGADA - 4); if (m === 'infinito') { avancaPista(INI, true); if (!aqueceu) aquece(); } camera(0, true); acum = 0; $('aviso').style.opacity = 0; document.activeElement?.blur?.();
+  Object.assign(J, { total: 0, combo: 0, mult: 1, bonus: 0, tempo: 0, folga: 0, volta: 0, prog: 0, valendo: true, saiu: false, fim: null, explodiu: false, fimT: 0, areia: 0, areiaT: 0, loops: 0, carga: 1, cargaF: 1, giros: 0, flips: 0, backs: 0, cargaB: 1, tres: 0, triplos: 0, grupo: { k: [], n: 0 }, duplo: false, moinhos: 0, duplos: 0, marcoD: 0, pontos: 0, rep: {}, melhorSalto: -99, rumo: 1, feito: '', saltos: 0, maiorS: 0, dist: 0, marco: 0, quase: 0, maior: 0, clips: 0, muros: 0, rz: 0, rzT: 0, rzD: 9, rzMin: 9, rzEsp: 0, driftS: 0, arcos: 0, tandens: 0, perfeitos: 0, abismos: 0, pontes: 0, multM: 1, velM: 0, limpo: 0, limpoI: 0, biomas: new Set(), conqT: 0, conq: false }); Conquistas.comeca(); trocaModo(m); vezRk++; J.envio = null; J.marcaT = 0; if (m === 'infinito') Ranking.abre(mapa, veic.id); poe(m === 'infinito' ? INI : LARGADA - 4); if (m === 'infinito') { avancaPista(INI, true); if (!aqueceu) aquece(); } camera(0, true); acum = 0; $('aviso').style.opacity = 0; document.activeElement?.blur?.();
   setTimeout(() => { if (A && A.x.state === 'suspended') avisa('Clique na tela para ligar o som', 4); }, 700); }
-function inicio() { corpoC.remove('acabou'); if (modo === 'infinito' && jogando && J.guarda) salvaRec(); J.guarda = false; jogando = false; J.fim = null; trocaModo('circuito'); document.body.classList.remove('jogo'); $('fim').hidden = true; $('inicio').hidden = false; $('bini').hidden = true; corpoC.add('menuab'); abreAj(false); document.querySelectorAll('.hud').forEach(e => e.hidden = true); c.ajuste = PRESETS.facil; poe(LARGADA - 4); camera(0, true); }
-let limBat = mem.ler('limBat', FORTE); const causa = (onde, f) => `Bateu ${onde} com ${Math.round(f * 3.6)} km/h de impacto`;
+function inicio() { corpoC.remove('acabou'); if (modo === 'infinito' && jogando && J.guarda) salvaRec(); J.guarda = false; jogando = false; J.fim = null; trocaModo('circuito'); document.body.classList.remove('jogo'); $('fim').hidden = true; $('inicio').hidden = false; $('bini').hidden = true; corpoC.add('menuab'); abreAj(false); document.querySelectorAll('.hud').forEach(e => e.hidden = true); poe(LARGADA - 4); camera(0, true); }
+const causa = (onde, f) => `Bateu ${onde} com ${Math.round(f * 3.6)} km/h de impacto`;
 const pontosI = () => J.dist * 10 + J.total;
 function denovo() { if ($('fim').hidden) mostraFim(); comeca('infinito'); }
 function acaba(causa) { if (J.fim) return; J.fim = causa; if (causa.startsWith('Caiu')) J.explodiu = true; else if (causa.startsWith('Bateu') || causa.startsWith('Faltou')) { J.explodiu = true; explode(); somBatida('explosao', 1); } J.fimT = 0; zeraCombo(); if (vibrar && pc) ctl.vibra(1, .8, 500); }
-function salvaRec() { J.guarda = false; const p = Math.round(pontosI()), vale = J.limMax <= FORTE, novo = vale && p > recI.pts; if (novo) { recI.pts = p; recI.veic = veic.id; } if (vale && J.dist > recI.dist) recI.dist = Math.round(J.dist); if (vale) mem.por(chave('inf'), recI); const r = resumo(); if (vale && p > 0 && !J.envio && Ranking.nome) J.envio = Ranking.fecha(p, Math.round(J.dist), r); if (vale && J.dist >= 20 && !J.conq) { J.conq = true; J.novas = Conquistas.fecha(r); } return { p, novo, vale }; }
+function salvaRec() { J.guarda = false; const p = Math.round(pontosI()), novo = p > recI.pts; if (novo) { recI.pts = p; recI.veic = veic.id; } if (J.dist > recI.dist) recI.dist = Math.round(J.dist); mem.por(chave('inf'), recI); const r = resumo(); if (p > 0 && !J.envio && Ranking.nome) J.envio = Ranking.fecha(p, Math.round(J.dist), r); if (J.dist >= 20 && !J.conq) { J.conq = true; J.novas = Conquistas.fecha(r); } return { p, novo }; }
 const nomeV = id => FROTA.find(f => f.id === id)?.nome || '';
-function mostraFim() { const { p, novo, vale } = salvaRec(); $('fcausa').textContent = J.fim; $('fpts').textContent = num(p); $('fdet').textContent = `${num(J.dist)} m de ${veic.nome}, saldo de manobras: ${num(J.total)}${J.giros ? `, com ${J.giros} ${J.giros > 1 ? 'giros' : 'giro'} de 360` : ''}${J.flips ? `, ${J.flips} ${J.flips > 1 ? 'flips' : 'flip'}` : ''}${J.duplos ? `, ${J.duplos} ${J.duplos > 1 ? 'double flips' : 'double flip'}` : ''}${J.backs ? `, ${J.backs} ${J.backs > 1 ? 'backflips' : 'backflip'}` : ''}${J.tres ? `, ${J.tres} ${J.tres > 1 ? 'combinações' : 'combinação'}` : ''}${J.triplos ? `, ${J.triplos} ${J.triplos > 1 ? 'combos triplos' : 'combo triplo'}` : ''}${J.clips ? `, ${J.clips} ${J.clips > 1 ? 'marcadores' : 'marcador'}` : ''}${J.muros ? `, ${J.muros} ${J.muros > 1 ? 'raspadas' : 'raspada'} no muro` : ''}${J.loops ? `, ${J.loops} ${J.loops > 1 ? 'loops' : 'loop'}` : ''}${J.moinhos ? `, ${J.moinhos} ${J.moinhos > 1 ? 'rodamoinhos' : 'rodamoinho'}` : ''}`; $('frec').textContent = novo ? `Novo recorde, de ${veic.nome}!` : vale ? `Recorde: ${num(recI.pts)} pontos${nomeV(recI.veic) && ` (${nomeV(recI.veic)})`}, ${num(recI.dist)} m` : `Impacto acima de ${FORTE} km/h: não conta para o recorde`; { const n = J.novas || []; $('fconq').hidden = !n.length; $('fconq').textContent = n.length === 1 ? `Conquista nova: ${n[0].nome}` : `${n.length} conquistas novas: ${n.slice(0, 3).map(q => q.nome).join(', ')}${n.length > 3 ? ` e mais ${n.length - 3}` : ''}`; J.novas = null; } placar(); mostraRank(J.envio, vale); $('fim').hidden = false; $('fgo').focus({ preventScroll: true }); }
+function mostraFim() { const { p, novo } = salvaRec(); $('fcausa').textContent = J.fim; $('fpts').textContent = num(p); $('fdet').textContent = `${num(J.dist)} m de ${veic.nome}, saldo de manobras: ${num(J.total)}${J.giros ? `, com ${J.giros} ${J.giros > 1 ? 'giros' : 'giro'} de 360` : ''}${J.flips ? `, ${J.flips} ${J.flips > 1 ? 'flips' : 'flip'}` : ''}${J.duplos ? `, ${J.duplos} ${J.duplos > 1 ? 'double flips' : 'double flip'}` : ''}${J.backs ? `, ${J.backs} ${J.backs > 1 ? 'backflips' : 'backflip'}` : ''}${J.tres ? `, ${J.tres} ${J.tres > 1 ? 'combinações' : 'combinação'}` : ''}${J.triplos ? `, ${J.triplos} ${J.triplos > 1 ? 'combos triplos' : 'combo triplo'}` : ''}${J.clips ? `, ${J.clips} ${J.clips > 1 ? 'marcadores' : 'marcador'}` : ''}${J.muros ? `, ${J.muros} ${J.muros > 1 ? 'raspadas' : 'raspada'} no muro` : ''}${J.loops ? `, ${J.loops} ${J.loops > 1 ? 'loops' : 'loop'}` : ''}${J.moinhos ? `, ${J.moinhos} ${J.moinhos > 1 ? 'rodamoinhos' : 'rodamoinho'}` : ''}`; $('frec').textContent = novo ? `Novo recorde, de ${veic.nome}!` : `Recorde: ${num(recI.pts)} pontos${nomeV(recI.veic) && ` (${nomeV(recI.veic)})`}, ${num(recI.dist)} m`; { const n = J.novas || []; $('fconq').hidden = !n.length; $('fconq').textContent = n.length === 1 ? `Conquista nova: ${n[0].nome}` : `${n.length} conquistas novas: ${n.slice(0, 3).map(q => q.nome).join(', ')}${n.length > 3 ? ` e mais ${n.length - 3}` : ''}`; J.novas = null; } placar(); mostraRank(J.envio); $('fim').hidden = false; $('fgo').focus({ preventScroll: true }); }
 const CAMS = ['alta', 'próxima', 'fixa', 'personalizada'], pintaCam = () => { $('bcam').textContent = 'Câmera: ' + CAMS[camModo]; document.querySelectorAll('#cams button').forEach((b, i) => { b.classList.toggle('on', i === camModo); b.setAttribute('aria-pressed', i === camModo); }); $('camd').value = camD; $('cama').value = camA; $('ocd').textContent = `${num(camD)} m`; $('oca').textContent = `${num(camA)} m`; }; pintaCam();
 function usaCam(m) { camModo = m; mem.por('cam', m); pintaCam(); }
 function trocaCam() { usaCam((camModo + 1) % 4); avisa('Câmera ' + CAMS[camModo], 1); }
@@ -937,13 +929,8 @@ function usaQual(q) { if (q !== qAtual) { qAtual = q; usaSombra(q); V.nivel(q); 
 document.querySelectorAll('#graf button').forEach(b => b.onclick = () => { grafico = b.dataset.q === 'auto' ? 'auto' : +b.dataset.q; mem.por('grafico', grafico); RI.trava = RI.fim = false; escala(0); usaQual(grafico === 'auto' ? toqueT ? 1 : 2 : grafico); b.blur(); });
 $('bborra').onclick = () => { V.borrao = !V.borrao; mem.por('borrao', V.borrao); pintaGraf(); $('bborra').blur(); };
 
-// Ajustes
-let aj = { ...PRESETS.facil, ...mem.ler('aj', {}) };
-const SL = [['traseira', 'Aderência traseira', .7, 1.15, .01, 'Menos aderência solta a traseira com mais facilidade.'], ['potencia', 'Potência', .6, 1.8, .05, 'Mais potência mantém os pneus girando.'], ['esterco', 'Ângulo das rodas', 30, 60, 1, 'Mais ângulo permite drifts mais abertos.'], ['ajuda', 'Ajuda no contraesterço', 0, 1, .05, 'Segura o ângulo e evita rodar.']];
-$('sl').innerHTML = SL.map(([k, n, a, b, s, d]) => `<label for="s-${k}">${n}<output id="o-${k}"></output><input type="range" id="s-${k}" min="${a}" max="${b}" step="${s}"><small>${d}</small></label>`).join('');
-function usaAjuste() { c.ajuste = aj; for (const [k] of SL) { $('s-' + k).value = aj[k]; $('o-' + k).textContent = k === 'esterco' ? aj[k] + '°' : Math.round(aj[k] * 100) + '%'; } document.querySelectorAll('#pre button').forEach(b => b.classList.toggle('on', Object.keys(PRESETS[b.dataset.p]).every(k => Math.abs(PRESETS[b.dataset.p][k] - aj[k]) < .001))); }
-for (const [k] of SL) $('s-' + k).addEventListener('input', e => { aj[k] = +e.target.value; usaAjuste(); mem.por('aj', aj); });
-document.querySelectorAll('#pre button').forEach(b => b.onclick = () => { aj = { ...PRESETS[b.dataset.p] }; usaAjuste(); mem.por('aj', aj); b.blur(); });
+// Ajustes. A física é sempre a mesma para todos; os valores antigos, de quando dava para mudar, são apagados
+try { for (const k of ['aj', 'limBat']) localStorage.removeItem('mdrift.' + k); } catch {}
 const mostraVol = () => $('ovm').textContent = Math.round(volMotor * 100) + '%'; $('vmotor').value = volMotor; mostraVol();
 $('vmotor').addEventListener('input', e => { volMotor = +e.target.value; mem.por('volMotor', volMotor); mostraVol(); });
 $('bmap').onclick = configura; $('bpad').onclick = () => { ctl.esquece(); mem.por('mapas', ctl.mapas); estadoCtl(); avisa('Botões padrão'); }; $('bvib').onclick = e => { vibrar = !vibrar; mem.por('vibrar', vibrar); estadoCtl(); if (vibrar) ctl.vibra(.5, .5, 200); };
@@ -951,8 +938,6 @@ $('canc').onclick = () => { ctl.aprende = null; $('assist').hidden = true; };
 const acorda = () => { if (A && A.x.state === 'suspended') A.x.resume(); }; addEventListener('pointerdown', acorda); addEventListener('pointerup', acorda); addEventListener('touchend', acorda); addEventListener('keydown', acorda);
 const mostraAmb = () => $('oamb').textContent = Math.round(volAmb * 100) + '%'; $('vamb').value = volAmb; mostraAmb();
 $('vamb').addEventListener('input', e => { volAmb = +e.target.value; mem.por('volAmb', volAmb); mostraAmb(); });
-const mostraBat = () => $('obat').textContent = limBat + ' km/h'; $('lbat').value = limBat; mostraBat();
-$('lbat').addEventListener('input', e => { limBat = +e.target.value; mem.por('limBat', limBat); mostraBat(); });
 $('bmc').onclick = e => { mudaBus('C'); e.currentTarget.blur(); }; $('bma').onclick = e => { mudaBus('A'); e.currentTarget.blur(); }; mostraBus();
 function abreAj(v) { $('ajustes').hidden = !v; $('baj').setAttribute('aria-expanded', v); corpoC.toggle('aberto', v); if (v) soltaDedos(); }
 $('bcont').onclick = () => abreAj(false); let verFps = mem.ler('fps', false); const pintaFps = () => { $('bfps').textContent = `Mostrar fps: ${verFps ? 'sim' : 'não'}`; $('fps').hidden = !verFps; if (verFps && !$('fps').textContent) $('fps').textContent = 'medindo'; }; $('bfps').onclick = () => { verFps = !verFps; mem.por('fps', verFps); pintaFps(); $('bfps').blur(); };
@@ -1037,7 +1022,7 @@ function raspaMuro(dt, bateu) {
 // Números da corrida para as conquistas. Conferidos quatro vezes por segundo
 function numeros(dt, bateu) {
   if (bateu > 1) J.limpoI = J.dist; J.limpo = Math.max(J.limpo, J.dist - J.limpoI); J.multM = Math.max(J.multM, J.mult); J.velM = Math.max(J.velM, c.vel * 3.6); if (!bio.B) J.biomas.add(bio.A);
-  if ((J.conqT += dt) >= .25) { J.conqT = 0; if (J.limMax <= FORTE) Conquistas.passo(resumo()); }
+  if ((J.conqT += dt) >= .25) { J.conqT = 0; Conquistas.passo(resumo()); }
 }
 const resumo = () => { const i = Math.round; return { veiculo: veic.id, dist: i(J.dist), pontos: i(Math.max(0, pontosI())), drift: i(J.driftS), giros: J.giros, flips: J.flips, backs: J.backs, duplos: J.duplos, combos: J.tres + J.triplos, triplos: J.triplos, saltos: J.saltos, salto_m: i(J.maiorS), arcos: J.arcos, loops: J.loops, moinhos: J.moinhos, abismos: J.abismos, pontes: J.pontes, quase: J.quase, tandens: J.tandens, clips: J.clips, perfeitos: J.perfeitos, muros: J.muros, mult: J.multM, vel: Math.floor(J.velM), limpo: i(J.limpo), biomas: J.biomas.size }; };
 function pontua(dt, bateu, fora) {
@@ -1089,7 +1074,7 @@ function passoJogo(dt) {
      efeitos(real * (dt ? .7 : 1)); if (!dt) { fumaca(real); c.rpm = 900; c.gas = c.vel = c.escorrT = c.escorrF = 0; audio(c, false, 1 / 60); return; } }
   const ent = J.fim ? { gas: 0, freio: .4, dir: 0, mao: 0 } : jogando ? entrada() : piloto(c, pista, true); if (!jogando) { passoAula(dt); if (maoAula > 0) { ent.mao = 1; ent.gas = 0; } if (c.flipOk || c.backOk || c.piruetaOk) { c.flipOk = c.backOk = null; c.piruetaOk = false; } } let bateu = 0, fora = false, forte = ''; acum += dt; tJogo += dt; if (inf) { avancaPista(c.i); pista.passoTransito(dt, c); }
   while (acum >= PASSO) { acum -= PASSO; const q = pista.perto(c.x, c.z, c.i); c.ic = q.i + clamp((q.ao || 0) / 2, -.6, .6); anda(q, PASSO); if (inf) pista.relevo(c, q, PASSO); { const e = Math.abs(q.lat) - (q.meia ?? H); fora = e > .1 && !c.loop && !c.noAr && !q.p?.ponte && !(q.p?.viaduto && c.caindo); c.piso = (bio.B ? entre(MAPAS[bio.A].piso, MAPAS[bio.B].piso) : tema.piso) * (1 - .12 * clima.v * (1 - clima.tu)) * (1 - .28 * clamp((e + .2) / 1.2, 0, 1)); if (veic.seguro) c.piso = 1 - (1 - c.piso) * veic.seguro; }
-    if (inf) { const k = pista.toca(c); if (k.oleo && !J.fim) { const l = Math.abs(c.deslize) > .1 ? Math.sign(c.deslize) : Math.abs(c.volante) > .1 ? Math.sign(c.volante) : Math.random() < .5 ? 1 : -1; if (c.derrapa(l, (Math.random() < .5 ? -1 : 1) * (.15 + Math.random() * .2))) { zeraCombo(); avisa(tema.mancha[0] + '! Perdeu o controle', 1.5); if (vibrar && pc) ctl.vibra(.4, .9, 500); } } if (k.forca) { bateu = Math.max(bateu, k.forca, 2.6); if (k.forca * 3.6 > limBat * veic.duro) forte ||= causa('no obstáculo', k.forca); }
+    if (inf) { const k = pista.toca(c); if (k.oleo && !J.fim) { const l = Math.abs(c.deslize) > .1 ? Math.sign(c.deslize) : Math.abs(c.volante) > .1 ? Math.sign(c.volante) : Math.random() < .5 ? 1 : -1; if (c.derrapa(l, (Math.random() < .5 ? -1 : 1) * (.15 + Math.random() * .2))) { zeraCombo(); avisa(tema.mancha[0] + '! Perdeu o controle', 1.5); if (vibrar && pc) ctl.vibra(.4, .9, 500); } } if (k.forca) { bateu = Math.max(bateu, k.forca, 2.6); if (k.forca * 3.6 > FORTE * veic.duro) forte ||= causa('no obstáculo', k.forca); }
       for (const q of k.cones) { Object.assign(q, { t: 0, vx: c.vx * .7 + (Math.random() - .5) * 4, vz: c.vz * .7 + (Math.random() - .5) * 4, vy: 3 + Math.random() * 3, gx: Math.random() * 14 - 7, gz: Math.random() * 14 - 7 }); voando.push(q); batida(1.5); }
       if (k.multa && !J.fim) { J.limpoI = J.dist; const tinha = J.combo > 50; zeraCombo(); const p = perde(500 * k.multa); avisa(`Cone! −${num(p)}${tinha ? ' e combo perdido' : ''}`, 1.6); }
       if (k.buzina) buzina();
@@ -1101,17 +1086,17 @@ function passoJogo(dt) {
       if (k.clip && !J.fim) { const o = k.clip, n = o.min < .5 ? 2 : o.min < 1.1 ? 1 : 0, lado = o.ang > .15, g = [500, 1000, 2500][n] * (lado ? 1 : .5) * Math.min(J.mult, 10); J.total += g; J.clips++; if (lado && n === 2) J.perfeitos++; renova(); if (lado && n) somaMult(n); if (vibrar && pc) ctl.vibra(.2, .6, 140); avisa(`${['Curva marcada', 'Boa! No marcador', 'Clip perfeito'][n]}! +${num(g)}${lado && n ? `  ×${J.mult}` : ''}`, 1.6); } }
     const h0 = c.h, r0 = c.rol, t0 = c.tomba, ev = c.passo(PASSO, ent); if (c.pirueta) velH = Math.atan2(Math.sin(c.h - h0), Math.cos(c.h - h0)) / PASSO;
     if (ev && !J.fim) { if (ev === 'passou') { renova(); J.total += 3000; J.loops++; avisa('Loop! +3.000', 1.8); if (vibrar && pc) ctl.vibra(.6, .8, 260); } if (ev === 'voltou') avisa('Faltou embalo! Volte e tente de novo', 2); if (ev === 'caiu') avisa('Sem velocidade!', 1.2); }
-    { const v = pista.salto(c, PASSO); if (c.flip) velR = (c.rol - r0) / PASSO; if (c.back) velT = (c.tomba - t0) / PASSO; if (v.caiu) forte ||= c.caindo.lago ? 'Caiu no lago' : c.caindo.viaduto ? 'Caiu do viaduto' : c.caindo.ponte ? 'Caiu da ponte' : 'Caiu no desfiladeiro'; if (v.agua) splash(); if (v.capotou) forte ||= 'Faltou velocidade no loop'; if (v.fundo && !c.caindo?.lago) { explode(); somBatida('explosao', .9); } if (v.forca) { bateu = Math.max(bateu, v.forca); if (v.forca * 3.6 > limBat * veic.duro) forte ||= causa('na lateral da rampa', v.forca); }
+    { const v = pista.salto(c, PASSO); if (c.flip) velR = (c.rol - r0) / PASSO; if (c.back) velT = (c.tomba - t0) / PASSO; if (v.caiu) forte ||= c.caindo.lago ? 'Caiu no lago' : c.caindo.viaduto ? 'Caiu do viaduto' : c.caindo.ponte ? 'Caiu da ponte' : 'Caiu no desfiladeiro'; if (v.agua) splash(); if (v.capotou) forte ||= 'Faltou velocidade no loop'; if (v.fundo && !c.caindo?.lago) { explode(); somBatida('explosao', .9); } if (v.forca) { bateu = Math.max(bateu, v.forca); if (v.forca * 3.6 > FORTE * veic.duro) forte ||= causa('na lateral da rampa', v.forca); }
       if (v.pousou) { const q = v.pousou; molaV = -Math.min(2.2, q.vy * .38); tremor = Math.max(tremor, Math.min(.6, q.vy * .09)); batida(Math.min(4, q.vy * .6)); if (vibrar && pc) ctl.vibra(.7, .3, 180); const po = Math.min(16, 4 + q.vy * 2); for (let n = 0; n < po; n++) solta(c.x + (Math.random() - .5) * 2.4, c.z + (Math.random() - .5) * 4, c.vx * .3 + (Math.random() - .5) * 5, c.vz * .3 + (Math.random() - .5) * 5, .3, .7);
         if (q.torto && !J.fim) { zeraCombo(); bateu = Math.max(bateu, 2.8); avisa('Caiu no meio da manobra! Combo perdido', 1.6); }
         else if (v.canion && !J.fim) { renova(); const lg = v.canion.lago, g = (lg ? 2500 : 1500) + Math.round(q.d * 3) * 10; J.total += g; J.saltos++; J.abismos++; J.maiorS = Math.max(J.maiorS, q.d); const sa = `${lg ? 'Lago' : 'Desfiladeiro'} de ${v.canion.g} m! +${num(g)}`; avisa(J.feito && avT > .3 ? `${J.feito}  ${sa}` : sa, 2); }
         else if (q.rampa && q.d > 4 && !J.fim && (!inf || c.i > J.melhorSalto + 4)) { J.melhorSalto = c.i; renova(); const g = Math.round(q.d * 3) * 10; J.total += g; J.saltos++; J.maiorS = Math.max(J.maiorS, q.d); const sa = `Salto de ${Math.round(q.d)} m! +${num(g)}`; avisa(J.feito && avT > .3 ? `${J.feito}  ${sa}` : sa, 1.6); } } }
-    const mu = c.colide(pista); if (inf && mu * 3.6 > limBat * veic.duro * (q.p?.moinho ? 2.2 : 1)) forte ||= causa('no muro', mu); bateu = Math.max(bateu, mu); }
+    const mu = c.colide(pista); if (inf && mu * 3.6 > FORTE * veic.duro * (q.p?.moinho ? 2.2 : 1)) forte ||= causa('no muro', mu); bateu = Math.max(bateu, mu); }
   if (!isFinite(c.x + c.z + c.h + c.vx + c.vz + c.y + c.w + c.r + c.rpm)) { const i = isFinite(c.i) ? c.i : INI; poe(i); } // proteção: nunca deixa um valor inválido travar o jogo
   if (inf) { const gi = pista.garfo?.i, qual = pista.decide(c); if (qual) escolhe(qual, gi); passoAfunda(dt); anima(dt); for (const q of pista.canions) if (q.ponte && !q.ok && c.i > q.i + q.g / 2 && !J.fim) { q.ok = true; renova(); J.pontes++; J.total += 500; avisa('Ponte! +500', 1.4); } passoMoinho(dt); if (!J.fim) { falta = poeira.passo(dt * (c.loop && c.loop.v > 6 ? .25 : moK > .5 ? .5 : 1), c.i * 2); if (falta < 2.5) forte = tema.perigo[0] + ' te alcançou'; if (J.dist >= J.marco + 500) { J.marco += 500; avisa(num(J.marco) + ' m', 1.6); } passoCena(dt); ambiente(horaDe(J.dist)); } paredePoeira(poeira.s, falta, tJogo); chao.position.x = Math.round(c.x / 12) * 12; chao.position.z = Math.round(c.z / 12) * 12; if (forte) acaba(forte); }
   if (bateu > 1) { tremor = Math.max(tremor, Math.min(.9, bateu * .08)); if (jogando) impacto(bateu); if (jogando && vibrar && pc) { ctl.vibra(bateu * .12, bateu * .08, 220); vibT = .25; } }
   if (jogando && vibrar && pc && (vibT -= dt) <= 0) { const k = clamp((c.escorrT - 3) / 14, 0, 1); if (k > .05 || fora && c.vel > 5) ctl.vibra(fora ? .25 : k * .12, k * .35, 120); vibT = .1; }
-  if (jogando && !J.fim) { J.guarda = true; J.limMax = Math.max(J.limMax, limBat); J.volta += dt; carga(dt, bateu); const rz = inf && raspaMuro(dt, bateu); pontua(dt, bateu, fora && !rz); areia(dt, fora && !rz); if (inf) numeros(dt, bateu); }
+  if (jogando && !J.fim) { J.guarda = true; J.volta += dt; carga(dt, bateu); const rz = inf && raspaMuro(dt, bateu); pontua(dt, bateu, fora && !rz); areia(dt, fora && !rz); if (inf) numeros(dt, bateu); }
   // Rodas: marcas e fumaça
   const sh = Math.sin(c.h), ch = Math.cos(c.h);
   for (const k in casco.chao) { const w = casco.chao[k], tr = k[0] === 'B', x = c.x + ch * w[0] + sh * w[2], z = c.z - sh * w[0] + ch * w[2], s = tr ? c.escorrT : c.escorrF; w[3] = x; w[4] = z; marca(k, x, z, c.noAr || c.rampa || c.loop ? 0 : clamp((s - 1.2) / 9, 0, tr ? .6 : .32) * (fora ? .5 : 1), c.alt - c.sl * (Math.sin(c.rumoP) * (x - c.x) + Math.cos(c.rumoP) * (z - c.z)) - c.bk * (Math.cos(c.rumoP) * (x - c.x) - Math.sin(c.rumoP) * (z - c.z))); }
@@ -1140,7 +1125,7 @@ function quadro(t) {
   ritmo(bruto);
   leControle(); if (!$('ajustes').hidden) { txt('ecru', ctl.cru?.() || ''); if (inclina && performance.now() - giroC.t < 1000) { $('dincl').hidden = false; txt('dincl', `Agora: ${Math.round(Math.abs(giroC.a))}° ${Math.abs(giroC.a) < 1.5 ? 'nivelado' : giroC.a > 0 ? 'para a direita' : 'para a esquerda'}`); } } const pausa = garagem || jogando && !J.fim && (!$('ajustes').hidden || !!ctl.aprende); if (pausa !== pausado) { pausado = pausa; A?.sai.gain.setTargetAtTime(pausa || mudo ? 0 : .5, A.x.currentTime, .05); } if (!pausa) passoJogo(dt); desenha(dt); if (jogando) painel(false); if (avT > 0 && (avT -= dt) <= 0) { $('aviso').style.opacity = 0; J.feito = ''; }
 }
-document.querySelectorAll('.hud').forEach(e => e.hidden = true); aplicaMapa(mapa); usaAjuste(); estadoCtl(); c.ajuste = PRESETS.facil; placar(); poe(LARGADA - 4); usaQual(grafico === 'auto' ? toqueT ? 1 : 2 : grafico); tamanho(); camera(0, true);
+document.querySelectorAll('.hud').forEach(e => e.hidden = true); aplicaMapa(mapa); estadoCtl(); placar(); poe(LARGADA - 4); usaQual(grafico === 'auto' ? toqueT ? 1 : 2 : grafico); tamanho(); camera(0, true);
 R.debug.checkShaderErrors = !!window.TESTE; etapa(.6, .74); await Promise.all([V.compilaA(cena), trocaVeiculo(mem.ler('veiculo', 'mustang'))]); $('c').classList.add('pronto'); etapa(.75, .97, 14);
 function mostraMenu() { aberto1 = true; pronto(true); mostraEu(); $('brank').hidden = !Ranking.ligado; corpoC.add('menuab'); etapa(1); setTimeout(() => $('abre').classList.add('some'), window.TESTE ? 0 : 280); setTimeout(() => $('abre').remove(), window.TESTE ? 0 : 900); const volta = Ranking.voltando; conta().then(() => Conquistas.sinc()); if (!window.TESTE && !volta && !mem.ler('aula', false) && !recI.pts) abreAula(); else if (!toqueT) $('go').focus({ preventScroll: true }); }
 if (!window.TESTE) { // o menu só aparece com tudo pronto; se o aparelho for lento demais, não segura para sempre

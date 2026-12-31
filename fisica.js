@@ -5,9 +5,7 @@
 
   // ---------- Ajustes de pilotagem ----------
   const PRESETS = {
-    facil:       { traseira: 0.95, potencia: 1.15, esterco: 42, ajuda: 1.0 },
-    equilibrado: { traseira: 0.92, potencia: 1.3, esterco: 45, ajuda: 0.65 },
-    livre:       { traseira: 0.90, potencia: 1.45, esterco: 52, ajuda: 0.35 }
+    facil: { traseira: 0.95, potencia: 1.15, esterco: 42, ajuda: 1.0 }
   };
 
   // ---------- Carro ----------
