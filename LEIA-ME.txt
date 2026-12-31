@@ -73,6 +73,10 @@ O multiplicador nao tem limite: +1 a cada 2,2 s de drift, +1 por 360, flip ou ba
 +2 por double flip e extra ao combinar manobras.
 Manobras ao mesmo tempo: duas valem +1.000 a mais; as tres (360, flip e backflip), +4.000. Bater ou ficar 1 s sem drift encerra o combo.
 
+TEMPESTADE
+Acelera com a distancia ate um teto de 86 km/h. Drift acima de uns 50 km/h a atrasa em ate 40%.
+Dos 4 aos 11 km as curvas voltam a abrir aos poucos, para a pista ficar rapida em vez de travada.
+
 RISCO E RECOMPENSA
 Muro: de lado e a menos de 1 m, os pontos acumulam (300, 750 ou 1.400 por segundo, vezes o multiplicador). Encostou, perde o que juntou.
 Marcador de curva (poste na zebra de dentro): 500, 1.000 ou 2.500 pontos conforme a distancia. Derrubar acaba com o combo.

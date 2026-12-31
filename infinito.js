@@ -22,6 +22,7 @@
     get fim() { return this.base + this.p.length; }
     // Dificuldade de 0 a 1 conforme a distância
     static dif(m) { return clamp((m - 150) / 3600, 0, 1); }
+    static abre(m) { return clamp((m - 4000) / 7000, 0, 1); } // dos 4 aos 11 km as curvas voltam a abrir: a pista fica mais rápida, no ritmo da nevasca
     // ---- Peças: cada uma só empilha curvaturas ----
     reta(m) { for (let i = 0; i < m / PASSO; i++) this.k.push(0); }
     curva(raio, ang) { // ang com sinal: + esquerda. Entrada e saída graduais
@@ -37,7 +38,7 @@
       const h = clamp(this.hFim + s * ang, this.rMin, this.rMax), a = h - this.hFim; if (Math.abs(a) < .25) return; this.lado = s; this.curva(raio, a);
     }
     peca() {
-      this.hFim = this.h; const d = PistaInfinita.dif(this.fim * PASSO), r0 = mistura(58, 21, d), x = this.rnd();
+      this.hFim = this.h; const d = PistaInfinita.dif(this.fim * PASSO), ab = PistaInfinita.abre(this.fim * PASSO), r0 = mistura(58, 21, d) + 10 * ab, x = this.rnd();
       if (this.livreEm) { // logo após a bifurcação: só curvas simples, sem cruzar o outro caminho
         if (this.fim > this.livreEm) { this.rMin = -RUMO; this.rMax = RUMO; this.livreEm = 0; } else { this.vira(this.entre(r0, r0 * 1.9), this.entre(.45, .9)); this.reta(this.entre(20, 50)); return; } }
       // Trechos especiais: entra o mais atrasado; entre um e outro há sempre um pedaço de pista comum
@@ -47,7 +48,7 @@
         if (q) { this[q](d); this.folgaEsp = this.fim + this.k.length + (q === 'trechoRampa' || q === 'trechoColina' ? 14 : 34); return; } }
       if (++this.bloco > 5) { this.bloco = 0; this.reta(mistura(70, 45, d)); this.vira(this.entre(55, 80), this.entre(.4, .8)); return; } // respiro
       if (d > .55 && x < .22 && Math.abs(this.hFim) > .45) { // grampo
-        const s = -Math.sign(this.hFim); this.reta(18); this.lado = s; this.curva(this.entre(20, 24), s * (Math.abs(this.hFim) + this.entre(.9, RUMO)));
+        const s = -Math.sign(this.hFim); this.reta(18); this.lado = s; this.curva(this.entre(20, 24) + 7 * ab, s * (Math.abs(this.hFim) + this.entre(.9, RUMO)));
       } else if (d > .12 && x < .5) { // S
         const r = this.entre(r0, r0 * 1.5), a = this.entre(.5, mistura(.8, 1.2, d)); let s = -this.lado; if (Math.abs(this.hFim + s * a) > RUMO) s = -s;
         this.curva(r, s * a); this.curva(this.entre(r0, r0 * 1.5), -s * this.entre(.9, 1.2) * a); this.lado = -s;
@@ -324,10 +325,10 @@
     c.y = 0; if (!c.capota) c.arfa *= Math.exp(-dt * 12); return R;
   };
   Drift.Pista.prototype.salto = PistaInfinita.prototype.salto;   // o circuito também permite pular
-  // Parede de poeira: acelera com a distância e nunca fica muito para trás
+  // Parede de poeira: acelera com a distância até um teto (24 m/s) que ainda dá para bater, e nunca fica muito para trás
   class Poeira {
     constructor(k = 1) { this.k = k; this.s = -38; this.t = 0; this.vel = 0; } // k: ritmo conforme o veículo
-    passo(dt, dist) { this.t += dt; if (this.t < 2.5) return dist - this.s; const f = clamp(dist / 3500, 0, 1); this.vel = Math.min(this.k * Math.min(30, mistura(9, 18, f) + Math.max(0, dist - 3500) / 1000), 3 + (this.t - 2.5) * 2); this.s = Math.max(this.s + this.vel * dt, dist - mistura(120, 68, f)); return dist - this.s; }
+    passo(dt, dist) { this.t += dt; if (this.t < 2.5) return dist - this.s; const f = clamp(dist / 3500, 0, 1); this.vel = Math.min(this.k * (mistura(9, 18, f) + 6 * (1 - Math.exp(-Math.max(0, dist - 3500) / 5000))), 3 + (this.t - 2.5) * 2); this.s = Math.max(this.s + this.vel * dt, dist - mistura(120, 68, f)); return dist - this.s; }
   }
   // Batida que encerra a corrida, em km/h contra o muro ou obstáculo (padrão; o jogador ajusta)
   G.Infinito = { PistaInfinita, Poeira, FORTE: 16 };
