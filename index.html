@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Infinite Drifter</title>
-<meta name="claude:search" content="Jogo de drift 3D em português visto de cima e por trás, com doze veículos à escolha, de Mustang a skate. O jogador acelera, puxa o freio de mão e segura o carro de lado ao entardecer. No modo Infinito a pista é gerada à frente, com curvas mais fechadas, colinas, viadutos, pontes, rampas, desfiladeiros, loops, rodamoinhos de 720 graus, bifurcações e obstáculos, enquanto uma parede de poeira persegue. Três mapas: deserto, selva e neve. Tem ajustes de física, tempo de volta, som e controles por teclado, toque, inclinação do celular ou controle, câmera ajustável, com botões configuráveis e vibração. Estilo jogo de rali arcade.">
+<meta name="claude:search" content="Jogo de drift 3D em português visto de cima e por trás, com treze veículos à escolha, de Mustang a skate. O jogador acelera, puxa o freio de mão e segura o carro de lado ao entardecer. No modo Infinito a pista é gerada à frente, com curvas mais fechadas, colinas, viadutos, pontes, rampas, desfiladeiros, loops, rodamoinhos de 720 graus, bifurcações e obstáculos, enquanto uma parede de poeira persegue. Três mapas: deserto, selva e neve. Tem ajustes de física, tempo de volta, som e controles por teclado, toque, inclinação do celular ou controle, câmera ajustável, com botões configuráveis e vibração. Estilo jogo de rali arcade.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Infinite Drifter"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1d1512">
 <link rel="preload" as="image" href="abertura.webp" media="(orientation:landscape)" fetchpriority="high">
@@ -59,11 +59,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 22px;font
 dt{font-weight:700}dd{margin:0}
 .go{background:var(--red);height:56px;padding:0 34px;font-size:21px;font-weight:700}
 .go:hover{background:#ff3a2e}.modos{display:flex;gap:8px;flex-wrap:wrap}.dois{background:#f7eedd;color:var(--dark)}.dois:hover{background:#fff}#inicio #expl{font-size:15px;margin:12px 0 0;max-width:46ch}
-#bveic{display:flex;align-items:center;gap:10px;padding:0 18px 0 8px;background:#1d1512c4;font-size:18px;line-height:1.15;font-weight:700;text-align:left}#bveic small{display:block;font-size:13px;font-weight:500}#bveic:hover{background:#3a2a22}#bveic i,#frota i{display:block;background:url(veiculos/miniaturas.webp) calc(var(--i)*100%/11) 0/1200% 100%;aspect-ratio:16/10}#bveic i{width:70px;background-color:#6a5140}
-#garagem{position:fixed;left:0;right:0;bottom:0;padding:18px clamp(16px,4vw,48px) calc(18px + env(safe-area-inset-bottom,0px));background:#1d1512e0}#garagem h2{margin:0 0 12px;font-size:24px}#frota{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;max-width:1500px}#frota button{padding:6px 6px 10px;background:#4a382c;font-weight:700;font-size:clamp(12px,1.08vw,16px);white-space:nowrap;outline-offset:3px}#frota button:hover{background:#5c473a}#frota button.on{background:var(--cream);color:var(--dark);box-shadow:0 0 0 3px var(--red)}.pe{display:flex;align-items:center;gap:20px;margin-top:14px}#ficha{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 16px;flex:1;max-width:760px}#ficha span{font-size:14px;font-weight:700}#ficha span i{display:block;height:6px;margin-top:4px;background:linear-gradient(90deg,var(--red) var(--n),#f7eedd2e var(--n))}#ficha p{grid-column:1/-1;margin:4px 0 0;font-size:14px;line-height:1.3}.pe .go{min-width:170px;flex:none}.naGaragem #baj{display:none}
-@media(max-width:1150px){#frota{grid-template-columns:repeat(6,1fr)}#frota button{font-size:14px;padding:5px 4px 7px}#frota i{width:84%;margin:auto}}
-@media(max-width:620px){#frota{grid-template-columns:repeat(4,1fr);gap:6px}.pe{flex-direction:column;align-items:stretch;gap:10px}#ficha{gap:4px 8px;max-width:none}#ficha span{font-size:12px}#ficha p{min-height:37px}#frota button{font-size:13px;padding:6px 2px 8px}}
-@media(max-height:480px) and (orientation:landscape){#garagem{left:auto;top:0;width:min(476px,56vw);padding:12px calc(12px + env(safe-area-inset-right,0px)) 12px 12px;overflow:auto;touch-action:pan-y}#garagem h2{font-size:19px;margin-bottom:8px}#frota{grid-template-columns:repeat(6,1fr);gap:6px}#frota button{font-size:11.5px;letter-spacing:-.2px;padding:5px 1px 7px}#frota i{width:92%;margin:auto}.pe{gap:10px;margin-top:10px}.pe .go{min-width:112px;padding:0 14px}#ficha{gap:2px 8px}#ficha span{font-size:10px}#ficha span i{height:4px;margin-top:2px}#ficha p{font-size:11px;line-height:1.2;margin:1px 0 0}}
+#bveic{display:flex;align-items:center;gap:10px;padding:0 18px 0 8px;background:#1d1512c4;font-size:18px;line-height:1.15;font-weight:700;text-align:left}#bveic small{display:block;font-size:13px;font-weight:500}#bveic:hover{background:#3a2a22}#bveic i,#frota i{display:block;background:url(veiculos/miniaturas.webp?v=13) calc(var(--i)*100%/12) 0/1300% 100%;aspect-ratio:16/10}#bveic i{width:70px;background-color:#6a5140}
+#garagem{position:fixed;left:0;right:0;bottom:0;padding:18px clamp(16px,4vw,48px) calc(18px + env(safe-area-inset-bottom,0px));background:#1d1512e0}#garagem h2{margin:0 0 12px;font-size:24px}#frota{display:grid;grid-template-columns:repeat(13,1fr);gap:8px;max-width:1600px}#frota button{padding:6px 6px 10px;background:#4a382c;font-weight:700;font-size:clamp(12px,1vw,16px);white-space:nowrap;outline-offset:3px}#frota button:hover{background:#5c473a}#frota button.on{background:var(--cream);color:var(--dark);box-shadow:0 0 0 3px var(--red)}.pe{display:flex;align-items:center;gap:20px;margin-top:14px}#ficha{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 16px;flex:1;max-width:760px}#ficha span{font-size:14px;font-weight:700}#ficha span i{display:block;height:6px;margin-top:4px;background:linear-gradient(90deg,var(--red) var(--n),#f7eedd2e var(--n))}#ficha p{grid-column:1/-1;margin:4px 0 0;font-size:14px;line-height:1.3}.pe .go{min-width:170px;flex:none}.naGaragem #baj{display:none}
+@media(max-width:1150px){#frota{grid-template-columns:repeat(7,1fr)}#frota button{font-size:14px;padding:5px 4px 7px}#frota i{width:84%;margin:auto}}
+@media(max-width:620px){#frota{grid-template-columns:repeat(5,1fr);gap:5px}.pe{flex-direction:column;align-items:stretch;gap:10px}#ficha{gap:4px 8px;max-width:none}#ficha span{font-size:12px}#ficha p{min-height:37px}#frota button{font-size:min(11.5px,2.95vw);letter-spacing:-.2px;padding:6px 1px 8px}}
+@media(max-height:480px) and (orientation:landscape){#garagem{left:auto;top:0;width:min(530px,60vw);padding:12px calc(12px + env(safe-area-inset-right,0px)) 12px 12px;overflow:auto;touch-action:pan-y}#garagem h2{font-size:19px;margin-bottom:8px}#frota{grid-template-columns:repeat(7,1fr);gap:5px}#frota button{font-size:11.5px;letter-spacing:-.2px;padding:5px 1px 7px}#frota i{width:92%;margin:auto}.pe{gap:10px;margin-top:10px}.pe .go{min-width:112px;padding:0 14px}#ficha{gap:2px 8px}#ficha span{font-size:10px}#ficha span i{height:4px;margin-top:2px}#ficha p{font-size:11px;line-height:1.2;margin:1px 0 0}}
+@media(max-height:480px) and (orientation:landscape) and (max-width:850px){#frota{grid-template-columns:repeat(5,1fr)}#frota i{width:64%}}
 #ajustes{position:fixed;z-index:5;right:12px;top:68px;width:min(340px,calc(100vw - 24px));max-height:calc(100% - 80px);overflow:auto;background:var(--cream);color:var(--dark);padding:16px;touch-action:pan-y}
 #ajustes h2{margin:0 0 10px;font-size:20px}
 #ajustes label{display:grid;grid-template-columns:1fr auto;margin-top:10px;font-weight:700;font-size:15px}
@@ -231,21 +232,21 @@ window.etapa = (v, prox, t) => { const b = document.querySelector('#barra i'); i
 <div id="assist" role="dialog" aria-label="Configurar controle" hidden><span id="conta"></span><p>No controle, acione<b id="passo"></b></p><button id="canc">Cancelar</button></div>
 <div id="carga" hidden></div>
 
-<script src="ranking.js?v=9"></script>
-<script src="conquistas.js?v=9"></script>
-<script src="fisica.js?v=9"></script>
-<script src="ambiente.js?v=9"></script>
-<script src="mapas.js?v=9"></script>
-<script src="visual.js?v=9"></script>
-<script src="infinito.js?v=9"></script>
-<script src="motor.js?v=9"></script>
-<script src="controle.js?v=9"></script>
+<script src="ranking.js?v=10"></script>
+<script src="conquistas.js?v=10"></script>
+<script src="fisica.js?v=10"></script>
+<script src="ambiente.js?v=10"></script>
+<script src="mapas.js?v=10"></script>
+<script src="visual.js?v=10"></script>
+<script src="infinito.js?v=10"></script>
+<script src="motor.js?v=10"></script>
+<script src="controle.js?v=10"></script>
 <script>etapa(.2, .45)</script>
 <script src="car.js"></script>
 <script src="lib/three.js"></script>
 <script>etapa(.45, .6)</script>
 <script src="compacto.js"></script>
-<script src="veiculos.js?v=9"></script>
+<script src="veiculos.js?v=10"></script>
 <script type="module">
 const T = window.THREE; // versão local da biblioteca Three.js 0.187.0
 const $ = i => document.getElementById(i), { Carro, Pista, TRACADO, piloto, clamp } = Drift;
