@@ -12,8 +12,8 @@ A D / setas             virar
 Espaco                  freio de mao
 Q, E ou Shift           360
 F ou X                  kickflip (virando a direita, heelflip)
-T                       backflip
-G                       double flip (manobra separada do flip; um uso a cada 50 mil pontos)
+T                       backflip (precisa da moeda azul)
+G                       double flip (precisa da moeda dourada)
 C                       camera
 R                       reposicionar / recomecar
 M, B, N                 som: tudo, carro, ambiente
@@ -50,7 +50,7 @@ Botoes na tela; arraste do Gas para o Mao e os dois ficam apertados.
 Setas na direita, pedais e manobras na esquerda. Menu no canto superior direito. Com um controle conectado, os botoes ficam quase transparentes; toque na tela para voltarem.
 Menu > Tela cheia esconde as barras do navegador. No iPhone: Compartilhar > Adicionar a Tela de Inicio.
 Menu > Direcao no celular: virar com botoes ou inclinando o aparelho, com sensibilidade ajustavel.
-O botao 2x do double flip so aparece quando ele esta liberado.
+No celular, os botoes Back e 2x so aparecem quando a manobra esta liberada.
 
 CAMERA
 Menu > Camera: alta, proxima, fixa ou personalizada (voce escolhe a distancia e a altura).
@@ -76,6 +76,11 @@ Manobras ao mesmo tempo: duas valem +1.000 a mais; as tres (360, flip e backflip
 TEMPESTADE
 Acelera com a distancia ate um teto de 86 km/h. Drift acima de uns 50 km/h a atrasa em ate 40%.
 Dos 4 aos 11 km as curvas voltam a abrir aos poucos, para a pista ficar rapida em vez de travada.
+
+MOEDAS
+Flip e 360 estao sempre liberados. Backflip e double flip precisam de moeda, e cada moeda vale um uso.
+Azul (backflip): a cada 740 m em media, em lugar facil, as vezes antes de uma rampa. Dourada (double flip): a cada 1.500 m, na beirada.
+Pegar uma moeda com a manobra ja guardada da +500. A frequencia fica na funcao moeda, em infinito.js.
 
 RISCO E RECOMPENSA
 Muro: de lado e a menos de 1 m, os pontos acumulam (300, 750 ou 1.400 por segundo, vezes o multiplicador). Encostou, perde o que juntou.
