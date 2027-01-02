@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Infinite Drifter</title>
-<meta name="claude:search" content="Jogo de drift 3D em português visto de cima e por trás, com oito veículos à escolha, de cupês japoneses a skate. O jogador acelera, puxa o freio de mão e segura o carro de lado ao entardecer. No modo Infinito a pista é gerada à frente, com curvas mais fechadas, colinas, viadutos, pontes, rampas, desfiladeiros, loops, rodamoinhos de 720 graus, bifurcações e obstáculos, enquanto uma parede de poeira persegue. Três mapas: deserto, selva e neve. Tem ajustes de física, tempo de volta, som e controles por teclado, toque, inclinação do celular ou controle, câmera ajustável, com botões configuráveis e vibração. Estilo jogo de rali arcade.">
+<meta name="claude:search" content="Jogo de drift 3D em português visto de cima e por trás, com quatro carros originais e um skate à escolha. O jogador acelera, puxa o freio de mão e segura o carro de lado ao entardecer. No modo Infinito a pista é gerada à frente, com curvas mais fechadas, colinas, viadutos, pontes, rampas, desfiladeiros, loops, rodamoinhos de 720 graus, bifurcações e obstáculos, enquanto uma parede de poeira persegue. Três mapas: deserto, selva e neve. Tem ajustes de física, tempo de volta, som e controles por teclado, toque, inclinação do celular ou controle, câmera ajustável, com botões configuráveis e vibração. Estilo jogo de rali arcade.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Infinite Drifter"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1d1512">
 <link rel="preload" as="image" href="abertura.webp?v=2" media="(orientation:landscape)" fetchpriority="high">
@@ -59,14 +59,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 22px;font
 dt{font-weight:700}dd{margin:0}
 .go{background:var(--red);height:56px;padding:0 34px;font-size:21px;font-weight:700}
 .go:hover{background:#ff3a2e}.modos{display:flex;gap:8px;flex-wrap:wrap}.dois{background:#f7eedd;color:var(--dark)}.dois:hover{background:#fff}#inicio #expl{font-size:15px;margin:12px 0 0;max-width:46ch}
-#bveic{display:flex;align-items:center;gap:10px;padding:0 18px 0 8px;background:#1d1512c4;font-size:18px;line-height:1.15;font-weight:700;text-align:left}#bveic small{display:block;font-size:13px;font-weight:500}#bveic:hover{background:#3a2a22}#bveic i,#frota i{display:block;background:url(veiculos/miniaturas.webp?v=8b) calc(var(--i)*100%/7) 0/800% 100%;aspect-ratio:16/10}#bveic i{width:70px;background-color:#6a5140}
-#garagem{position:fixed;left:0;right:0;bottom:0;padding:18px clamp(16px,4vw,48px) calc(18px + env(safe-area-inset-bottom,0px));background:#1d1512e0}#garagem h2{margin:0 0 12px;font-size:24px}#frota{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;max-width:1240px}#frota button{padding:4px 6px 8px;background:#4a382c;font-weight:700;font-size:15px;white-space:nowrap;outline-offset:3px}#frota button:hover{background:#5c473a}#frota button.on{background:var(--cream);color:var(--dark);box-shadow:0 0 0 3px var(--red)}.pe{display:flex;align-items:center;gap:20px;margin-top:14px}#ficha{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 16px;flex:1;max-width:760px}#ficha span{font-size:14px;font-weight:700}#ficha span i{display:block;height:6px;margin-top:4px;background:linear-gradient(90deg,var(--red) var(--n),#f7eedd2e var(--n))}#ficha p{grid-column:1/-1;margin:4px 0 0;font-size:14px;line-height:1.3}.pe .go{min-width:170px;flex:none}.naGaragem #baj{display:none}#frota i{width:78%;margin:auto}
+#bveic{display:flex;align-items:center;gap:10px;padding:0 18px 0 8px;background:#1d1512c4;font-size:18px;line-height:1.15;font-weight:700;text-align:left}#bveic small{display:block;font-size:13px;font-weight:500}#bveic:hover{background:#3a2a22}#bveic i,#frota i{display:block;background:url(veiculos/miniaturas.webp?v=5) calc(var(--i)*100%/4) 0/500% 100%;aspect-ratio:16/10}#bveic i{width:70px;background-color:#6a5140}
+#garagem{position:fixed;left:0;right:0;bottom:0;padding:18px clamp(16px,4vw,48px) calc(18px + env(safe-area-inset-bottom,0px));background:#1d1512e0}#garagem h2{margin:0 0 12px;font-size:24px}#frota{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:900px}#frota button{padding:4px 6px 8px;background:#4a382c;font-weight:700;font-size:15px;white-space:nowrap;outline-offset:3px}#frota button:hover{background:#5c473a}#frota button.on{background:var(--cream);color:var(--dark);box-shadow:0 0 0 3px var(--red)}.pe{display:flex;align-items:center;gap:20px;margin-top:14px}#ficha{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 16px;flex:1;max-width:760px}#ficha span{font-size:14px;font-weight:700}#ficha span i{display:block;height:6px;margin-top:4px;background:linear-gradient(90deg,var(--red) var(--n),#f7eedd2e var(--n))}#ficha p{grid-column:1/-1;margin:4px 0 0;font-size:14px;line-height:1.3}.pe .go{min-width:170px;flex:none}.naGaragem #baj{display:none}#frota i{width:78%;margin:auto}
 /* miniatura na cor escolhida: a lataria branca multiplicada pela cor, recortada por ela mesma */
 i.tinta::before{content:"";display:block;width:100%;height:100%;background:var(--lata) calc(var(--p)*100%/3) 0/400% 100%,var(--c);background-blend-mode:multiply;-webkit-mask:var(--lata) calc(var(--p)*100%/3) 0/400% 100%;mask:var(--lata) calc(var(--p)*100%/3) 0/400% 100%}
 #cores{position:fixed;left:0;right:0;display:flex;gap:6px;align-items:center;padding:8px clamp(16px,4vw,48px);font-weight:700;font-size:16px;text-shadow:0 1px 4px #000a}#cores>span{margin-right:4px;flex:none}#cores button,#cores label{flex:0 1 38px;min-width:0;height:34px;padding:0;background:var(--c);box-shadow:0 0 0 1px #1d151299;outline-offset:3px;cursor:pointer;transition:transform .14s}#cores button:hover,#cores label:hover{transform:translateY(-3px)}#cores .on{box-shadow:0 0 0 2px #1d1512,0 0 0 5px var(--cream);z-index:1}#cores label{position:relative;background:conic-gradient(#e02b2b,#e8c21a,#2fb04a,#1aa6c8,#3a4ad8,#c23ac0,#e02b2b)}#cores label.on{background:linear-gradient(var(--c),var(--c)) center/62% 62% no-repeat,conic-gradient(#e02b2b,#e8c21a,#2fb04a,#1aa6c8,#3a4ad8,#c23ac0,#e02b2b)}#cores input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#cores label:focus-within{outline:3px solid var(--cream)}
 @media(max-width:1150px){#frota button{font-size:14px;padding:4px 4px 7px}#frota i{width:70%}}
-@media(max-width:620px){#frota{grid-template-columns:repeat(4,1fr);gap:6px}#frota i{width:88%}#cores{gap:5px;padding-inline:16px}#cores>span{display:none}#garagem{padding-top:14px}#garagem h2{margin-bottom:8px;font-size:21px}.pe{flex-direction:column;align-items:stretch;gap:10px}#ficha{gap:4px 8px;max-width:none}#ficha span{font-size:12px}#ficha p{min-height:37px}#frota button{font-size:13px;padding:4px 1px 7px}}
-@media(max-height:480px) and (orientation:landscape){#garagem{left:auto;top:0;width:min(530px,60vw);padding:12px calc(12px + env(safe-area-inset-right,0px)) 12px 12px;overflow:auto;touch-action:pan-y}#garagem h2{font-size:19px;margin-bottom:8px}#frota{grid-template-columns:repeat(4,1fr);gap:6px}#frota button{font-size:13px;padding:4px 1px 6px}#frota i{width:min(84%,24vh)}#cores{right:auto;padding:8px 10px 8px calc(10px + env(safe-area-inset-left,0px));gap:5px;flex-wrap:wrap}#cores>span{display:none}#cores button,#cores label{flex:0 0 calc((100% - 25px)/6);height:30px}.pe{gap:10px;margin-top:10px}.pe .go{min-width:112px;padding:0 14px}#ficha{gap:2px 8px}#ficha span{font-size:10px}#ficha span i{height:4px;margin-top:2px}#ficha p{font-size:11px;line-height:1.2;margin:1px 0 0}}
+@media(max-width:620px){#frota{gap:5px}#frota i{width:94%}#cores{gap:5px;padding-inline:16px}#cores>span{display:none}#garagem{padding-top:14px}#garagem h2{margin-bottom:8px;font-size:21px}.pe{flex-direction:column;align-items:stretch;gap:10px}#ficha{gap:4px 8px;max-width:none}#ficha span{font-size:12px}#ficha p{min-height:37px}#frota button{font-size:min(12px,3.1vw);letter-spacing:-.2px;padding:6px 1px 9px}}
+@media(max-height:480px) and (orientation:landscape){#garagem{left:auto;top:0;width:min(530px,60vw);padding:12px calc(12px + env(safe-area-inset-right,0px)) 12px 12px;overflow:auto;touch-action:pan-y}#garagem h2{font-size:19px;margin-bottom:8px}#frota{gap:5px}#frota button{font-size:min(13px,1.7vw);letter-spacing:-.2px;padding:6px 1px 8px}#frota i{width:94%}#cores{right:auto;padding:8px 10px 8px calc(10px + env(safe-area-inset-left,0px));gap:5px;flex-wrap:wrap}#cores>span{display:none}#cores button,#cores label{flex:0 0 calc((100% - 25px)/6);height:30px}.pe{gap:10px;margin-top:10px}.pe .go{min-width:112px;padding:0 14px}#ficha{gap:2px 8px}#ficha span{font-size:10px}#ficha span i{height:4px;margin-top:2px}#ficha p{font-size:11px;line-height:1.2;margin:1px 0 0}}
 #ajustes{position:fixed;z-index:5;right:12px;top:68px;width:min(340px,calc(100vw - 24px));max-height:calc(100% - 80px);overflow:auto;background:var(--cream);color:var(--dark);padding:16px;touch-action:pan-y}
 #ajustes h2{margin:0 0 10px;font-size:20px}
 #ajustes label{display:grid;grid-template-columns:1fr auto;margin-top:10px;font-weight:700;font-size:15px}
@@ -234,19 +234,19 @@ window.etapa = (v, prox, t) => { const b = document.querySelector('#barra i'); i
 <div id="assist" role="dialog" aria-label="Configurar controle" hidden><span id="conta"></span><p>No controle, acione<b id="passo"></b></p><button id="canc">Cancelar</button></div>
 <div id="carga" hidden></div>
 
-<script src="ranking.js?v=12"></script>
-<script src="conquistas.js?v=12"></script>
-<script src="fisica.js?v=12"></script>
-<script src="ambiente.js?v=12"></script>
-<script src="mapas.js?v=12"></script>
-<script src="visual.js?v=12"></script>
-<script src="infinito.js?v=12"></script>
-<script src="motor.js?v=12"></script>
-<script src="controle.js?v=12"></script>
+<script src="ranking.js?v=13"></script>
+<script src="conquistas.js?v=13"></script>
+<script src="fisica.js?v=13"></script>
+<script src="ambiente.js?v=13"></script>
+<script src="mapas.js?v=13"></script>
+<script src="visual.js?v=13"></script>
+<script src="infinito.js?v=13"></script>
+<script src="motor.js?v=13"></script>
+<script src="controle.js?v=13"></script>
 <script>etapa(.3, .6)</script>
 <script src="lib/three.js"></script>
-<script src="compacto.js?v=12"></script>
-<script src="veiculos.js?v=12"></script>
+<script src="compacto.js?v=13"></script>
+<script src="veiculos.js?v=13"></script>
 <script type="module">
 const T = window.THREE; // versão local da biblioteca Three.js 0.187.0
 const $ = i => document.getElementById(i), { Carro, Pista, TRACADO, piloto, clamp } = Drift;
@@ -369,7 +369,7 @@ const marcaMenu = f => $('bveic').innerHTML = `${icone(f)}<span><small>Veículo<
 function veste(id) {
   corpo.remove(casco.corpo); for (const w in casco.rodas) casco.rodas[w].e.removeFromParent();
   veic = FROTA.find(f => f.id === id); casco = cascos[id]; rodas = casco.rodas; tras = Object.keys(casco.chao).filter(k => k[0] === 'B'); corpo.add(casco.corpo);
-  for (const w in rodas) (veic.rola < 0 ? corpo : carro3d).add(rodas[w].e); // na bicicleta as rodas inclinam junto com o quadro
+  for (const w in rodas) (veic.rola < 0 ? corpo : carro3d).add(rodas[w].e); // no skate as rodas inclinam junto com a prancha
   M.paint.color.set(corDe(veic)); casco.tinge?.(corDe(veic)); V.medida(veic.dim); if (!clarao.ligado) farol.position.z = veic.farol ?? -2; c.ficha = { ...Drift.FICHA, ...veic.fis }; c.caixa = veic.caixa; trocaSom();
 }
 async function trocaVeiculo(id) {
@@ -385,7 +385,7 @@ async function trocaVeiculo(id) {
 }
 let aberto1 = false; // vira true quando o jogo termina de abrir
 function pronto(v) { if (!aberto1) return; $('go').disabled = !v; $('go').textContent = v ? 'Jogar' : 'Carregando'; $('gpronto').disabled = !v; $('gpronto').textContent = v ? 'Pronto' : 'Carregando'; }
-function marcaFrota(id) { const f = FROTA.find(f => f.id === id); marcaMenu(f); marcaCor(f); $('ficha').innerHTML = ['Velocidade', 'Arrancada', 'Aderência', 'Agilidade', 'Peso'].map((n, k) => `<span title="${f.notas[k]} de 10">${n}<i style="--n:${f.notas[k] * 10}%"></i></span>`).join('') + `<p>${f.dica}${f.id === 'f1' ? ' Modelo de Dil Afroze Ahmad.' : ''}</p>`; $('bveic').setAttribute('aria-label', `Trocar veículo. Atual: ${f.nome}`); document.querySelectorAll('#frota button').forEach(b => { const on = b.dataset.v === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }); }
+function marcaFrota(id) { const f = FROTA.find(f => f.id === id); marcaMenu(f); marcaCor(f); $('ficha').innerHTML = ['Velocidade', 'Arrancada', 'Aderência', 'Agilidade', 'Peso'].map((n, k) => `<span title="${f.notas[k]} de 10">${n}<i style="--n:${f.notas[k] * 10}%"></i></span>`).join('') + `<p>${f.dica}</p>`; $('bveic').setAttribute('aria-label', `Trocar veículo. Atual: ${f.nome}`); document.querySelectorAll('#frota button').forEach(b => { const on = b.dataset.v === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }); }
 let garagem = false, giroG = 2.6, giroM = 2.2, rumoM = 0, altM = .2, puxaM = null;
 function abreGaragem(v) { if (v === garagem || v && !aberto1) return; if (v && jogando) inicio(); garagem = v; abreAj(false); $('garagem').hidden = !v; $('inicio').hidden = v; corpoC.toggle('naGaragem', v); marcaCor(naFrota()); if (v) { poe(LARGADA - 4); giroG = Math.PI - .65 * (Math.sin(Math.atan2(SOL.x, SOL.z) - c.h) < 0 ? -1 : 1); document.querySelector('#frota .on')?.focus({ preventScroll: true }); } else camera(0, true); V.corta(); }
 const mudaVeiculo = d => { const i = FROTA.findIndex(f => f.id === document.querySelector('#frota .on')?.dataset.v); trocaVeiculo(FROTA[(i + d + FROTA.length) % FROTA.length].id); };

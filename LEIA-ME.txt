@@ -58,14 +58,12 @@ Em Menu > Graficos: Automatica, Alta, Media ou Baixa. O desfoque de movimento li
 
 VEICULOS
 Cada um tem velocidade, arrancada, aderencia, agilidade, peso e som proprios (fichas em veiculos.js).
-Formula 1: o mais rapido, mas fragil. Sileighty: traseira bem solta, manobras recarregam mais rapido.
-Bicicleta: vira num instante. Skate: leve, embala sem frear sozinho e recarrega as manobras mais rapido.
-Kazan GT: seis cilindros turbo, forte na saida de curva. Arashi S: o mais veloz dos carros de rua.
+Skate: leve, embala sem frear sozinho e recarrega as manobras mais rapido.
+Kazan GT: seis cilindros turbo, forte na saida de curva. Arashi S: o mais veloz da garagem.
 Tsubame 16: pequeno e agil, passa em vaos menores. Yamaneko: de rali, salta longe e aguenta pancada.
 Esses quatro sao desenhos originais, modelados no Blender para o jogo, e trocam de cor na garagem:
 toque na cor, use as setas para cima e para baixo ou o direcional do controle. A cor fica salva no aparelho.
 Cada veiculo tem o seu tamanho de batida (campo caixa em veiculos.js).
-Modelos: Formula 1 de Dil Afroze Ahmad; Sileighty de LexyC16 e Myedsu.
 
 COMBO
 O multiplicador nao tem limite: +1 a cada 2,2 s de drift, +1 por 360, flip ou backflip,

@@ -6,18 +6,12 @@
     // meio: altura do eixo dos giros; caixa: tamanho real para as batidas (meia largura, frente, traseira); dim: meia largura, altura, frente e traseira do desenho; tom: som do motor (0 = sem motor); rola: balanço da carroceria (negativo = inclina para dentro da curva); vira: quanto as rodas da frente esterçam; tinge: pode trocar de cor (número do desenho em PINTURAS)
     { id: 'kazan', fis: {forca: 1.3, arrasto: 1.95, frente: 1.04, tras: 1.02, inercia: 1.04, resposta: 1.02, freia: 1.14, hcg: 0.95}, salto: 1.4, som: "turbo6", notas: [8, 9, 7, 6, 6], poeira: 1.04, duro: 1.05, seguro: .7, recarga: 1, dica: "Seis cilindros com turbo: arranca forte e puxa o carro para fora da curva.", tinge: 0,
       nome: 'Kazan GT', cor: 0x0f8086, meio: .56, caixa: [.93, 2.24, 2.32], dim: [1.05, 1.32, -2.3, 2.36], farol: -2.24, tom: 1, rola: .9 },
-    { id: 'arashi', fis: {forca: 1.2, arrasto: 1.5, frente: 1, tras: 0.95, inercia: 1.1, resposta: 0.96, freia: 1.1, hcg: 0.9}, salto: 1.5, som: "gt6", notas: [9, 8, 6, 5, 6], poeira: 1.06, duro: 1, recarga: 1, dica: "Feito para as retas: o mais veloz dos carros de rua.", tinge: 1,
+    { id: 'arashi', fis: {forca: 1.2, arrasto: 1.5, frente: 1, tras: 0.95, inercia: 1.1, resposta: 0.96, freia: 1.1, hcg: 0.9}, salto: 1.5, som: "gt6", notas: [9, 8, 6, 5, 6], poeira: 1.06, duro: 1, recarga: 1, dica: "Feito para as retas: o mais veloz da garagem.", tinge: 1,
       nome: 'Arashi S', cor: 0xe29e0e, meio: .54, caixa: [.93, 2.24, 2.3], dim: [1.03, 1.27, -2.31, 2.33], farol: -2.24, tom: .94, rola: .9 },
     { id: 'tsubame', fis: {forca: 0.9, arrasto: 2.0, frente: 1.08, tras: 0.96, inercia: 0.76, resposta: 1.3, esterco: 1.06, freia: 1.1, hcg: 0.95}, salto: 1.2, som: "aspirado", notas: [5, 5, 7, 9, 2], poeira: 0.99, duro: .88, recarga: .85, dica: "Pequeno e leve: vira num toque e passa onde os outros batem.", tinge: 2,
       nome: 'Tsubame 16', cor: 0x7eb216, meio: .56, caixa: [.83, 1.98, 2.03], dim: [.95, 1.35, -2.04, 2.09], farol: -2, tom: 1.15, rola: 1.1 },
     { id: 'yamaneko', fis: {forca: 1.1, arrasto: 2.3, frente: 1.08, tras: 1.06, inercia: 0.96, resposta: 1.12, freia: 1.18}, salto: 1.5, som: "rali", notas: [6, 7, 9, 7, 5], poeira: 1, duro: 1.3, seguro: .35, recarga: 1, dica: "De rali: salta longe, aguenta pancada e não liga para chuva, neve e terra.", tinge: 3,
       nome: 'Yamaneko', cor: 0xda540c, meio: .6, caixa: [.94, 2.2, 2.24], dim: [1.02, 1.45, -2.24, 2.29], farol: -2.2, tom: 1, rola: 1.1 },
-    { id: 'f1', fis: {forca: 2.3, arrasto: 1.15, frente: 1.26, tras: 1.4, inercia: 0.62, resposta: 1.35, freia: 1.9, hcg: 0.6, asa: 0.35}, salto: 1.8, som: "f1", notas: [10, 10, 10, 8, 2], poeira: 1.12, duro: 0.85, recarga: 1, dica: "O mais rápido e o que salta mais longe, mas frágil.",
-      nome: 'Fórmula 1', cor: 0xc8100c, meio: .48, caixa: [.94, 2.65, 2.2], dim: [1.1, 1.25, -2.9, 2.5], farol: -2.4, tom: 1.7, rola: .3, luzes: [[0, .42, 2.24, .1, .16]] },
-    { id: 'sileighty', fis: {forca: 0.92, arrasto: 2.05, frente: 1.04, tras: 0.88, inercia: 0.84, resposta: 1.18, esterco: 1.1, freia: 0.98, hcg: 0.92}, salto: 1.3, som: "turbo4", notas: [6, 6, 4, 8, 3], poeira: 1, duro: .95, recarga: .75, dica: "A traseira sai com um toque. 360 e flip recarregam mais rápido.",
-      nome: 'Sileighty', cor: 0x5a2ca8, meio: .56, caixa: [.88, 2.22, 2.32], dim: [.97, 1.33, -2.25, 2.37], farol: -2.2, tom: 1.1, rola: 1 },
-    { id: 'bike', fis: {forca: 0.86, arrasto: 8.4, frente: 0.96, tras: 0.9, inercia: 0.5, resposta: 1.5, esterco: 1.05, freia: 0.8}, salto: 1, som: "bike", notas: [3, 4, 5, 10, 1], poeira: 0.88, duro: 0.85, recarga: 0.8, dica: "Vira num instante. Frágil.",
-      nome: 'Bicicleta', cor: 0xc8142c, meio: .8, caixa: [.32, 1.28, 1.28], dim: [.5, 1.8, -1.3, 1.3], farol: -0.9, tom: 0, rola: -4.5, luzes: [[0, 1.28, .43, .05, .07]] },
     { id: 'skate', fis: {forca: 1.12, arrasto: 4.6, frente: 0.97, tras: 0.9, inercia: 0.45, resposta: 1.55, esterco: 1.05, freia: 0.65, motor: 0.15}, salto: 1.05, som: "skate", notas: [4, 4, 2, 7, 1], poeira: 0.92, duro: 0.85, recarga: 0.55, dica: "Leve e solto. As manobras recarregam quase duas vezes mais rápido.",
       nome: 'Skate', cor: 0x8a5a34, meio: .24, caixa: [.34, 1.36, 1.36], dim: [.5, .55, -1.55, 1.55], farol: -1.3, tom: 0, longe: .7, rola: -1.6, maxR: .13, vira: .22 }
   ];
@@ -29,7 +23,7 @@
   async function monta(T, id, vidro) {
     const D = await baixa(id), ficha = FROTA.find(f => f.id === id), b = Uint8Array.from(atob(D.dados), c => c.charCodeAt(0)); let pos = 0; const fatia = n => b.subarray(pos, pos += n);
     const im = new Image(); im.src = 'data:image/webp;base64,' + D.textura; await im.decode(); const map = new T.Texture(im); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; map.needsUpdate = true;
-    const lant = new T.MeshStandardMaterial({ map, roughness: .3, emissive: 0xff1408, emissiveMap: map }), luz = new T.MeshStandardMaterial({ color: 0x5a0000, emissive: 0xff1408 });
+    const lant = new T.MeshStandardMaterial({ map, roughness: .3, emissive: 0xff1408, emissiveMap: map });
     const MT = [new T.MeshPhysicalMaterial({ map, roughness: .42, metalness: .1, clearcoat: 1, clearcoatRoughness: .1 }), new T.MeshStandardMaterial({ map, roughness: .78 }), new T.MeshStandardMaterial({ map, roughness: .3, metalness: .85 }), vidro, lant];
     // Troca de cor: no desenho da lataria, só o que for da cor de fábrica (clara ou na sombra) muda; faixas, frisos e números ficam
     let tinge; if (ficha.tinge != null) {
@@ -48,9 +42,8 @@
       g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 4, true)); g.setAttribute('uv', new T.BufferAttribute(U, 2, true)); g.setIndex(new T.BufferAttribute(ix, 1)); g.userData.faixas = [p.i, p.z];
       const roda = p.g !== 'corpo', m = new T.Mesh(g, MT[roda && !p.c ? 1 : p.c]); m.castShadow = m.receiveShadow = true; (roda ? rodas[p.g].s : corpo).add(m);
     }
-    for (const [x, y, z, l, h] of ficha.luzes || []) { const m = new T.Mesh(new T.BoxGeometry(l, h, .04), luz); m.position.set(x, y, z); corpo.add(m); }
     D.dados = D.textura = null;
-    return { corpo, rodas, chao: ficha.chao || D.rodas, lant: [lant, luz], pinta: MT.filter(m => m !== vidro).map(m => [m, m.color.clone()]), map, tinge };
+    return { corpo, rodas, chao: ficha.chao || D.rodas, lant: [lant], pinta: MT.filter(m => m !== vidro).map(m => [m, m.color.clone()]), map, tinge };
   }
   // Começa a baixar logo o veículo da última vez, enquanto o resto do jogo abre
   { let u; try { u = JSON.parse(localStorage.getItem('mdrift.veiculo')); } catch {} baixa(FROTA.some(f => f.id === u) ? u : FROTA[0].id).catch(() => {}); }

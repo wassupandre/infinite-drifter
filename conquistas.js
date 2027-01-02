@@ -46,7 +46,7 @@ window.Conquistas = (() => {
     ['perfeitos_3', 3, 'Milimétrico', 'Faça 3 clips perfeitos na mesma corrida.', 25, 'perfeitos', 3, 'corrida', 'alvo'],
     ['mult_25', 3, 'Fora de controle', 'Chegue ao multiplicador ×25.', 25, 'mult', 25, 'corrida', 'vezes'],
     ['limpo_2k', 3, 'Lataria intacta', 'Ande 2.000 m seguidos sem bater em nada.', 25, 'limpo', 2000, 'corrida', 'escudo'],
-    ['veiculos_12', 3, 'Garagem completa', 'Corra com 8 veículos diferentes.', 25, 'veiculos', 8, 'total', 'carro'],
+    ['veiculos_12', 3, 'Garagem completa', 'Corra com 5 veículos diferentes.', 25, 'veiculos', 5, 'total', 'carro'],
     ['giros_500', 3, 'Labirintite', 'Faça 500 giros de 360 no total.', 25, 'giros', 500, 'total', 'giro'],
     ['backs_300', 3, 'Cambalhota profissional', 'Faça 300 backflips no total.', 25, 'backs', 300, 'total', 'back'],
     ['pontos_10m', 3, 'Conta recheada', 'Some 10 milhões de pontos em todas as corridas.', 25, 'pontos', 1e7, 'total', 'estrela'],

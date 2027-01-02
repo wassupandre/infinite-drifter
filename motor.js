@@ -5,12 +5,10 @@
   // Tipos de motor. cil: explosões por ciclo; k: rotação real em relação à do jogo; tubo: ressonâncias do escape;
   // treme: irregularidade; apito: turbina ou sopro agudo [múltiplo da rotação, volume]; pipoca: estouros ao soltar o gás; sopro: alívio da turbina ao soltar o gás
   const TIPOS = {
-    f1: { cil: 6, k: 2.35, banco: [0, 1, 0, 1, 0, 1], forca: [1, .97, 1.02, .98, 1.01, .99], tubo: [[[190, .010, .7], [430, .007, .9], [900, .0042, 1], [1750, .0026, .8], [3300, .0013, .5]], [[205, .010, .7], [470, .0065, .9], [980, .004, 1], [1900, .0024, .8], [3600, .0012, .5]]], treme: .0008, brilho: 2.6, apito: [11.5, .05], pipoca: 1 },
     turbo6: { cil: 6, k: 1.02, banco: [0, 0, 0, 0, 0, 0], forca: [1, .94, 1.05, .97, 1.02, .92], tubo: [[[80, .026, .95], [162, .016, 1], [318, .010, .9], [655, .0052, .7], [1340, .0025, .42]]], treme: .0024, brilho: 1.25, apito: [54, .02], pipoca: .9, sopro: 1.2 },
     gt6: { cil: 6, k: .96, banco: [0, 1, 0, 1, 0, 1], forca: [1, .9, 1.06, .95, 1.03, .88], tubo: [[[70, .030, 1], [140, .019, 1], [276, .011, .85], [560, .006, .6], [1120, .0028, .35]], [[76, .028, .95], [152, .018, 1], [300, .010, .8], [610, .0055, .6], [1230, .0026, .35]]], treme: .0028, brilho: 1.05, apito: [48, .026], pipoca: 1.1, sopro: 1.5 },
     aspirado: { cil: 4, k: 1.38, banco: [0, 0, 0, 0], forca: [1, .96, 1.03, .97], tubo: [[[104, .020, .8], [216, .013, 1], [440, .0075, 1], [920, .004, .8], [1850, .0018, .42]]], treme: .0016, brilho: 1.6, pipoca: .35 },
-    rali: { cil: 4, k: 0.96, banco: [0, 0, 1, 0], forca: [1, .88, 1.05, .93], tubo: [[[82, .027, .9], [170, .017, 1], [345, .0095, .85], [700, .005, .7], [1400, .0024, .4]], [[90, .025, .85], [188, .016, .95], [380, .009, .8], [770, .0045, .65], [1540, .0022, .4]]], treme: .0045, brilho: 1.2, apito: [60, .02], pipoca: 1.7, sopro: 1.1 },
-    turbo4: { cil: 4, k: 1.12, banco: [0, 0, 0, 0], forca: [1, .9, 1.04, .94], tubo: [[[92, .024, .9], [188, .015, 1], [372, .009, .8], [760, .0045, .65], [1500, .002, .3]]], treme: .003, brilho: 1.15, apito: [62, .016], pipoca: .6, sopro: 1 }
+    rali: { cil: 4, k: 0.96, banco: [0, 0, 1, 0], forca: [1, .88, 1.05, .93], tubo: [[[82, .027, .9], [170, .017, 1], [345, .0095, .85], [700, .005, .7], [1400, .0024, .4]], [[90, .025, .85], [188, .016, .95], [380, .009, .8], [770, .0045, .65], [1540, .0022, .4]]], treme: .0045, brilho: 1.2, apito: [60, .02], pipoca: 1.7, sopro: 1.1 }
   };
   function loop(sr, giro, semente, tipo = 'turbo6') {
     const M = TIPOS[tipo], rpm = giro * M.k; let s = semente; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, sorte = () => rnd() + rnd() - 1;
@@ -31,17 +29,15 @@
   const passeia = (sr, hz, ru) => { const a = 1 - Math.exp(-6.28318 * hz / sr), g = 1 / Math.sqrt(a / (2 - a)) * .58; let y = 0; return () => { y += (ru() - y) * a; return y * g; }; }; // ruído lento, por volta de -1 a 1
   const filtro = (sr, f, q) => { let lo = 0, ba = 0; return x => { const k = 2 * Math.sin(Math.PI * Math.min(f, sr * .22) / sr); lo += k * ba; ba += k * (x - lo - q * ba); return ba; }; }; // passa-faixa
   function emenda(o, X) { const N = o.length - X, p = o.slice(0, N); for (let i = 0; i < X; i++) { const t = i / X; p[i] = o[i] * Math.sqrt(t) + o[N + i] * Math.sqrt(1 - t); } return p; } // o fim encosta no começo sem clique
-  function ruidoDe(sr, tipo) {
-    const N = sr * 2.6 | 0, X = sr * .25 | 0, o = new Float32Array(N + X), { rnd, ru } = sementes({ rodinha: 29, catraca: 57, corrente: 73 }[tipo]), TAU = 6.28318;
-    if (tipo === 'rodinha') { const a = filtro(sr, 260, .7), b = filtro(sr, 760, .8), c = filtro(sr, 1900, 1), g = passeia(sr, 24, ru); let p = sr * .3, e = 0; for (let i = 0; i < o.length; i++) { if (--p < 0) { p = sr * (.34 + rnd() * .3); e = 1; } e *= Math.exp(-1 / (sr * .009)); const r = ru(); o[i] = (1.1 * a(r) + .8 * b(r) + .3 * c(r)) * (.8 + .4 * g()) + e * ru() * 1.6; } } // emendas do piso: tac
-    if (tipo === 'catraca') { const a = filtro(sr, 3300, .09), b = filtro(sr, 5600, .1); let p = 0; for (let i = 0; i < o.length; i++) { let x = 0; if (--p < 0) { p = sr / 34 * (.97 + rnd() * .06); x = 30; } o[i] = a(x) + .6 * b(x) + ru() * .015; } }
-    if (tipo === 'corrente') { const a = filtro(sr, 1450, .35), b = filtro(sr, 2900, .4), c = filtro(sr, 300, .9); let f = 0; for (let i = 0; i < o.length; i++) { f += TAU * 46 / sr; const r = ru() * (.45 + .55 * Math.max(0, Math.sin(f)) ** 3); o[i] = a(r) + .5 * b(r) + .5 * c(ru()); } }
+  function ruidoDe(sr) {
+    const N = sr * 2.6 | 0, X = sr * .25 | 0, o = new Float32Array(N + X), { rnd, ru } = sementes(29);
+    { const a = filtro(sr, 260, .7), b = filtro(sr, 760, .8), c = filtro(sr, 1900, 1), g = passeia(sr, 24, ru); let p = sr * .3, e = 0; for (let i = 0; i < o.length; i++) { if (--p < 0) { p = sr * (.34 + rnd() * .3); e = 1; } e *= Math.exp(-1 / (sr * .009)); const r = ru(); o[i] = (1.1 * a(r) + .8 * b(r) + .3 * c(r)) * (.8 + .4 * g()) + e * ru() * 1.6; } } // emendas do piso: tac
     return nivela(emenda(o, X), .22, 1.3);
   }
-  // Camadas de cada som. m: o que comanda o tom e o volume: rotação do motor, giro das rodas, pedalando ou solto
-  const RODA = { bike: [['corrente', 'pedal'], ['catraca', 'solto']], skate: [['rodinha', 'roda']] };
+  // Camadas de cada som. m: o que comanda o tom e o volume: rotação do motor ou giro das rodas
+  const RODA = { skate: [['rodinha', 'roda']] };
   const receita = nome => TIPOS[nome] ? GIROS.map((r, i) => ({ r, i, m: 'giro' })) : RODA[nome].map(([t, m]) => ({ r: 11, t, m }));
-  const camada = (nome, c) => c.t ? ruidoDe(44100, c.t) : loop(44100, c.r, 11 + c.i * 97, nome);
+  const camada = (nome, c) => c.t ? ruidoDe(44100) : loop(44100, c.r, 11 + c.i * 97, nome);
   // Peso de cada camada para uma rotação (cruzamento de potência constante)
   function pesos(rpm) {
     const w = GIROS.map(() => 0); if (rpm <= GIROS[0]) { w[0] = 1; return w; } const n = GIROS.length; if (rpm >= GIROS[n - 1]) { w[n - 1] = 1; return w; }
@@ -66,7 +62,7 @@
       this.rpm += (rpm - this.rpm) * (1 - Math.exp(-dt * (rpm > this.rpm ? 9 : 7))); this.carga += ((trocando ? .1 : gas) - this.carga) * (1 - Math.exp(-dt * 12));
       const t = this.x.currentTime, M = TIPOS[this.nome], k = this.rpm / 7000;
       if (!M) { this.g.gain.setTargetAtTime(0, t, .04); this.apg.gain.setTargetAtTime(0, t, .04); this.gr.gain.setTargetAtTime(vol * (chao ? 1 : .35), t, .05); const q = Math.max(.25, Math.min(2.6, vel / 11));
-        for (const c of this.c) { const v = Math.min(1, vel / 9), p = { roda: v * 1.5, leve: v * .55, pedal: v * (.25 + .75 * this.carga), solto: v * .8 * (1 - this.carga) }[c.m] || 0; c.g.gain.setTargetAtTime(p, t, .05); c.s.playbackRate.setTargetAtTime(c.m === 'pedal' ? Math.min(1.7, .5 + q * .6) : c.m === 'roda' ? .6 + q * .4 : q, t, .06); } return; }
+        for (const c of this.c) { const v = Math.min(1, vel / 9); c.g.gain.setTargetAtTime(v * 1.5, t, .05); c.s.playbackRate.setTargetAtTime(.6 + q * .4, t, .06); } return; }
       const w = pesos(this.rpm); this.gr.gain.setTargetAtTime(0, t, .04);
       this.c.forEach((c, i) => { c.g.gain.setTargetAtTime(w[i], t, .025); c.s.playbackRate.setTargetAtTime(this.rpm / c.r, t, .025); });
       this.lp.frequency.setTargetAtTime((330 + 900 * k + this.carga * (1100 + 2700 * k)) * M.brilho, t, .04);
