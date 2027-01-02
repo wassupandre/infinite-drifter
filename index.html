@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Infinite Drifter</title>
-<meta name="claude:search" content="Jogo de drift 3D em português visto de cima e por trás, com treze veículos à escolha, de Mustang a skate. O jogador acelera, puxa o freio de mão e segura o carro de lado ao entardecer. No modo Infinito a pista é gerada à frente, com curvas mais fechadas, colinas, viadutos, pontes, rampas, desfiladeiros, loops, rodamoinhos de 720 graus, bifurcações e obstáculos, enquanto uma parede de poeira persegue. Três mapas: deserto, selva e neve. Tem ajustes de física, tempo de volta, som e controles por teclado, toque, inclinação do celular ou controle, câmera ajustável, com botões configuráveis e vibração. Estilo jogo de rali arcade.">
+<meta name="claude:search" content="Jogo de drift 3D em português visto de cima e por trás, com dezesseis veículos à escolha, de Mustang a skate. O jogador acelera, puxa o freio de mão e segura o carro de lado ao entardecer. No modo Infinito a pista é gerada à frente, com curvas mais fechadas, colinas, viadutos, pontes, rampas, desfiladeiros, loops, rodamoinhos de 720 graus, bifurcações e obstáculos, enquanto uma parede de poeira persegue. Três mapas: deserto, selva e neve. Tem ajustes de física, tempo de volta, som e controles por teclado, toque, inclinação do celular ou controle, câmera ajustável, com botões configuráveis e vibração. Estilo jogo de rali arcade.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Infinite Drifter"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1d1512">
 <link rel="preload" as="image" href="abertura.webp" media="(orientation:landscape)" fetchpriority="high">
@@ -59,12 +59,16 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 22px;font
 dt{font-weight:700}dd{margin:0}
 .go{background:var(--red);height:56px;padding:0 34px;font-size:21px;font-weight:700}
 .go:hover{background:#ff3a2e}.modos{display:flex;gap:8px;flex-wrap:wrap}.dois{background:#f7eedd;color:var(--dark)}.dois:hover{background:#fff}#inicio #expl{font-size:15px;margin:12px 0 0;max-width:46ch}
-#bveic{display:flex;align-items:center;gap:10px;padding:0 18px 0 8px;background:#1d1512c4;font-size:18px;line-height:1.15;font-weight:700;text-align:left}#bveic small{display:block;font-size:13px;font-weight:500}#bveic:hover{background:#3a2a22}#bveic i,#frota i{display:block;background:url(veiculos/miniaturas.webp?v=13) calc(var(--i)*100%/12) 0/1300% 100%;aspect-ratio:16/10}#bveic i{width:70px;background-color:#6a5140}
-#garagem{position:fixed;left:0;right:0;bottom:0;padding:18px clamp(16px,4vw,48px) calc(18px + env(safe-area-inset-bottom,0px));background:#1d1512e0}#garagem h2{margin:0 0 12px;font-size:24px}#frota{display:grid;grid-template-columns:repeat(13,1fr);gap:8px;max-width:1600px}#frota button{padding:6px 6px 10px;background:#4a382c;font-weight:700;font-size:clamp(12px,1vw,16px);white-space:nowrap;outline-offset:3px}#frota button:hover{background:#5c473a}#frota button.on{background:var(--cream);color:var(--dark);box-shadow:0 0 0 3px var(--red)}.pe{display:flex;align-items:center;gap:20px;margin-top:14px}#ficha{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 16px;flex:1;max-width:760px}#ficha span{font-size:14px;font-weight:700}#ficha span i{display:block;height:6px;margin-top:4px;background:linear-gradient(90deg,var(--red) var(--n),#f7eedd2e var(--n))}#ficha p{grid-column:1/-1;margin:4px 0 0;font-size:14px;line-height:1.3}.pe .go{min-width:170px;flex:none}.naGaragem #baj{display:none}
-@media(max-width:1150px){#frota{grid-template-columns:repeat(7,1fr)}#frota button{font-size:14px;padding:5px 4px 7px}#frota i{width:84%;margin:auto}}
-@media(max-width:620px){#frota{grid-template-columns:repeat(5,1fr);gap:5px}.pe{flex-direction:column;align-items:stretch;gap:10px}#ficha{gap:4px 8px;max-width:none}#ficha span{font-size:12px}#ficha p{min-height:37px}#frota button{font-size:min(11.5px,2.95vw);letter-spacing:-.2px;padding:6px 1px 8px}}
-@media(max-height:480px) and (orientation:landscape){#garagem{left:auto;top:0;width:min(530px,60vw);padding:12px calc(12px + env(safe-area-inset-right,0px)) 12px 12px;overflow:auto;touch-action:pan-y}#garagem h2{font-size:19px;margin-bottom:8px}#frota{grid-template-columns:repeat(7,1fr);gap:5px}#frota button{font-size:11.5px;letter-spacing:-.2px;padding:5px 1px 7px}#frota i{width:92%;margin:auto}.pe{gap:10px;margin-top:10px}.pe .go{min-width:112px;padding:0 14px}#ficha{gap:2px 8px}#ficha span{font-size:10px}#ficha span i{height:4px;margin-top:2px}#ficha p{font-size:11px;line-height:1.2;margin:1px 0 0}}
-@media(max-height:480px) and (orientation:landscape) and (max-width:850px){#frota{grid-template-columns:repeat(5,1fr)}#frota i{width:64%}}
+#bveic{display:flex;align-items:center;gap:10px;padding:0 18px 0 8px;background:#1d1512c4;font-size:18px;line-height:1.15;font-weight:700;text-align:left}#bveic small{display:block;font-size:13px;font-weight:500}#bveic:hover{background:#3a2a22}#bveic i,#frota i{display:block;background:url(veiculos/miniaturas.webp?v=16) calc(var(--i)*100%/15) 0/1600% 100%;aspect-ratio:16/10}#bveic i{width:70px;background-color:#6a5140}
+#garagem{position:fixed;left:0;right:0;bottom:0;padding:18px clamp(16px,4vw,48px) calc(18px + env(safe-area-inset-bottom,0px));background:#1d1512e0}#garagem h2{margin:0 0 12px;font-size:24px}#frota{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;max-width:1100px}#frota button{padding:4px 6px 8px;background:#4a382c;font-weight:700;font-size:15px;white-space:nowrap;outline-offset:3px}#frota button:hover{background:#5c473a}#frota button.on{background:var(--cream);color:var(--dark);box-shadow:0 0 0 3px var(--red)}.pe{display:flex;align-items:center;gap:20px;margin-top:14px}#ficha{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 16px;flex:1;max-width:760px}#ficha span{font-size:14px;font-weight:700}#ficha span i{display:block;height:6px;margin-top:4px;background:linear-gradient(90deg,var(--red) var(--n),#f7eedd2e var(--n))}#ficha p{grid-column:1/-1;margin:4px 0 0;font-size:14px;line-height:1.3}.pe .go{min-width:170px;flex:none}.naGaragem #baj{display:none}#frota i{width:78%;margin:auto}
+/* miniatura na cor escolhida: a lataria branca multiplicada pela cor, recortada por ela mesma */
+i.tinta::before{content:"";display:block;width:100%;height:100%;background:var(--lata) calc(var(--p)*100%/3) 0/400% 100%,var(--c);background-blend-mode:multiply;-webkit-mask:var(--lata) calc(var(--p)*100%/3) 0/400% 100%;mask:var(--lata) calc(var(--p)*100%/3) 0/400% 100%}
+#cores{position:fixed;left:0;right:0;display:flex;gap:6px;align-items:center;padding:8px clamp(16px,4vw,48px);font-weight:700;font-size:16px;text-shadow:0 1px 4px #000a}#cores>span{margin-right:4px;flex:none}#cores button,#cores label{flex:0 1 38px;min-width:0;height:34px;padding:0;background:var(--c);box-shadow:0 0 0 1px #1d151299;outline-offset:3px;cursor:pointer;transition:transform .14s}#cores button:hover,#cores label:hover{transform:translateY(-3px)}#cores .on{box-shadow:0 0 0 2px #1d1512,0 0 0 5px var(--cream);z-index:1}#cores label{position:relative;background:conic-gradient(#e02b2b,#e8c21a,#2fb04a,#1aa6c8,#3a4ad8,#c23ac0,#e02b2b)}#cores label.on{background:linear-gradient(var(--c),var(--c)) center/62% 62% no-repeat,conic-gradient(#e02b2b,#e8c21a,#2fb04a,#1aa6c8,#3a4ad8,#c23ac0,#e02b2b)}#cores input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#cores label:focus-within{outline:3px solid var(--cream)}
+@media(min-width:1151px){#garagem:not([hidden]){display:grid;grid-template-columns:minmax(0,1100px) minmax(300px,1fr);column-gap:32px}#garagem h2{grid-column:1/-1}#garagem .pe{flex-direction:column-reverse;align-items:stretch;justify-content:space-between;margin:0;gap:12px;max-width:520px}#garagem #ficha{grid-template-columns:1fr;gap:5px;align-content:start;flex:none;max-width:none}#ficha span{display:grid;grid-template-columns:92px 1fr;align-items:center}#ficha span i{margin:0}#ficha p{font-size:15px;margin-top:4px;min-height:39px}#garagem .pe .go{height:48px}#frota button{font-size:clamp(13px,1.02vw,15px)}}
+@media(max-width:1150px){#frota button{font-size:14px;padding:4px 4px 7px}#frota i{width:70%}}
+@media(max-width:620px){#frota{grid-template-columns:repeat(4,1fr);gap:6px}#frota i{width:min(74%,8.6vh)}#cores{gap:5px;padding-inline:16px}#cores>span{display:none}#garagem{padding-top:14px}#garagem h2{margin-bottom:8px;font-size:21px}.pe{flex-direction:column;align-items:stretch;gap:10px}#ficha{gap:4px 8px;max-width:none}#ficha span{font-size:12px}#ficha p{min-height:37px}#frota button{font-size:13px;padding:4px 1px 7px}}
+@media(max-height:480px) and (orientation:landscape){#garagem{left:auto;top:0;width:min(530px,60vw);padding:12px calc(12px + env(safe-area-inset-right,0px)) 12px 12px;overflow:auto;touch-action:pan-y}#garagem h2{font-size:19px;margin-bottom:8px}#frota{grid-template-columns:repeat(6,1fr);gap:5px}#frota button{font-size:11.5px;letter-spacing:-.2px;padding:3px 1px 5px}#frota i{width:66%}#cores{right:auto;padding:8px 10px 8px calc(10px + env(safe-area-inset-left,0px));gap:5px;flex-wrap:wrap}#cores>span{display:none}#cores button,#cores label{flex:0 0 calc((100% - 25px)/6);height:30px}.pe{gap:10px;margin-top:10px}.pe .go{min-width:112px;padding:0 14px}#ficha{gap:2px 8px}#ficha span{font-size:10px}#ficha span i{height:4px;margin-top:2px}#ficha p{font-size:11px;line-height:1.2;margin:1px 0 0}}
+@media(max-height:480px) and (orientation:landscape) and (max-width:850px){#frota{grid-template-columns:repeat(4,1fr)}#frota i{width:min(50%,11vh)}}
 #ajustes{position:fixed;z-index:5;right:12px;top:68px;width:min(340px,calc(100vw - 24px));max-height:calc(100% - 80px);overflow:auto;background:var(--cream);color:var(--dark);padding:16px;touch-action:pan-y}
 #ajustes h2{margin:0 0 10px;font-size:20px}
 #ajustes label{display:grid;grid-template-columns:1fr auto;margin-top:10px;font-weight:700;font-size:15px}
@@ -198,7 +202,7 @@ window.etapa = (v, prox, t) => { const b = document.querySelector('#barra i'); i
 <section id="conquistas" role="dialog" aria-labelledby="cqtit" hidden><header><div><h2 id="cqtit">Conquistas</h2><button class="go" id="cqfecha">Voltar</button></div><div id="cqres"><b id="cqtot"></b><span id="cqxp"></span></div><span class="barra"><i id="cqbar"></i></span><div id="cqfil"><button data-f="todas">Todas</button><button data-f="feitas">Desbloqueadas</button><button data-f="faltam">Faltam</button></div></header><div id="cqlista"></div></section>
 <div id="conq" role="status" hidden></div>
 
-<section id="garagem" aria-labelledby="gtit" hidden><h2 id="gtit">Escolha o veículo</h2><div id="frota" role="group" aria-labelledby="gtit"></div><div class="pe"><button class="go" id="gpronto">Pronto</button><div id="ficha" aria-live="polite"></div></div></section>
+<div id="cores" role="group" aria-label="Cor do carro" hidden></div><section id="garagem" aria-labelledby="gtit" hidden><h2 id="gtit">Escolha o veículo</h2><div id="frota" role="group" aria-labelledby="gtit"></div><div class="pe"><button class="go" id="gpronto">Pronto</button><div id="ficha" aria-live="polite"></div></div></section>
 
 <button id="baj" aria-expanded="false" aria-controls="ajustes" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 5h18v2.6H3zM3 10.7h18v2.6H3zM3 16.4h18V19H3z"/></svg></button>
 <aside id="ajustes" aria-label="Menu" hidden>
@@ -232,21 +236,21 @@ window.etapa = (v, prox, t) => { const b = document.querySelector('#barra i'); i
 <div id="assist" role="dialog" aria-label="Configurar controle" hidden><span id="conta"></span><p>No controle, acione<b id="passo"></b></p><button id="canc">Cancelar</button></div>
 <div id="carga" hidden></div>
 
-<script src="ranking.js?v=10"></script>
-<script src="conquistas.js?v=10"></script>
-<script src="fisica.js?v=10"></script>
-<script src="ambiente.js?v=10"></script>
-<script src="mapas.js?v=10"></script>
-<script src="visual.js?v=10"></script>
-<script src="infinito.js?v=10"></script>
-<script src="motor.js?v=10"></script>
-<script src="controle.js?v=10"></script>
+<script src="ranking.js?v=11"></script>
+<script src="conquistas.js?v=11"></script>
+<script src="fisica.js?v=11"></script>
+<script src="ambiente.js?v=11"></script>
+<script src="mapas.js?v=11"></script>
+<script src="visual.js?v=11"></script>
+<script src="infinito.js?v=11"></script>
+<script src="motor.js?v=11"></script>
+<script src="controle.js?v=11"></script>
 <script>etapa(.2, .45)</script>
 <script src="car.js"></script>
 <script src="lib/three.js"></script>
 <script>etapa(.45, .6)</script>
 <script src="compacto.js"></script>
-<script src="veiculos.js?v=10"></script>
+<script src="veiculos.js?v=11"></script>
 <script type="module">
 const T = window.THREE; // versão local da biblioteca Three.js 0.187.0
 const $ = i => document.getElementById(i), { Carro, Pista, TRACADO, piloto, clamp } = Drift;
@@ -363,11 +367,32 @@ carro3d.add(farol, farol.target); V.reflete(carro3d);
 // ================= Troca de veículo =================
 const FROTA = Veiculos.FROTA, cascos = { mustang: { corpo: casco0, rodas: rodas0, chao: CAR.wheels, lant: [lant], pinta: [[M.paint, M.paint.color.clone()]] } };
 let veic = FROTA[0], casco = cascos.mustang, tras = ['BL', 'BR'], pedidoV = 0;
+// Cor escolhida para cada carro que troca de cor (fica salva no aparelho)
+const CORES = [['Branco', '#f0efe9'], ['Preto', '#17171a'], ['Grafite', '#50545c'], ['Vermelho', '#c4121a'], ['Laranja', '#da540c'], ['Amarelo', '#e29e0e'], ['Verde', '#7eb216'], ['Turquesa', '#0f8086'], ['Azul', '#1a49c8'], ['Roxo', '#5b2aa8'], ['Rosa', '#e0559a']], cores = {};
+{ const g = mem.ler('cores', {}); for (const f of FROTA) if (f.tinge != null && /^#[0-9a-f]{6}$/i.test(g?.[f.id])) cores[f.id] = g[f.id]; }
+document.documentElement.style.setProperty('--lata', `url(${Veiculos.PINTURAS})`);
+const fabrica = f => '#' + f.cor.toString(16).padStart(6, '0'), corDe = f => cores[f.id] || fabrica(f);
+const icone = f => `<i style="--i:${FROTA.indexOf(f)}${cores[f.id] ? `;--p:${f.tinge};--c:${cores[f.id]}" class="tinta` : ''}"></i>`;
+$('cores').innerHTML = '<span>Cor</span>' + CORES.map(([n, c]) => `<button data-c="${c}" style="--c:${c}" title="${n}" aria-label="${n}"></button>`).join('') + '<label title="Outra cor"><input type="color" aria-label="Escolher outra cor"></label>';
+function marcaCor(f) {
+  $('cores').hidden = !garagem || f.tinge == null; if (f.tinge == null) return; const c = corDe(f); let achou = false;
+  for (const b of document.querySelectorAll('#cores button')) { const on = b.dataset.c === c; achou ||= on; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+  const l = document.querySelector('#cores label'); l.classList.toggle('on', !achou); l.style.setProperty('--c', c); l.firstElementChild.value = c;
+}
+function pintaCarro(f, c) {
+  if (f?.tinge == null) return; c = c.toLowerCase(); if (c === fabrica(f)) delete cores[f.id]; else cores[f.id] = c; mem.por('cores', cores);
+  cascos[f.id]?.tinge(c); if (veic === f) M.paint.color.set(c); const b = document.querySelector(`#frota [data-v=${f.id}] i`); if (b) b.outerHTML = icone(f); marcaCor(f); marcaMenu(f);
+}
+const naFrota = () => FROTA.find(f => f.id === document.querySelector('#frota .on')?.dataset.v) || veic;
+function mudaCor(d) { const f = naFrota(); if (f.tinge == null) return; const i = CORES.findIndex(([, c]) => c === corDe(f)); pintaCarro(f, CORES[i < 0 ? d > 0 ? 0 : CORES.length - 1 : (i + d + CORES.length) % CORES.length][1]); }
+$('cores').onclick = e => { const b = e.target.closest('button'); if (b) pintaCarro(naFrota(), b.dataset.c); };
+document.querySelector('#cores input').addEventListener('input', e => pintaCarro(naFrota(), e.target.value));
+const marcaMenu = f => $('bveic').innerHTML = `${icone(f)}<span><small>Veículo</small>${f.nome}</span>`;
 function veste(id) {
   corpo.remove(casco.corpo); for (const w in casco.rodas) casco.rodas[w].e.removeFromParent();
   veic = FROTA.find(f => f.id === id); casco = cascos[id]; rodas = casco.rodas; tras = Object.keys(casco.chao).filter(k => k[0] === 'B'); corpo.add(casco.corpo);
   for (const w in rodas) (veic.rola < 0 ? corpo : carro3d).add(rodas[w].e); // na bicicleta as rodas inclinam junto com o quadro
-  M.paint.color.set(veic.cor); V.medida(veic.dim); if (!clarao.ligado) farol.position.z = veic.farol ?? -2; c.ficha = { ...Drift.FICHA, ...veic.fis }; c.caixa = veic.caixa; trocaSom();
+  M.paint.color.set(corDe(veic)); casco.tinge?.(corDe(veic)); V.medida(veic.dim); if (!clarao.ligado) farol.position.z = veic.farol ?? -2; c.ficha = { ...Drift.FICHA, ...veic.fis }; c.caixa = veic.caixa; trocaSom();
 }
 async function trocaVeiculo(id) {
   if (!FROTA.some(f => f.id === id)) id = 'mustang'; const n = ++pedidoV; pronto(false); marcaFrota(id);
@@ -377,11 +402,11 @@ async function trocaVeiculo(id) {
 }
 let aberto1 = false; // vira true quando o jogo termina de abrir
 function pronto(v) { if (!aberto1) return; $('go').disabled = !v; $('go').textContent = v ? 'Jogar' : 'Carregando'; $('gpronto').disabled = !v; $('gpronto').textContent = v ? 'Pronto' : 'Carregando'; }
-function marcaFrota(id) { const f = FROTA.find(f => f.id === id), i = FROTA.indexOf(f); $('bveic').innerHTML = `<i style="--i:${i}"></i><span><small>Veículo</small>${f.nome}</span>`; $('ficha').innerHTML = ['Velocidade', 'Arrancada', 'Aderência', 'Agilidade', 'Peso'].map((n, k) => `<span title="${f.notas[k]} de 10">${n}<i style="--n:${f.notas[k] * 10}%"></i></span>`).join('') + `<p>${f.dica}${f.id === 'f1' ? ' Modelo de Dil Afroze Ahmad.' : ''}</p>`; $('bveic').setAttribute('aria-label', `Trocar veículo. Atual: ${f.nome}`); document.querySelectorAll('#frota button').forEach(b => { const on = b.dataset.v === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }); }
+function marcaFrota(id) { const f = FROTA.find(f => f.id === id); marcaMenu(f); marcaCor(f); $('ficha').innerHTML = ['Velocidade', 'Arrancada', 'Aderência', 'Agilidade', 'Peso'].map((n, k) => `<span title="${f.notas[k]} de 10">${n}<i style="--n:${f.notas[k] * 10}%"></i></span>`).join('') + `<p>${f.dica}${f.id === 'f1' ? ' Modelo de Dil Afroze Ahmad.' : ''}</p>`; $('bveic').setAttribute('aria-label', `Trocar veículo. Atual: ${f.nome}`); document.querySelectorAll('#frota button').forEach(b => { const on = b.dataset.v === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }); }
 let garagem = false, giroG = 2.6, giroM = 2.2, rumoM = 0, altM = .2, puxaM = null;
-function abreGaragem(v) { if (v === garagem || v && !aberto1) return; if (v && jogando) inicio(); garagem = v; abreAj(false); $('garagem').hidden = !v; $('inicio').hidden = v; corpoC.toggle('naGaragem', v); if (v) { poe(LARGADA - 4); giroG = Math.PI - .65 * (Math.sin(Math.atan2(SOL.x, SOL.z) - c.h) < 0 ? -1 : 1); document.querySelector('#frota .on')?.focus({ preventScroll: true }); } else camera(0, true); V.corta(); }
+function abreGaragem(v) { if (v === garagem || v && !aberto1) return; if (v && jogando) inicio(); garagem = v; abreAj(false); $('garagem').hidden = !v; $('inicio').hidden = v; corpoC.toggle('naGaragem', v); marcaCor(naFrota()); if (v) { poe(LARGADA - 4); giroG = Math.PI - .65 * (Math.sin(Math.atan2(SOL.x, SOL.z) - c.h) < 0 ? -1 : 1); document.querySelector('#frota .on')?.focus({ preventScroll: true }); } else camera(0, true); V.corta(); }
 const mudaVeiculo = d => { const i = FROTA.findIndex(f => f.id === document.querySelector('#frota .on')?.dataset.v); trocaVeiculo(FROTA[(i + d + FROTA.length) % FROTA.length].id); };
-$('frota').innerHTML = FROTA.map((f, i) => `<button data-v="${f.id}"><i style="--i:${i}"></i>${f.nome}</button>`).join('');
+$('frota').innerHTML = FROTA.map(f => `<button data-v="${f.id}">${icone(f)}${f.nome}</button>`).join('');
 $('frota').onclick = e => { const b = e.target.closest('button'); if (b) trocaVeiculo(b.dataset.v); };
 $('bveic').onclick = $('btveic').onclick = () => abreGaragem(true); $('gpronto').onclick = () => abreGaragem(false);
 
@@ -722,7 +747,7 @@ function impacto(f) { const kmh = f * 3.6, p = c.ponto || c; if (tJogo - ultB < 
 const tec = {}, tq = {}, MAPA = { KeyW: 'gas', ArrowUp: 'gas', KeyS: 'freio', ArrowDown: 'freio', KeyA: 'esq', ArrowLeft: 'esq', KeyD: 'dir', ArrowRight: 'dir', Space: 'mao' };
 const GIRO = ['KeyQ', 'KeyE', 'ShiftLeft', 'ShiftRight'];
 addEventListener('keydown', e => {
-  if (garagem) { const d = { ArrowLeft: -1, KeyA: -1, ArrowRight: 1, KeyD: 1 }[e.code]; if (d) { e.preventDefault(); mudaVeiculo(d); document.querySelector('#frota .on')?.focus({ preventScroll: true }); } else if (e.code === 'Escape' && !$('gpronto').disabled) abreGaragem(false); return; }
+  if (garagem) { let n; const d = { ArrowLeft: -1, KeyA: -1, ArrowRight: 1, KeyD: 1 }[e.code]; if (d) { e.preventDefault(); mudaVeiculo(d); document.querySelector('#frota .on')?.focus({ preventScroll: true }); } else if (!e.target.matches?.('input') && (n = { ArrowUp: -1, KeyW: -1, ArrowDown: 1, KeyS: 1 }[e.code])) { e.preventDefault(); mudaCor(n); } else if (e.code === 'Escape' && !$('gpronto').disabled) abreGaragem(false); return; }
   if (e.code === 'KeyV' && !jogando && $('quem').hidden) return abreGaragem(true);
   if (e.target.type === 'text') return;
   if (e.target.type === 'range' && e.code.startsWith('Arrow')) return;
@@ -768,7 +793,7 @@ function leControle() {
   if (pc.saiu) { pc = null; $('assist').hidden = true; avisa('Controle desconectado', 2.5); return estadoCtl(); }
   if (pc.novo) { avisa('Controle conectado', 2); estadoCtl(); } else if (toqueT && !dedos.size && (pc.gas > .2 || pc.freio > .2 || Math.abs(pc.d) > .2 || Object.values(pc.toque).some(Boolean))) corpoC.add('pad');
   if (!$('quem').hidden && Object.values(pc.toque).some(Boolean)) $('qerro').textContent = 'Controle conectado. Digite seu nome no teclado e entre para jogar.';
-  if (garagem) { if (pc.toque.esq) mudaVeiculo(-1); if (pc.toque.dir) mudaVeiculo(1); if ((pc.toque.ini || pc.toque.mao || pc.toque.cam) && !$('gpronto').disabled) abreGaragem(false); return; }
+  if (garagem) { if (pc.toque.duplo) mudaCor(-1); if (pc.toque.back) mudaCor(1); if (pc.toque.esq) mudaVeiculo(-1); if (pc.toque.dir) mudaVeiculo(1); if ((pc.toque.ini || pc.toque.mao || pc.toque.cam) && !$('gpronto').disabled) abreGaragem(false); return; }
   if (aula >= 0) { const t = pc.toque; if (t.giro) tenta('giro'); if (t.flip) tenta('flip'); if (t.back) tenta('back'); if (t.mao && aula === 1) tenta('mao'); else if (t.ini || t.mao) passaAula(1); if (t.repos) passaAula(-1); return; }
   if (!$('placar').hidden) { if (Object.values(pc.toque).some(Boolean)) fechaTelas(true); return; }
   if (!$('conquistas').hidden) { if (pc.toque.duplo) Conquistas.rola(-260); else if (pc.toque.back) Conquistas.rola(260); else if (Object.values(pc.toque).some(Boolean)) fechaTelas(true); return; }
@@ -1066,8 +1091,9 @@ const P3 = new T.Vector3(), olho = new T.Vector3(), mira = new T.Vector3(); let 
 function tamanho() { const w = innerWidth, h = innerHeight; if (w === W && h === Hh) return; W = w; Hh = h; R.setPixelRatio(dpr); R.setSize(w, h, false); V.tamanho(w, h, dpr); cam.aspect = w / h; cam.fov = w < h ? 56 : h < 460 ? 47 : 42; cam.updateProjectionMatrix(); }
 function camera(dt, ja) {
   if (garagem) { // gira devagar em volta do veículo, enquadrado acima do painel
-    if (!reduz) giroG += dt * .4; const D = veic.dim, alto = W < Hh, d = Math.max(4.6, D[1] * 2.3 + .8, (D[3] - D[2]) * 1.42) * (alto ? 1.75 : 1.15), h = c.h + giroG; cam.position.set(c.x + Math.sin(h) * d, altC + 1 + d * .24, c.z + Math.cos(h) * d); cam.lookAt(c.x, altC + D[1] * .42, c.z);
-    const f = $('garagem').getBoundingClientRect(), lado = f.height > Hh * .8; cam.setViewOffset(W, Hh, lado ? (W - f.left) / 2 : 0, lado ? 0 : (Hh - f.top) / 2, W, Hh); cam.updateMatrixWorld(); return; }
+    const f = $('garagem').getBoundingClientRect(), lado = f.left > W * .2, k = $('cores').style; k.bottom = (lado ? 0 : Hh - f.top | 0) + 'px'; k.width = lado ? (f.left | 0) + 'px' : '';
+    if (!reduz) giroG += dt * .4; const D = veic.dim, alto = W < Hh, d = Math.max(4.6, D[1] * 2.3 + .8, (D[3] - D[2]) * 1.42) * (alto ? 1.75 : 1.15) * (lado ? 1 : Math.max(1, .215 * Hh / Math.max(60, f.top - 44))), h = c.h + giroG; cam.position.set(c.x + Math.sin(h) * d, altC + 1 + d * .24, c.z + Math.cos(h) * d); cam.lookAt(c.x, altC + D[1] * .42, c.z);
+    cam.setViewOffset(W, Hh, lado ? (W - f.left) / 2 : 0, lado ? 38 : (Hh - f.top + 44) / 2, W, Hh); cam.updateMatrixWorld(); return; }
   if (!jogando && modo === 'circuito' && !J.fim) { // tela inicial: volta devagar em torno do veículo em movimento, ao lado do menu
     const dv = c.vel > 3 ? Math.atan2(-c.vx, -c.vz) : c.h; let e = dv - rumoM; e = Math.atan2(Math.sin(e), Math.cos(e)); rumoM += e * (ja ? 1 : 1 - Math.exp(-dt * 1.4)); if (!reduz && !puxaM) giroM += dt * .16; const alto = W < Hh, L = veic.dim[3] - veic.dim[2], d = (3.6 + L * .95) * (alto ? 1.5 : 1), h = rumoM + giroM, my = altC + veic.dim[1] * .5 + c.y * .7; camRumo = dv;
     cam.position.set(c.x + Math.sin(h) * d, Math.max(altC + .7, altC + 1 + d * altM), c.z + Math.cos(h) * d); cam.lookAt(c.x, my, c.z); cam.setViewOffset(W, Hh, alto ? 0 : -W * .17, alto ? Hh * .2 : 0, W, Hh); cam.updateMatrixWorld(); return; }

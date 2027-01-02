@@ -65,6 +65,10 @@ Caminhao e escavadeira: lentos e resistentes. Bicicleta e triciclo: ageis.
 Impreza: tracao nas quatro, quase nao perde aderencia em chuva, neve e terra. RX-7: leve, feito para drift.
 Sileighty: traseira bem solta, manobras recarregam mais rapido. Camry: estavel e resistente.
 Skate: leve, embala sem frear sozinho e recarrega as manobras mais rapido.
+Kazan GT: seis cilindros turbo, forte na saida de curva. Arashi S: o mais veloz dos carros de rua.
+Tsubame 16: pequeno e agil, passa em vaos menores. Yamaneko: de rali, salta longe e aguenta pancada.
+Esses quatro sao desenhos originais, modelados no Blender para o jogo, e trocam de cor na garagem:
+toque na cor, use as setas para cima e para baixo ou o direcional do controle. A cor fica salva no aparelho.
 Cada veiculo tem o seu tamanho de batida (campo caixa em veiculos.js).
 Modelos: Formula 1 de Dil Afroze Ahmad; Sileighty de LexyC16 e Myedsu; RX-7 de vecarz.com.
 
