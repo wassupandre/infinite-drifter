@@ -33,17 +33,15 @@ motor.js        som do motor, batidas e explosao
 ambiente.js     sons ambientes de cada mapa
 controle.js     leitura de controles
 conquistas.js   conquistas: lista, progresso, aviso e pagina
-car.js          modelo 3D do Mustang, ja otimizado
-veiculos.js     ficha e montagem dos outros veiculos
-veiculos/       modelos dos outros veiculos (so o escolhido e baixado)
+veiculos.js     ficha e montagem dos veiculos
+veiculos/       modelos dos veiculos (so o escolhido e baixado)
 abertura.webp, abertura-r.webp   imagens da tela de carregamento (deitada e em pe)
 lib/            Three.js 0.187.0 (licenca MIT) e fonte Saira (licenca OFL)
-ferramentas/    script que gera o car.js a partir do OBJ original
+ferramentas/    banco de dados: ranking, conquistas e login
 
 OBSERVACOES
 - Os recordes ficam salvos no navegador deste computador. Os da versao
   online nao vem junto.
-- O modelo original (.obj, 107 MB) nao esta incluido por causa do tamanho.
 
 CELULAR
 Botoes na tela; arraste do Gas para o Mao e os dois ficam apertados.
@@ -60,17 +58,14 @@ Em Menu > Graficos: Automatica, Alta, Media ou Baixa. O desfoque de movimento li
 
 VEICULOS
 Cada um tem velocidade, arrancada, aderencia, agilidade, peso e som proprios (fichas em veiculos.js).
-Mustang: equilibrado. Camaro: traseira solta. Formula 1: o mais rapido, mas fragil.
-Caminhao e escavadeira: lentos e resistentes. Bicicleta e triciclo: ageis.
-Impreza: tracao nas quatro, quase nao perde aderencia em chuva, neve e terra. RX-7: leve, feito para drift.
-Sileighty: traseira bem solta, manobras recarregam mais rapido. Camry: estavel e resistente.
-Skate: leve, embala sem frear sozinho e recarrega as manobras mais rapido.
+Formula 1: o mais rapido, mas fragil. Sileighty: traseira bem solta, manobras recarregam mais rapido.
+Bicicleta: vira num instante. Skate: leve, embala sem frear sozinho e recarrega as manobras mais rapido.
 Kazan GT: seis cilindros turbo, forte na saida de curva. Arashi S: o mais veloz dos carros de rua.
 Tsubame 16: pequeno e agil, passa em vaos menores. Yamaneko: de rali, salta longe e aguenta pancada.
 Esses quatro sao desenhos originais, modelados no Blender para o jogo, e trocam de cor na garagem:
 toque na cor, use as setas para cima e para baixo ou o direcional do controle. A cor fica salva no aparelho.
 Cada veiculo tem o seu tamanho de batida (campo caixa em veiculos.js).
-Modelos: Formula 1 de Dil Afroze Ahmad; Sileighty de LexyC16 e Myedsu; RX-7 de vecarz.com.
+Modelos: Formula 1 de Dil Afroze Ahmad; Sileighty de LexyC16 e Myedsu.
 
 COMBO
 O multiplicador nao tem limite: +1 a cada 2,2 s de drift, +1 por 360, flip ou backflip,

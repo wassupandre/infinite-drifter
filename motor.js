@@ -2,38 +2,25 @@
 // gerado em várias rotações. O jogo mistura os dois loops vizinhos da rotação atual.
 (function (G) {
   const GIROS = [900, 1450, 2300, 3500, 5000, 7000];
-  const BANCO = [0, 1, 0, 0, 1, 0, 1, 1];                         // ordem irregular do V8 americano: dá o "borbulho"
-  const FORCA = [1, .86, .95, 1.06, .9, 1.02, .84, .97];
-  // Ressonâncias do escape: [frequência, queda em s, volume]
-  const TUBO = [[[68, .026, .75], [142, .017, .8], [265, .010, .8], [520, .0055, .75], [980, .003, .5]],
-                [[74, .025, .75], [128, .018, .8], [292, .010, .75], [465, .006, .75], [1120, .0028, .45]]];
   // Tipos de motor. cil: explosões por ciclo; k: rotação real em relação à do jogo; tubo: ressonâncias do escape;
-  // treme: irregularidade; bate: batida metálica do diesel; apito: turbina ou sopro agudo [múltiplo da rotação, volume]; pipoca: estouros ao soltar o gás; sopro: alívio da turbina ao soltar o gás
-  const escala = (b, f, q, v = 1) => b.map(t => t.map(([a, c, d]) => [a * f, c * q, d * v]));
+  // treme: irregularidade; apito: turbina ou sopro agudo [múltiplo da rotação, volume]; pipoca: estouros ao soltar o gás; sopro: alívio da turbina ao soltar o gás
   const TIPOS = {
-    v8: { cil: 8, k: 1, banco: BANCO, forca: FORCA, tubo: TUBO, treme: .0035, brilho: 1, pipoca: .35 },
-    muscle: { cil: 8, k: .82, banco: [0, 1, 1, 0, 1, 0, 0, 1], forca: [1, .7, 1.1, .82, 1.12, .74, .96, .86], tubo: escala(TUBO, .78, 1.45), treme: .008, brilho: .72, pipoca: .8 },
     f1: { cil: 6, k: 2.35, banco: [0, 1, 0, 1, 0, 1], forca: [1, .97, 1.02, .98, 1.01, .99], tubo: [[[190, .010, .7], [430, .007, .9], [900, .0042, 1], [1750, .0026, .8], [3300, .0013, .5]], [[205, .010, .7], [470, .0065, .9], [980, .004, 1], [1900, .0024, .8], [3600, .0012, .5]]], treme: .0008, brilho: 2.6, apito: [11.5, .05], pipoca: 1 },
-    boxer: { cil: 4, k: .92, banco: [0, 1, 1, 0], forca: [1, .66, 1.08, .74], tubo: [[[72, .030, .9], [150, .018, .9], [300, .009, .7], [610, .005, .5]], [[96, .024, .8], [205, .014, .8], [410, .007, .7], [840, .0035, .45]]], treme: .005, brilho: .9, apito: [58, .012], pipoca: .7, sopro: .8 },
-    rotativo: { cil: 4, k: 1.55, banco: [0, 1, 0, 1], forca: [1, .95, 1.03, .97], tubo: [[[118, .018, .8], [260, .012, 1], [545, .007, .9], [1180, .0035, .7], [2300, .0016, .35]], [[126, .018, .8], [282, .011, 1], [590, .0065, .9], [1260, .0032, .7], [2450, .0015, .35]]], treme: .004, brilho: 1.7, apito: [40, .010], pipoca: 1.5, sopro: .7 },
     turbo6: { cil: 6, k: 1.02, banco: [0, 0, 0, 0, 0, 0], forca: [1, .94, 1.05, .97, 1.02, .92], tubo: [[[80, .026, .95], [162, .016, 1], [318, .010, .9], [655, .0052, .7], [1340, .0025, .42]]], treme: .0024, brilho: 1.25, apito: [54, .02], pipoca: .9, sopro: 1.2 },
     gt6: { cil: 6, k: .96, banco: [0, 1, 0, 1, 0, 1], forca: [1, .9, 1.06, .95, 1.03, .88], tubo: [[[70, .030, 1], [140, .019, 1], [276, .011, .85], [560, .006, .6], [1120, .0028, .35]], [[76, .028, .95], [152, .018, 1], [300, .010, .8], [610, .0055, .6], [1230, .0026, .35]]], treme: .0028, brilho: 1.05, apito: [48, .026], pipoca: 1.1, sopro: 1.5 },
     aspirado: { cil: 4, k: 1.38, banco: [0, 0, 0, 0], forca: [1, .96, 1.03, .97], tubo: [[[104, .020, .8], [216, .013, 1], [440, .0075, 1], [920, .004, .8], [1850, .0018, .42]]], treme: .0016, brilho: 1.6, pipoca: .35 },
     rali: { cil: 4, k: 0.96, banco: [0, 0, 1, 0], forca: [1, .88, 1.05, .93], tubo: [[[82, .027, .9], [170, .017, 1], [345, .0095, .85], [700, .005, .7], [1400, .0024, .4]], [[90, .025, .85], [188, .016, .95], [380, .009, .8], [770, .0045, .65], [1540, .0022, .4]]], treme: .0045, brilho: 1.2, apito: [60, .02], pipoca: 1.7, sopro: 1.1 },
-    turbo4: { cil: 4, k: 1.12, banco: [0, 0, 0, 0], forca: [1, .9, 1.04, .94], tubo: [[[92, .024, .9], [188, .015, 1], [372, .009, .8], [760, .0045, .65], [1500, .002, .3]]], treme: .003, brilho: 1.15, apito: [62, .016], pipoca: .6, sopro: 1 },
-    seda: { cil: 4, k: .8, banco: [0, 0, 0, 0], forca: [1, .97, 1.02, .98], tubo: [[[84, .026, 1], [168, .016, .8], [330, .008, .45], [690, .0035, .2]]], treme: .0012, brilho: .55 },
-    diesel: { cil: 6, k: .4, banco: [0, 0, 0, 0, 0, 0], forca: [1, .93, 1.05, .96, 1.03, .9], tubo: [[[46, .040, 1], [92, .028, .9], [178, .015, .7], [390, .007, .4], [820, .003, .2]]], treme: .0025, bate: .55, brilho: .6, apito: [46, .035] },
-    trator: { cil: 4, k: .36, banco: [0, 0, 0, 0], forca: [1, .84, 1.08, .9], tubo: [[[38, .050, 1], [83, .034, 1], [150, .02, .8], [320, .009, .5], [700, .004, .25]]], treme: .006, bate: .95, brilho: .5, apito: [31, .02] }
+    turbo4: { cil: 4, k: 1.12, banco: [0, 0, 0, 0], forca: [1, .9, 1.04, .94], tubo: [[[92, .024, .9], [188, .015, 1], [372, .009, .8], [760, .0045, .65], [1500, .002, .3]]], treme: .003, brilho: 1.15, apito: [62, .016], pipoca: .6, sopro: 1 }
   };
-  function loop(sr, giro, semente, tipo = 'v8') {
+  function loop(sr, giro, semente, tipo = 'turbo6') {
     const M = TIPOS[tipo], rpm = giro * M.k; let s = semente; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, sorte = () => rnd() + rnd() - 1;
     const ciclo = sr * 120 / rpm, K = Math.max(8, Math.round(1.6 * sr / ciclo)), N = Math.round(K * ciclo), o = new Float32Array(N);
-    const T = Math.round(sr * (M.k < .6 ? .2 : .11)), alto = Math.min(1, giro / 7000);
+    const T = Math.round(sr * .11), alto = Math.min(1, giro / 7000);
     const pulso = M.tubo.map(b => { const p = new Float32Array(T); for (const [f, q, v] of b) for (let i = 0; i < T; i++) { const t = i / sr; p[i] += v * Math.sin(6.28318 * f * t) * Math.exp(-t / q) * (1 - Math.exp(-t / .0006)); } return p; });
     for (let k = 0; k < K; k++) for (let j = 0; j < M.cil; j++) {
       const a = Math.round(((k + j / M.cil) * ciclo + sorte() * ciclo * M.treme + M.banco[j] * sr * .0011 / Math.max(1, M.k) + N)) % N, v = M.forca[j] * (1 + sorte() * .13), p = pulso[M.banco[j]];
       let r = 0; const m = Math.min(T, Math.round(sr * .012));
-      for (let i = 0; i < T; i++) { let x = p[i]; if (i < m) { r += (rnd() * 2 - 1 - r) * .16; x += r * Math.exp(-i / sr / .0032) * (.35 + .25 * alto); if (M.bate) { const t = i / sr; x += M.bate * Math.exp(-t / .0022) * (.5 * Math.sin(6.28318 * 1900 * t) + .35 * Math.sin(6.28318 * 3150 * t + 1) + .5 * (rnd() - .5)); } } o[(a + i) % N] += x * v; }
+      for (let i = 0; i < T; i++) { let x = p[i]; if (i < m) { r += (rnd() * 2 - 1 - r) * .16; x += r * Math.exp(-i / sr / .0032) * (.35 + .25 * alto); } o[(a + i) % N] += x * v; }
     }
     return nivela(o, .3, 1.5);
   }
@@ -45,15 +32,14 @@
   const filtro = (sr, f, q) => { let lo = 0, ba = 0; return x => { const k = 2 * Math.sin(Math.PI * Math.min(f, sr * .22) / sr); lo += k * ba; ba += k * (x - lo - q * ba); return ba; }; }; // passa-faixa
   function emenda(o, X) { const N = o.length - X, p = o.slice(0, N); for (let i = 0; i < X; i++) { const t = i / X; p[i] = o[i] * Math.sqrt(t) + o[N + i] * Math.sqrt(1 - t); } return p; } // o fim encosta no começo sem clique
   function ruidoDe(sr, tipo) {
-    const N = sr * 2.6 | 0, X = sr * .25 | 0, o = new Float32Array(N + X), { rnd, ru } = sementes({ rodinha: 29, catraca: 57, corrente: 73, rangido: 83 }[tipo]), TAU = 6.28318;
+    const N = sr * 2.6 | 0, X = sr * .25 | 0, o = new Float32Array(N + X), { rnd, ru } = sementes({ rodinha: 29, catraca: 57, corrente: 73 }[tipo]), TAU = 6.28318;
     if (tipo === 'rodinha') { const a = filtro(sr, 260, .7), b = filtro(sr, 760, .8), c = filtro(sr, 1900, 1), g = passeia(sr, 24, ru); let p = sr * .3, e = 0; for (let i = 0; i < o.length; i++) { if (--p < 0) { p = sr * (.34 + rnd() * .3); e = 1; } e *= Math.exp(-1 / (sr * .009)); const r = ru(); o[i] = (1.1 * a(r) + .8 * b(r) + .3 * c(r)) * (.8 + .4 * g()) + e * ru() * 1.6; } } // emendas do piso: tac
     if (tipo === 'catraca') { const a = filtro(sr, 3300, .09), b = filtro(sr, 5600, .1); let p = 0; for (let i = 0; i < o.length; i++) { let x = 0; if (--p < 0) { p = sr / 34 * (.97 + rnd() * .06); x = 30; } o[i] = a(x) + .6 * b(x) + ru() * .015; } }
     if (tipo === 'corrente') { const a = filtro(sr, 1450, .35), b = filtro(sr, 2900, .4), c = filtro(sr, 300, .9); let f = 0; for (let i = 0; i < o.length; i++) { f += TAU * 46 / sr; const r = ru() * (.45 + .55 * Math.max(0, Math.sin(f)) ** 3); o[i] = a(r) + .5 * b(r) + .5 * c(ru()); } }
-    if (tipo === 'rangido') { const c = filtro(sr, 420, .8), P = (sr * 2.6 / 6) | 0; let f = 0; for (let i = 0; i < o.length; i++) { const t = (i % P) / P, w = t < .34 ? Math.sin(Math.PI * t / .34) : 0; f += TAU * (1450 + 620 * t * 2.4 + 60 * Math.sin(i / sr * 190)) / sr; o[i] = w * w * (Math.sin(f) + .4 * Math.sin(2.01 * f) + .2 * Math.sin(3.02 * f)) * .8 + c(ru()) * .55; } }
     return nivela(emenda(o, X), .22, 1.3);
   }
   // Camadas de cada som. m: o que comanda o tom e o volume: rotação do motor, giro das rodas, pedalando ou solto
-  const RODA = { bike: [['corrente', 'pedal'], ['catraca', 'solto']], skate: [['rodinha', 'roda']], trike: [['rangido', 'pedal'], ['rodinha', 'leve']] };
+  const RODA = { bike: [['corrente', 'pedal'], ['catraca', 'solto']], skate: [['rodinha', 'roda']] };
   const receita = nome => TIPOS[nome] ? GIROS.map((r, i) => ({ r, i, m: 'giro' })) : RODA[nome].map(([t, m]) => ({ r: 11, t, m }));
   const camada = (nome, c) => c.t ? ruidoDe(44100, c.t) : loop(44100, c.r, 11 + c.i * 97, nome);
   // Peso de cada camada para uma rotação (cruzamento de potência constante)

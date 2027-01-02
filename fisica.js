@@ -15,7 +15,7 @@
     marchas: [3.2, 2.2, 1.62, 1.26, 1.0, 0.82], re: 3.0, diferencial: 3.55,
     giroMax: 7400, giroMin: 900
   };
-  // Ficha de cada veículo, em relação ao Mustang (1). forca: arrancada; arrasto: quanto maior, menor a velocidade final;
+  // Ficha de cada veículo, em relação a um carro de referência (1). forca: arrancada; arrasto: quanto maior, menor a velocidade final;
   // frente/tras: aderência de cada eixo; inercia: peso para girar; resposta: rapidez do volante; esterco: ângulo das rodas; freia: freio; asa: aderência extra com a velocidade
   const FICHA = { forca: 1, arrasto: 1, frente: 1, tras: 1, inercia: 1, resposta: 1, esterco: 1, freia: 1, hcg: 1, asa: 0, motor: 1 }; // motor: quanto o veículo segura ao soltar o acelerador
   // Curva do pneu: sobe até o pico e perde aderência ao escorregar
